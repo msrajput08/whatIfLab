@@ -1,0 +1,101 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import ToolPanel from '../../../components/ToolPanel.astro';
+import { tools } from '../../../lib/tools';
+export function getStaticPaths() {
+  return tools.map((tool) => ({ params: { slug: tool.slug }, props: { tool } }));
+}
+const { tool } = Astro.props;
+const related = tools
+  .filter((t) => t.category === tool.category && t.slug !== tool.slug)
+  .slice(0, 5);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: tool.title,
+  description: tool.description,
+  applicationCategory: 'EducationalApplication',
+  operatingSystem: 'Any',
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  isAccessibleForFree: true,
+};
+---
+
+<Layout title={tool.title} description={tool.description}>
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={JSON.stringify(schema).replace(/</g, '\u003c')}
+  />
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/en/">Home</a>
+    <span>/</span>
+    <a href="/en/tools/">Tools</a>
+    <span>/</span>
+    <span aria-current="page">{tool.title}</span>
+  </nav>
+  <div class="page-header" lang="en" dir="ltr">
+    <div class="eyebrow">
+      {tool.category} · {tool.kind}
+    </div>
+    <h1>{tool.title}</h1>
+    <p>{tool.description}</p>
+    <div class="meta">
+      <span>Method updated {tool.updated}</span>
+      <span>Free · No account required</span>
+    </div>
+  </div>
+  <ToolPanel tool={tool} />
+  <div class="content-columns" lang="en" dir="ltr">
+    <article class="prose">
+      <h2>What the result means</h2>
+      <p>{tool.explanation}</p>
+      <h2>Methodology</h2>
+      <p class="formula">{tool.method}</p>
+      <h2>Worked example</h2>
+      <p>{tool.example}</p>
+      <h2>Assumptions & limitations</h2>
+      <p>{tool.assumptions}</p>
+      {tool.sources.length > 0 && (
+        <>
+          <h2>Source references</h2>
+          <ul>
+            {tool.sources.map((s) => (
+              <li>
+                <a href={s.url} target="_blank" rel="noopener noreferrer">
+                  {s.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      <p class="small muted">
+        Mathematical results use JavaScript floating-point arithmetic and are rounded for display.
+        Currency inputs are user-provided. <a href="/en/corrections/">Report a calculation issue</a>
+        .
+      </p>
+    </article>
+    <aside>
+      <h2>Keep exploring</h2>
+      <ul class="quick-list">
+        {related.map((t) => (
+          <li>
+            <a href={`/en/tools/${t.slug}/`}>
+              {t.title}
+              <small>{t.description}</small>
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href="/en/tools/">Browse all tools</a>
+        </li>
+        <li>
+          <a href={`/en/embed/#${tool.slug}`}>
+            Embed this tool<small>Add a calculator to your own page</small>
+          </a>
+        </li>
+      </ul>
+    </aside>
+  </div>
+</Layout>

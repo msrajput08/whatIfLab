@@ -1,0 +1,139 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { countries } from '../../../lib/i18n';
+import { indicators } from '../../../lib/providers';
+import snapshot from '../../../data/countries.json';
+const data = snapshot as any;
+const value = (id: string, code: string) => data[id]?.rows?.find((r: any) => r.country === code);
+---
+
+<Layout
+  title="Compare countries — population, GDP & life expectancy"
+  description="Compare World Bank population, GDP and life expectancy observations, with source years and missing data shown explicitly."
+>
+  <div class="page-header">
+    <div class="eyebrow">World · Country comparisons</div>
+    <h1>
+      Two countries.
+      <br />A little more perspective.
+    </h1>
+    <p>
+      Compare published observations, with their reference years visible. No single indicator tells
+      a country’s whole story.
+    </p>
+  </div>
+  <form id="country-comparison" class="form-grid">
+    <div>
+      <label for="compare-a">First country or territory</label>
+      <input
+        id="compare-filter-a"
+        type="search"
+        placeholder="Search first country"
+        aria-label="Search first country"
+      />
+      <select id="compare-a" name="a">
+        {countries.map((c) => (
+          <option value={c.code} selected={c.code === 'GB'}>
+            {c.name}
+          </option>
+        ))}
+      </select>
+    </div>
+    <div>
+      <label for="compare-b">Second country or territory</label>
+      <input
+        id="compare-filter-b"
+        type="search"
+        placeholder="Search second country"
+        aria-label="Search second country"
+      />
+      <select id="compare-b" name="b">
+        {countries.map((c) => (
+          <option value={c.code} selected={c.code === 'JP'}>
+            {c.name}
+          </option>
+        ))}
+      </select>
+    </div>
+    <div class="actions">
+      <button class="button" type="submit">
+        Compare
+      </button>
+      <button id="copy-comparison" type="button" class="button secondary">
+        Copy comparison link
+      </button>
+    </div>
+  </form>
+  <p id="compare-status" role="status" class="small muted">
+    Snapshot fetched <time datetime={snapshot.fetchedAt}>{snapshot.fetchedAt}</time>. Reference
+    years appear beside each observation.
+  </p>
+  <div class="table-wrap">
+    <table id="comparison-table">
+      <caption>World Bank country observations</caption>
+      <thead>
+        <tr>
+          <th scope="col">Indicator</th>
+          <th id="country-a-name" scope="col">
+            United Kingdom
+          </th>
+          <th id="country-b-name" scope="col">
+            Japan
+          </th>
+          <th scope="col">Comparison</th>
+        </tr>
+      </thead>
+      <tbody id="comparison-body">
+        {indicators.map((i) => {
+          const a = value(i.id, 'GB'),
+            b = value(i.id, 'JP');
+          return (
+            <tr>
+              <th scope="row">{i.name}</th>
+              <td>{a ? `${a.value.toLocaleString('en')} (${a.year})` : 'Unavailable'}</td>
+              <td>{b ? `${b.value.toLocaleString('en')} (${b.year})` : 'Unavailable'}</td>
+              <td>
+                {a && b && a.year === b.year && b.value
+                  ? `${(a.value / b.value).toFixed(2)}×`
+                  : 'Different years or missing data'}
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+  <div id="comparison-visual"></div>
+  <section class="prose section">
+    <h2>Read the comparison carefully</h2>
+    <p>
+      Population is a total count; GDP here is a current-US-dollar aggregate, not average income or
+      purchasing power. Life expectancy is a period estimate at birth, not a prediction for an
+      individual. Ratios are shown only for observations from the same year with a nonzero
+      denominator.
+    </p>
+    <p>
+      The latest available observation can have a different year in each country or indicator. We
+      preserve gaps and do not interpolate. Country selection includes 249 ISO entries; the dataset
+      has narrower coverage.
+    </p>
+    <h2>Sources and attribution</h2>
+    {indicators.map((i) => (
+      <p>
+        <a
+          class="link"
+          href={`https://data.worldbank.org/indicator/${i.id}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {i.name} · {i.id}
+        </a>
+        <br />
+        {i.attribution}. CC BY 4.0. Ratios and charts are derived by WhatIf Lab.
+      </p>
+    ))}
+  </section>
+  <script>
+    import '../../../client/data-tools';
+  </script>
+</Layout>

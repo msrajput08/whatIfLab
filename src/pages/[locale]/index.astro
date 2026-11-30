@@ -1,0 +1,278 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { shells, type ShellLocale } from '../../lib/i18n';
+import { tools } from '../../lib/tools';
+import { loanPayment } from '../../lib/math';
+export function getStaticPaths() {
+  return shells.map((locale) => ({ params: { locale } }));
+}
+const locale = Astro.params.locale as ShellLocale;
+const featured = [
+  'compound-interest',
+  'inflation-calculator',
+  'planet-weight',
+  'life-in-weeks',
+  'fuel-price-impact',
+  'date-difference',
+  'cricket-net-run-rate',
+  'reading-time',
+].map((s) => tools.find((t) => t.slug === s)!);
+---
+
+<Layout
+  title="Explore anything. Understand everything."
+  locale={locale}
+  description="Make sense of your world with 36 transparent calculators, science scenarios, country comparisons and source-attributed discovery."
+>
+  <div class="homepage-intro">
+    <p>
+      <strong>THE WORLD, EXPLAINED THROUGH YOU</strong>
+    </p>
+    <p>Independent tools. Transparent methods. Global perspective.</p>
+  </div>
+  <div class="front-grid" lang="en" dir="ltr">
+    <article class="lead-story">
+      <div
+        class="lead-chart"
+        aria-label="Monthly loan payments for a 200,000 loan over 25 years, at 5 and 6 percent interest"
+      >
+        <header>
+          <span>THE COST OF ONE PERCENTAGE POINT</span>
+          <strong>+{(loanPayment(200000, 6, 300) - loanPayment(200000, 5, 300)).toFixed(2)}</strong>
+        </header>
+        <svg
+          viewBox="0 0 400 150"
+          role="img"
+          aria-label="Monthly payment: 1,169.18 at 5 percent, 1,288.60 at 6 percent"
+        >
+          <path d="M35 125H380" fill="none" stroke="#bdcde0" />
+          <rect x="70" y="28" width="95" height="97" fill="#9ebde0" />
+          <rect x="235" y="18" width="95" height="107" fill="#1259b5" />
+          <text
+            x="117"
+            y="21"
+            text-anchor="middle"
+            font-family="Arial"
+            font-size="12"
+            fill="#36536f"
+          >
+            1,169.18
+          </text>
+          <text
+            x="282"
+            y="12"
+            text-anchor="middle"
+            font-family="Arial"
+            font-size="12"
+            fill="#1259b5"
+          >
+            1,288.60
+          </text>
+          <text
+            x="117"
+            y="145"
+            text-anchor="middle"
+            font-family="Arial"
+            font-size="12"
+            fill="#36536f"
+          >
+            5% interest
+          </text>
+          <text
+            x="282"
+            y="145"
+            text-anchor="middle"
+            font-family="Arial"
+            font-size="12"
+            fill="#36536f"
+          >
+            6% interest
+          </text>
+        </svg>
+      </div>
+      <div class="eyebrow">Money · Interactive explainer</div>
+      <h1>
+        <a href="/en/tools/interest-rate-impact/">
+          A small rate change.
+          <br />A different monthly budget.
+        </a>
+      </h1>
+      <p>
+        What would one percentage point mean for your loan? Move beyond the headline and put your
+        own numbers into the equation.
+      </p>
+      <div class="meta">
+        <span>Hypothetical scenario</span>
+        <a class="link" href="/en/tools/interest-rate-impact/">
+          Calculate your impact
+        </a>
+      </div>
+    </article>
+    <div class="feature-stack">
+      <article>
+        <div class="planet-art" aria-hidden="true">
+          <div>
+            <span></span>
+            <small>EARTH</small>
+          </div>
+          <div>
+            <span class="mars"></span>
+            <small>MARS</small>
+          </div>
+        </div>
+        <div class="eyebrow">Space · Compare</div>
+        <h2>
+          <a href="/en/tools/planet-weight/">Same you. A different gravity.</a>
+        </h2>
+        <p>Your mass stays the same. Your weight tells a different story on every world.</p>
+      </article>
+      <article>
+        <div class="eyebrow">Life · Perspective</div>
+        <h2>
+          <a href="/en/tools/screen-time/">Where do four hours a day really go?</a>
+        </h2>
+        <p>See a daily screen habit in the context of a year—or a decade.</p>
+        <a class="link small" href="/en/tools/screen-time/">
+          Explore your time
+        </a>
+      </article>
+    </div>
+    <aside class="side-panel">
+      <div class="eyebrow">Useful, every day</div>
+      <h2>A question worth exploring</h2>
+      <ul class="quick-list">
+        <li>
+          <a href="/en/tools/inflation-calculator/">
+            What will today’s money buy?<small>Inflation & purchasing power</small>
+          </a>
+        </li>
+        <li>
+          <a href="/en/compare/countries/">
+            How do two countries compare?<small>Population, GDP & life expectancy</small>
+          </a>
+        </li>
+        <li>
+          <a href="/en/tools/savings-goal/">
+            How much should I save monthly?<small>Work backward from your goal</small>
+          </a>
+        </li>
+        <li>
+          <a href="/en/tools/light-travel-time/">
+            How old is the sunlight we see?<small>Distance, light & signal delay</small>
+          </a>
+        </li>
+        <li>
+          <a href="/en/currency/">
+            What does a currency reference rate mean?<small>Dated ECB rates, with context</small>
+          </a>
+        </li>
+      </ul>
+    </aside>
+  </div>
+  <section class="section" lang="en">
+    <div class="section-heading">
+      <h2>Explore the numbers</h2>
+      <a href="/en/tools/">Browse all 36 tools</a>
+    </div>
+    <div class="tool-grid">
+      {featured.map((t) => (
+        <article class="tool-card">
+          <div class="eyebrow">{t.category}</div>
+          <h3>
+            <a href={`/en/tools/${t.slug}/`}>{t.title}</a>
+          </h3>
+          <p>{t.description}</p>
+          <span class="tag">{t.kind === 'scenario' ? 'Scenario' : 'Calculator'}</span>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="section editorial-band" lang="en" dir="ltr">
+    <div>
+      <div class="eyebrow">Try it now · Inflation</div>
+      <h2>
+        Same money.
+        <br />
+        Less in the basket?
+      </h2>
+      <p>
+        Test a constant inflation assumption and see what happens to the price of a basket over ten
+        years.
+      </p>
+      <a class="link small" href="/en/tools/inflation-calculator/">
+        Full calculator & methodology
+      </a>
+    </div>
+    <form class="mini-form" id="mini-inflation">
+      <div>
+        <label for="mini-amount">Basket cost today</label>
+        <input type="number" min="0" max="1000000000" step="any" value="1000" id="mini-amount" />
+      </div>
+      <div>
+        <label for="mini-rate">Annual inflation (%)</label>
+        <input type="number" min="-20" max="100" step="0.1" value="3" id="mini-rate" />
+      </div>
+      <div class="mini-result">
+        <span>
+          Cost after 10 years
+          <br />
+          <small class="muted">Constant-rate scenario</small>
+        </span>
+        <strong id="mini-output" aria-live="polite">
+          1,343.92
+        </strong>
+      </div>
+      <p class="small muted">No historical CPI data is implied. Values use your chosen currency.</p>
+    </form>
+  </section>
+  <section class="section" lang="en">
+    <div class="section-heading">
+      <h2>
+        WhatIf Live <span class="muted small">Source discovery</span>
+      </h2>
+      <a href="/en/news/">Open the news desk</a>
+    </div>
+    <div class="news-grid">
+      <div id="home-news">
+        <p class="muted">
+          Explore attributed NASA announcements and worldwide USGS earthquake observations.
+        </p>
+        <a class="link" href="/en/news/">
+          Read the source feed and freshness status
+        </a>
+      </div>
+      <aside>
+        <h3>What happened. What it means.</h3>
+        <p class="muted">
+          Original sources provide the facts. Related tools help you explore the scale and
+          assumptions—without turning a scenario into a prediction.
+        </p>
+        <a class="link small" href="/en/editorial/">
+          How we select and explain sources
+        </a>
+      </aside>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-heading">
+      <h2 data-i18n="explore">Explore by topic</h2>
+    </div>
+    <div class="topic-links">
+      {[...new Set(tools.map((t) => t.category))].map((c) => (
+        <a href={`/en/category/${c.toLowerCase().replaceAll(' ', '-')}/`}>{c}</a>
+      ))}
+    </div>
+  </section>
+  <script>
+    import { numberFormat } from '../../client/site';
+    const form = document.getElementById('mini-inflation');
+    form?.addEventListener('input', () => {
+      const a = document.getElementById('mini-amount') as HTMLInputElement,
+        r = document.getElementById('mini-rate') as HTMLInputElement;
+      if (a.validity.valid && r.validity.valid && a.value !== '' && r.value !== '')
+        document.getElementById('mini-output')!.textContent = numberFormat(
+          Number(a.value) * (1 + Number(r.value) / 100) ** 10,
+        );
+    });
+  </script>
+</Layout>

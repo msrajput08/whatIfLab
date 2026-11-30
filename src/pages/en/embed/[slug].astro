@@ -1,0 +1,20 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import ToolPanel from '../../../components/ToolPanel.astro';
+import { tools } from '../../../lib/tools';
+export function getStaticPaths() {
+  return tools.map((tool) => ({ params: { slug: tool.slug }, props: { tool } }));
+}
+const { tool } = Astro.props;
+---
+
+<Layout title={tool.title} description={tool.description} embed noindex>
+  <p class="embed-attribution">
+    <a href={`/en/tools/${tool.slug}/`} target="_blank" rel="noopener">
+      WhatIf Lab · Full methodology
+    </a>
+  </p>
+  <h1>{tool.title}</h1>
+  <ToolPanel tool={tool} />
+  <p class="small muted">{tool.assumptions}</p>
+</Layout>

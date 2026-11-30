@@ -1,0 +1,49 @@
+# Verification evidence
+
+Recorded local verification began on 30 November 2026 UTC (1 December in India). Machine logs are in [docs/evidence](docs/evidence); only trailing whitespace was normalized for Git. They describe local execution, not GitHub Actions or a production deployment.
+
+| Check                        | Result                                                                       | Evidence                                     |
+| ---------------------------- | ---------------------------------------------------------------------------- | -------------------------------------------- |
+| Astro/TypeScript             | Zero errors, warnings or hints                                               | `typecheck.txt`                              |
+| Unit tests                   | 183 passed in two files                                                      | `unit-tests.txt`, `tests/`                   |
+| Production build             | 106 HTML pages generated                                                     | `build.txt`                                  |
+| Static page audit            | 3,159 internal links/assets checked, 36 JSON-LD blocks, zero reported errors | `site-audit.txt`, `scripts/audit-site.mjs`   |
+| Actual Worker/D1 integration | 32 checks passed                                                             | `integration.txt`, `scripts/integration.mjs` |
+| npm dependency audit         | Zero reported known vulnerabilities at verification time                     | `dependency-audit.json`                      |
+
+## Numerical coverage
+
+Each of the 36 tools has a separately supplied reference example, a valid default result, missing-input rejection and non-finite-input rejection. Other cases cover zero-interest amortization, balance closure, interest sensitivity, percentage edge cases, valid calendar dates/leap-day age conventions, fuel units, grade weighting and cricket overs-as-balls parsing. Reference tests do not establish suitability for every personal financial or scientific decision; the page's stated assumptions remain essential.
+
+## Worker integration
+
+Miniflare runs the bundled Worker and a fresh D1 database. Tests apply migrations twice, authenticate a genuinely signed ephemeral JWT, reject unsigned/anonymous/invalid-origin requests, exercise category/article publication, verify concurrent write conflicts and audit counts, ingest deterministic provider fixtures, retract a story, refresh it without republishing, enforce the daily budget, store reviewed translations, block advertising activation, check datasets and simulate D1 news failure. Fixtures and ephemeral keys never enter deployed source data.
+
+The script uses the conversion adapter required by the installed Miniflare API. Expected `request_failure Error` log lines come from intentional database-outage cases, not ignored test failures. Outbound integration fetches are intercepted; this does not certify live provider uptime.
+
+## Browser observations
+
+A Chromium local preview was exercised through the browser UI. Calculator zero-rate behavior, explicit scenario-share opt-in, independent Germany/Arabic/JPY preferences, RTL layout, Brazil/Canada comparison and ordinary navigation were observed. Four compositions (home, calculator, country comparison, news) were inspected in a QA harness at widths 320, 375, 390, 768, 1024, 1440 and 1920: 28 combinations, with no document-level horizontal overflow. Navigation intentionally supports its own horizontal scrolling.
+
+An axe-core 4.14.1 audit on four desktop static compositions reported:
+
+| Composition        | Violations | Passing rules | Incomplete/manual-review rules |
+| ------------------ | ---------- | ------------- | ------------------------------ |
+| Calculator         | 0          | 29            | 1                              |
+| Home               | 0          | 27            | 2                              |
+| Country comparison | 0          | 28            | 1                              |
+| News               | 0          | 25            | 1                              |
+
+The static news accessibility fixture did not include the injected live feed. These results are not WCAG certification. NVDA, VoiceOver, JAWS, Firefox, Safari, real iOS/Android devices, every locale and every public action have not been exhaustively tested. Pending manual accessibility checks include reading order, focus announcements after calculation, dynamic feed content and all admin interactions.
+
+QA scripts write only to local `dist/client/__qa`. Run a clean `npm run build` before packaging/deployment to remove them. They are not production routes. No local browser screenshots containing private information are included.
+
+## Performance measurements
+
+The final recorded build produced a 216,596-byte Worker bundle. Recorded gzip sizes: shared CSS 4,236 bytes, main calculator module 15,332 bytes, shared site module 7,360 bytes, data-tool module 1,925 bytes, admin module 1,877 bytes. These are file-size measurements, not end-to-end network totals or latency. Client bundles can import other chunks. Build elapsed time was about 1.3 seconds in this environment, not a user-performance metric.
+
+No production CPU distribution, cache ratio, load test, Lighthouse score, real-user Core Web Vitals, availability history or revenue data exists. Validate those on an approved staging deployment before commercial launch.
+
+## Reproduce
+
+Use the verification commands in README with Node 24. Rebuild after changing source before running integration or the static audit. Keep failures visible; do not update reference outputs merely to make a failing formula test pass. Broaden testing when a change introduces a new risk, not by treating a repeated identical run as independent evidence.

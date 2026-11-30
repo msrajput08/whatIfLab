@@ -1,0 +1,67 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { providers, indicators } from '../../lib/providers';
+---
+
+<Layout
+  title="Data sources & licensing"
+  description="The source registry for WhatIf Lab: licenses, coverage, update cadence and limits for NASA, USGS, World Bank, ECB and optional GDELT discovery."
+>
+  <div class="page-header">
+    <div class="eyebrow">Transparent by design</div>
+    <h1>Know what is behind a result.</h1>
+    <p>
+      Source dates and licenses are part of the information, not fine print. Registry reviewed 30
+      November 2026.
+    </p>
+  </div>
+  {providers.map((p) => (
+    <section class="section prose">
+      <h2>{p.name}</h2>
+      <p>
+        <span class="tag">{p.enabled ? 'Approved adapter' : 'Disabled optional adapter'}</span>
+      </p>
+      <p>{p.coverage}</p>
+      <p>
+        <strong>Use:</strong> {p.license}
+      </p>
+      <p>
+        <strong>Configured interval:</strong> {p.intervalMinutes} minutes when enabled. An interval
+        is a target, not a freshness guarantee. Failed calls back off and retain the previous
+        successful data.
+      </p>
+      <a href={p.terms} target="_blank" rel="noopener noreferrer">
+        Provider terms
+      </a>
+    </section>
+  ))}
+  <section class="section prose">
+    <h2>World Bank indicator whitelist</h2>
+    {indicators.map((i) => (
+      <p>
+        <a
+          href={`https://data.worldbank.org/indicator/${i.id}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {i.name} — {i.id}
+        </a>
+        <br />
+        {i.attribution}. CC BY 4.0. Missing observations remain unavailable; each value carries its
+        year.
+      </p>
+    ))}
+    <h2>Constants and formulas</h2>
+    <p>
+      Science tools link to BIPM and NASA reference material where applicable. Other deterministic
+      tools publish their equations directly. A user-selected return, inflation rate or lifespan is
+      an assumption, not a data-source observation.
+    </p>
+    <h2>Freshness and quality</h2>
+    <p>
+      Snapshot age, observation year and source publication time have distinct meanings. A recent
+      download can still contain old observations. Global country selection does not guarantee
+      equivalent definitions or complete coverage.
+    </p>
+  </section>
+</Layout>

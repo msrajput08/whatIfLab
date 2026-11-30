@@ -1,0 +1,49 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { policies } from '../../lib/policies';
+export function getStaticPaths() {
+  return Object.entries(policies).map(([page, content]) => ({
+    params: { page },
+    props: { content, page },
+  }));
+}
+const { content, page } = Astro.props;
+const email = import.meta.env.PUBLIC_CONTACT_EMAIL;
+---
+
+<Layout title={content.title} description={content.intro}>
+  <article class="prose" lang="en" dir="ltr">
+    <div class="eyebrow">Our standards · Updated 30 November 2026</div>
+    <h1>{content.title}</h1>
+    <p>{content.intro}</p>
+    {content.sections.map((s) => (
+      <section>
+        <h2>{s.heading}</h2>
+        <p>
+          {page === 'contact' && s.heading === 'Contact availability' && email
+            ? `Contact the project at ${email}. Please avoid sending sensitive information.`
+            : s.text}
+        </p>
+      </section>
+    ))}
+    {page === 'contact' && (
+      <p>
+        {email ? (
+          <a href={`mailto:${email}`}>{email}</a>
+        ) : (
+          <a
+            href="https://github.com/msrajput08/whatIfLab/issues"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Report a non-sensitive issue on GitHub
+          </a>
+        )}
+      </p>
+    )}
+    <p class="small muted">
+      <a href="/en/data-sources/">Source registry</a> · <a href="/en/privacy/">Privacy</a> ·{' '}
+      <a href="/en/contact/">Contact</a>
+    </p>
+  </article>
+</Layout>

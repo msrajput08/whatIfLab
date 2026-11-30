@@ -1,0 +1,39 @@
+{
+  "name": "whatif-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "astro build && node scripts/build-worker.mjs",
+    "check": "astro check && tsc --noEmit -p tsconfig.worker.json",
+    "test": "vitest run",
+    "test:integration": "node scripts/integration.mjs",
+    "audit:site": "node scripts/audit-site.mjs",
+    "db:migrate:local": "wrangler d1 migrations apply whatif-lab --local",
+    "deploy": "node scripts/preflight.mjs && wrangler deploy",
+    "preview": "wrangler dev --ip 0.0.0.0"
+  },
+  "dependencies": {
+    "astro": "7.4.13",
+    "fast-xml-parser": "5.12.1",
+    "i18n-iso-countries": "7.14.0",
+    "jose": "6.2.18"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@cloudflare/workers-types": "5.20261129.1",
+    "@types/node": "26.6.11",
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "miniflare": "5.20261127.1-beta",
+    "prettier": "3.10.1",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2",
+    "wrangler": "4.169.1"
+  }
+}

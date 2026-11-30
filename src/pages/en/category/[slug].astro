@@ -1,0 +1,67 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { tools } from '../../../lib/tools';
+export function getStaticPaths() {
+  return [...new Set(tools.map((t) => t.category))].map((category) => ({
+    params: { slug: category.toLowerCase().replaceAll(' ', '-') },
+    props: { category },
+  }));
+}
+const { category } = Astro.props;
+const subset = tools.filter((t) => t.category === category);
+const descriptions: Record<string, string> = {
+  Money:
+    'Explore saving, borrowing, prices and household spending. Change the assumptions and see the effect without mistaking a model for a financial forecast.',
+  Science:
+    'Use transparent physical formulas to understand motion, energy and signal delays. Every model states the conditions under which it applies.',
+  Space:
+    'Put distance, gravity and time in perspective. Simple calculations reveal the scale of the solar system without pretending to design a real mission.',
+  Life: 'Turn everyday habits and routines into understandable time and resource budgets. These tools measure quantities, not the value of your choices.',
+  Education:
+    'Practice useful mathematical ideas with worked examples and explicit formulas. Results do not replace the grading rules of a school or institution.',
+  Utilities:
+    'Answer everyday arithmetic and calendar questions with clear conventions, consistent units and visible assumptions.',
+  Travel:
+    'Estimate journey time and measured fuel consumption. Use your own inputs; these are not live traffic, route or travel-price forecasts.',
+  Sports:
+    'Explore sport statistics with transparent arithmetic. Competition-specific rules still determine which inputs belong in an official result.',
+  'What If':
+    'Explore a hypothetical question by identifying what a simple model can actually calculate—and where its conclusions must stop.',
+};
+---
+
+<Layout title={`${category} calculators & explainers`} description={descriptions[category]}>
+  <nav class="breadcrumb">
+    <a href="/en/">Home</a>
+    <span>/</span>
+    <span>{category}</span>
+  </nav>
+  <div class="page-header">
+    <div class="eyebrow">Explore by topic</div>
+    <h1>{category}</h1>
+    <p>{descriptions[category]}</p>
+  </div>
+  <div class="tool-grid">
+    {subset.map((t) => (
+      <article class="tool-card">
+        <h3>
+          <a href={`/en/tools/${t.slug}/`}>{t.title}</a>
+        </h3>
+        <p>{t.description}</p>
+        <span class="tag">{t.kind}</span>
+      </article>
+    ))}
+  </div>
+  <section class="section prose">
+    <h2>How to use this collection</h2>
+    <p>
+      Start with a question, enter values you can justify, and compare more than one scenario. Each
+      calculator gives you a worked example and its assumptions. Results are only as useful as the
+      inputs and model that produce them.
+    </p>
+    <p>
+      <a href="/en/data-sources/">Read our source and data standards</a> or{' '}
+      <a href="/en/tools/">explore another topic</a>.
+    </p>
+  </section>
+</Layout>

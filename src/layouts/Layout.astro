@@ -1,0 +1,323 @@
+---
+import '../styles/global.css';
+import { countries, shells, languageCodes, translate, type ShellLocale } from '../lib/i18n';
+interface Props {
+  title: string;
+  description?: string;
+  locale?: ShellLocale;
+  noindex?: boolean;
+  path?: string;
+  embed?: boolean;
+}
+const {
+  title,
+  description = 'Understand everyday questions with transparent calculations, country data and source-attributed discovery.',
+  locale = 'en',
+  noindex = false,
+  path = Astro.url.pathname,
+  embed = false,
+} = Astro.props;
+const t = (key: string) => translate(locale, key);
+const origin = String(Astro.site).replace(/\/$/, '');
+const canonical = new URL(path, origin).href;
+const canIndex =
+  process.env.ENVIRONMENT === 'production' &&
+  !origin.includes('.invalid') &&
+  !noindex &&
+  locale === 'en';
+const languageNames = new Intl.DisplayNames('en', { type: 'language' });
+---
+
+<!doctype html>
+<html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | WhatIf Lab</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={canIndex ? 'index,follow' : 'noindex,follow'} />
+    <meta property="og:title" content={`${title} | WhatIf Lab`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${origin}/social.png`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#1259b5" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="WhatIf Lab discovery feed"
+      href="/feed.xml"
+    />
+    {canIndex && (
+      <>
+        <link rel="alternate" hreflang="en" href={canonical} />
+        <link rel="alternate" hreflang="x-default" href={canonical} />
+      </>
+    )}
+    <slot name="head" />
+  </head>
+  <body data-locale={locale} class:list={{ 'embed-page': embed }}>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    {!embed && (
+      <>
+        <div class="utility-strip">
+          <div class="container utility-inner">
+            <span>Explore Anything. Understand Everything.</span>
+            <span class="utility-links">
+              <a href="/en/about/" data-i18n="about">
+                {t('about')}
+              </a>
+              <a href="/en/data-sources/" data-i18n="sources">
+                {t('sources')}
+              </a>
+            </span>
+          </div>
+        </div>
+        <header class="container masthead">
+          <a class="brand" href={`/${locale}/`} aria-label="WhatIf Lab home">
+            <span class="brand-icon" aria-hidden="true">
+              W
+            </span>
+            <span>
+              WhatIf<span class="brand-lab"> Lab</span>
+            </span>
+          </a>
+          <form action="/en/search/" role="search" class="header-search">
+            <label class="sr-only" for="global-query">
+              Search tools and topics
+            </label>
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <circle cx="10" cy="10" r="6" />
+              <path d="m15 15 6 6" />
+            </svg>
+            <input
+              id="global-query"
+              name="q"
+              type="search"
+              placeholder={t('search')}
+              maxlength="100"
+            />
+            <button class="search-submit" type="submit">
+              Search
+            </button>
+          </form>
+          <button class="edition-button" id="open-settings" aria-haspopup="dialog">
+            <span class="edition-symbol" aria-hidden="true">
+              ◎
+            </span>
+            <span>
+              <strong id="edition-label">{t('global')}</strong>
+              <small id="language-label">{languageNames.of(locale)}</small>
+            </span>
+            <span aria-hidden="true">⌄</span>
+          </button>
+        </header>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <div class="container nav-inner">
+            <a
+              href={`/${locale}/`}
+              aria-current={path === `/${locale}/` ? 'page' : undefined}
+              data-i18n="home"
+            >
+              {t('home')}
+            </a>
+            <a
+              href="/en/news/"
+              aria-current={path.startsWith('/en/news') ? 'page' : undefined}
+              data-i18n="news"
+            >
+              {t('news')}
+            </a>
+            <a
+              href="/en/tools/"
+              aria-current={path.startsWith('/en/tools') ? 'page' : undefined}
+              data-i18n="tools"
+            >
+              {t('tools')}
+            </a>
+            <a href="/en/category/money/">Money</a>
+            <a href="/en/category/science/">Science</a>
+            <a href="/en/category/space/">Space</a>
+            <a href="/en/category/life/">Life</a>
+            <a href="/en/compare/countries/" data-i18n="compare">
+              {t('compare')}
+            </a>
+          </div>
+        </nav>
+      </>
+    )}
+    {
+      <div
+        id="locale-notice"
+        hidden={locale === 'en'}
+        class="container locale-notice"
+        lang="en"
+        dir="ltr"
+      >
+        Interface preview: selected navigation is translated. Tools, explanations and source content
+        are currently in English. These partial translations are not indexed.
+      </div>
+    }
+    <main id="main" class="container" lang="en" dir="ltr">
+      <slot />
+    </main>
+    {!embed && (
+      <footer>
+        <div class="container footer-grid">
+          <div>
+            <a href="/en/" class="footer-brand">
+              WhatIf Lab
+            </a>
+            <p>
+              Read the context.
+              <br />
+              Explore the numbers.
+              <br />
+              Make sense of your world.
+            </p>
+          </div>
+          <div>
+            <strong>Explore</strong>
+            <a href="/en/tools/">All calculators</a>
+            <a href="/en/news/">WhatIf Live</a>
+            <a href="/en/compare/countries/">Country comparisons</a>
+            <a href="/en/currency/">Currency reference rates</a>
+            <a href="/en/embed/">Embed a tool</a>
+          </div>
+          <div>
+            <strong>Our standards</strong>
+            <a href="/en/editorial/">Editorial policy</a>
+            <a href="/en/corrections/">Corrections</a>
+            <a href="/en/data-sources/">Data & licensing</a>
+            <a href="/en/accessibility/">Accessibility</a>
+            <a href="/en/advertising/">Advertising</a>
+          </div>
+          <div>
+            <strong>About</strong>
+            <a href="/en/about/">About WhatIf Lab</a>
+            <a href="/en/contact/">Contact</a>
+            <a href="/en/privacy/">Privacy & cookies</a>
+            <a href="/en/terms/">Terms of use</a>
+            <a href="/en/localization/">Language coverage</a>
+            <button class="text-button" id="footer-settings">
+              Preferences
+            </button>
+          </div>
+        </div>
+        <div class="container footer-bottom">
+          <span>© {new Date().getUTCFullYear()} WhatIf Lab</span>
+          <span>Calculations explain assumptions. They do not promise outcomes.</span>
+        </div>
+      </footer>
+    )}
+    <dialog id="preferences-dialog" aria-labelledby="preferences-title">
+      <form id="preferences-form">
+        <div class="dialog-header">
+          <h2 id="preferences-title" data-i18n="settings">
+            {t('settings')}
+          </h2>
+          <button type="button" id="close-settings" class="quiet-button" data-i18n="close">
+            {t('close')}
+          </button>
+        </div>
+        <p class="muted">
+          Choose each preference independently. Your choices stay in this browser.
+        </p>
+        <label for="country-filter">Search countries and territories</label>
+        <input id="country-filter" type="search" placeholder="Country name or ISO code" />
+        <label for="country" data-i18n="country">
+          {t('country')}
+        </label>
+        <select id="country" name="country">
+          <option value="GLOBAL">Global edition</option>
+          {countries.map((c) => (
+            <option value={c.code}>
+              {c.name} ({c.code})
+            </option>
+          ))}
+        </select>
+        <div class="form-grid">
+          <div>
+            <label for="locale" data-i18n="language">
+              {t('language')}
+            </label>
+            <select id="locale" name="locale">
+              {shells.map((l) => (
+                <option value={l}>
+                  {new Intl.DisplayNames(l, { type: 'language' }).of(l)}
+                  {l === 'en' ? '' : ' · partial UI'}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label for="currency" data-i18n="currency">
+              {t('currency')}
+            </label>
+            <select id="currency" name="currency">
+              {Intl.supportedValuesOf('currency').map((c) => (
+                <option value={c}>{c}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label for="units" data-i18n="units">
+              {t('units')}
+            </label>
+            <select id="units" name="units">
+              <option value="metric">Metric</option>
+              <option value="imperial">Imperial / US</option>
+            </select>
+          </div>
+          <div>
+            <label for="newsLanguage">Source language</label>
+            <select id="newsLanguage" name="newsLanguage">
+              <option value="all">All source languages</option>
+              {languageCodes.map((c) => (
+                <option value={c}>{languageNames.of(c)}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+        <label for="timeZone">Time zone</label>
+        <select id="timeZone" name="timeZone">
+          <option value="UTC">UTC</option>
+          {Intl.supportedValuesOf('timeZone').map((z) => (
+            <option value={z}>{z}</option>
+          ))}
+        </select>
+        <p class="small muted">
+          Currency changes the unit used for your own inputs; it does not convert them.
+          Source-language filters do not translate stories.{' '}
+          <a href="/en/localization/">Coverage details</a>.
+        </p>
+        <button type="submit" class="button" data-i18n="save">
+          {t('save')}
+        </button>
+        <p id="preferences-status" role="status"></p>
+      </form>
+    </dialog>
+    <noscript>
+      <div class="container notice">
+        JavaScript is required to change calculator inputs and preferences. Default examples,
+        explanations and source links remain readable.
+      </div>
+    </noscript>
+    <script>
+      import '../client/site';
+    </script>
+  </body>
+</html>

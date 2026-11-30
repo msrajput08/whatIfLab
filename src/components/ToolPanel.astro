@@ -1,0 +1,135 @@
+---
+import type { Tool } from '../lib/types';
+import { calculate, defaults } from '../lib/tools';
+interface Props {
+  tool: Tool;
+}
+const { tool } = Astro.props;
+const result = calculate(tool, defaults(tool));
+---
+
+<div class="tool-layout" data-tool={tool.slug} lang="en" dir="ltr">
+  <section class="input-panel" aria-labelledby="inputs-title">
+    <h2 id="inputs-title">Set your scenario</h2>
+    <form id="calculator-form" novalidate>
+      <div class="form-grid">
+        {tool.fields.map((f) => (
+          <div>
+            <label for={`input-${f.key}`}>
+              {f.label}{' '}
+              {f.unit && (
+                <span class="input-unit" data-unit-for={f.key}>
+                  ({f.unit === 'currency' ? 'USD' : f.unit})
+                </span>
+              )}
+            </label>
+            {f.type === 'select' ? (
+              <select id={`input-${f.key}`} name={f.key}>
+                {f.options?.map((o) => (
+                  <option value={o.value} selected={o.value === f.value}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <input
+                id={`input-${f.key}`}
+                name={f.key}
+                type={f.type === 'date' ? 'date' : 'number'}
+                min={f.min}
+                max={f.max}
+                step={f.step ?? 'any'}
+                value={f.value}
+                required
+                inputmode={f.type === 'date' ? undefined : 'decimal'}
+              />
+            )}
+          </div>
+        ))}
+      </div>
+      <div class="actions">
+        <button class="button" type="submit" data-i18n="calculate">
+          Calculate
+        </button>
+        <button class="button secondary" type="reset" data-i18n="reset">
+          Reset
+        </button>
+      </div>
+      <p id="calculation-error" class="error" role="alert"></p>
+    </form>
+    <p class="small muted">
+      {tool.kind === 'scenario'
+        ? 'Hypothetical scenario · change any assumption.'
+        : 'Deterministic calculation · inputs are checked.'}{' '}
+      Calculations run in your browser.
+    </p>
+  </section>
+  <section class="result-panel" aria-labelledby="results-title">
+    <h2 id="results-title" data-i18n="results">
+      Your results
+    </h2>
+    <div id="result-metrics" aria-live="polite" aria-atomic="true">
+      {result.metrics.map((m) => (
+        <div class="metric">
+          <span class="metric-label">{m.label}</span>
+          <span class="metric-value">
+            {new Intl.NumberFormat('en', {
+              maximumFractionDigits: m.digits ?? 2,
+              ...(m.unit === 'currency' ? { style: 'currency', currency: 'USD' } : {}),
+            }).format(m.value)}{' '}
+            {m.unit && m.unit !== 'currency' && <span class="metric-unit">{m.unit}</span>}
+          </span>
+        </div>
+      ))}
+    </div>
+    <p id="result-note" class="small muted">
+      {result.note}
+    </p>
+    <div id="result-chart" class="chart"></div>
+  </section>
+</div>
+<div class="actions" lang="en">
+  <button id="open-share" class="button secondary" data-i18n="share">
+    Share result
+  </button>
+  <button id="download-csv" class="button secondary" data-i18n="download">
+    Download CSV
+  </button>
+  <button id="download-image" class="button secondary">
+    Download result image
+  </button>
+  <button id="print-result" class="quiet-button">
+    Print
+  </button>
+</div>
+<div id="share-panel" class="share-options" hidden lang="en">
+  <h3>Share a tool or your scenario</h3>
+  <label class="check-label">
+    <input id="include-inputs" type="checkbox" />
+    <span>
+      Include my current inputs and currency in the link. Anyone with this link can read them. Avoid
+      personal or sensitive information.
+    </span>
+  </label>
+  <div class="actions">
+    <button id="copy-result" class="button" data-i18n="copy">
+      Copy link
+    </button>
+    <button id="native-share" class="button secondary">
+      Share with an app
+    </button>
+    <a
+      id="whatsapp-share"
+      class="button secondary"
+      href="https://wa.me/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      WhatsApp
+    </a>
+  </div>
+  <p id="share-status" role="status" class="small"></p>
+</div>
+<script>
+  import '../client/calculator';
+</script>
