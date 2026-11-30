@@ -1,6 +1,6 @@
 # Verification evidence
 
-Recorded local verification began on 30 November 2026 UTC (1 December in India). Machine logs are in [docs/evidence](docs/evidence); only trailing whitespace was normalized for Git. They describe local execution, not GitHub Actions or a production deployment.
+Recorded local verification began on 30 November 2026 UTC (1 December in India). Machine logs are in [docs/evidence](docs/evidence); only trailing whitespace was normalized for Git. These files describe local execution. Independently, the implementation commit `593d5ff50852249036868eb7ef807e642b7af161` passed both [push CI](https://github.com/msrajput08/whatIfLab/actions/runs/46510484902) and [PR CI](https://github.com/msrajput08/whatIfLab/actions/runs/46510506954) on GitHub. No production deployment is claimed.
 
 | Check                        | Result                                                                       | Evidence                                     |
 | ---------------------------- | ---------------------------------------------------------------------------- | -------------------------------------------- |

@@ -1,6 +1,6 @@
 # WhatIf Lab — development delivery report
 
-**1 December 2026, India time. Status: tested local implementation; remote publication and commercial launch pending.**
+**1 December 2026, India time. Status: source published on GitHub; commercial launch pending.**
 
 ## 1. Implemented functionality
 
@@ -8,7 +8,9 @@ Astro/TypeScript editorial website, browser calculations, result charts/tables/e
 
 ## 2. Repository and pull request
 
-Target: https://github.com/msrajput08/whatIfLab. Local branch: `feat/global-platform`. The remote repository was confirmed empty. Command-line push failed due to missing authentication. No remote implementation commit or PR is claimed. The connected API requires an existing commit for the available branch/commit operations. A minimal README-only main initialization requires the owner's explicit approval under the original brief; implementation can then be published to the feature branch for a draft PR.
+Repository: [msrajput08/whatIfLab](https://github.com/msrajput08/whatIfLab). The owner authorized publication after review of the local package. `main` contains the initial README baseline; all implementation is published on [`feat/global-platform`](https://github.com/msrajput08/whatIfLab/tree/feat/global-platform). [Draft PR #1](https://github.com/msrajput08/whatIfLab/pull/1) targets main.
+
+The implementation commit is `593d5ff50852249036868eb7ef807e642b7af161`; its Git tree `0b832474bf4c01efe9170fc57c68d19c839cbed3` matches the tested local source exactly. Subsequent documentation commits record this handoff. GitHub Actions passed for both the implementation push and PR ([PR run](https://github.com/msrajput08/whatIfLab/actions/runs/46510506954)); any later head checks remain visible on the PR. No merge or deployment is claimed.
 
 ## 3. Deployment URL
 
@@ -36,7 +38,7 @@ Configured cron: 15 minutes; NASA/USGS eligible every 15 minutes, ECB hourly, Wo
 
 ## 9. Testing
 
-183 unit tests and 32 Worker/D1 integration checks passed. Type checking and production build passed. The static audit checked 106 HTML pages, 3,159 local links/assets and 36 JSON-LD blocks without reported errors. npm reported zero known dependency vulnerabilities. Logs are included in docs/evidence; no GitHub Actions success is claimed.
+183 unit tests and 32 Worker/D1 integration checks passed. Type checking and production build passed. The static audit checked 106 HTML pages, 3,159 local links/assets and 36 JSON-LD blocks without reported errors. npm reported zero known dependency vulnerabilities. Local logs are included in docs/evidence; GitHub Actions results are separately available on PR #1.
 
 ## 10. Security findings
 
@@ -64,7 +66,7 @@ Modeled Workers Paid infrastructure is $5/month for the 10k, 100k and 1m pagevie
 
 ## 16. External dependencies
 
-Owner-approved GitHub initialization, Cloudflare account/access, D1 provisioning, real domain, monitored contact mailbox, Access identity configuration and release approval. Future advertising requires publisher/consent setup; broad news requires dependable additional sources and reuse rights.
+Cloudflare account/access, D1 provisioning, real domain, monitored contact mailbox, Access identity configuration and release approval. Future advertising requires publisher/consent setup; broad news requires dependable additional sources and reuse rights.
 
 ## 17. Known limitations
 
@@ -72,8 +74,8 @@ The full multilingual/global news brief is incomplete. Full translated publishin
 
 ## 18. Exact owner steps
 
-First approve one minimal README-only initialization on main, or initialize the empty repo yourself, so the implementation can be published on its dedicated branch and a draft PR opened. Then provide the intended HTTPS domain, public contact mailbox and authorized Cloudflare deployment access. Approve a budget/plan, configure real admin identities and follow DEPLOYMENT.md for D1/Access/smoke tests. Review the honest launch scope and authorize production only after its blockers are resolved. Never send account passwords or tokens in a public issue.
+Review PR #1 and its checks, then provide the intended HTTPS domain, public contact mailbox and authorized Cloudflare deployment access. Approve a budget/plan, configure real admin identities and follow DEPLOYMENT.md for D1/Access/smoke tests. Review the honest launch scope and authorize production only after its blockers are resolved. Never send account passwords or tokens in a public issue.
 
 ## 19. Launch verdict
 
-**Ready for source review and approved staging preparation. Not ready to claim the entire master brief or commercial platform complete.** The delivered work is functioning source with recorded local evidence; no traffic, rankings, revenue, remote PR or deployment is invented.
+**Ready for source review and approved staging preparation. Not ready to claim the entire master brief or commercial platform complete.** The delivered work is published source with recorded local evidence and a draft PR. Traffic, rankings, revenue and deployment remain unestablished.

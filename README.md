@@ -2,7 +2,7 @@
 
 An editorial-style collection of 36 interactive calculators, dated country and currency comparisons, and attributed official-source news discovery. Built with Astro, TypeScript, a Cloudflare Worker and D1. Calculations run in the browser; no AI or paid data API is required for the implemented tools.
 
-**Status: locally verified development release; not deployed or commercially ready.** English tool content is complete. Five other languages have partial interface translations. Source coverage is NASA/USGS, not a comprehensive world newsroom. Advertising and third-party analytics are disabled. Read [DELIVERY_REPORT.md](DELIVERY_REPORT.md) for the full status and [PRODUCTION_READINESS.md](PRODUCTION_READINESS.md) for blockers.
+**Status: development source published in [PR #1](https://github.com/msrajput08/whatIfLab/pull/1); not deployed or commercially ready.** English tool content is complete. Five other languages have partial interface translations. Source coverage is NASA/USGS, not a comprehensive world newsroom. Advertising and third-party analytics are disabled. Read [DELIVERY_REPORT.md](DELIVERY_REPORT.md) for the full status and [PRODUCTION_READINESS.md](PRODUCTION_READINESS.md) for blockers.
 
 ## Run locally
 

@@ -4,9 +4,9 @@
 
 ## 1. Establish the review branch
 
-Target repository: `msrajput08/whatIfLab`; local branch: `feat/global-platform`. At handoff the remote repository is empty. Command-line push failed because this environment has no GitHub push credential. The connected GitHub API can write after a repository baseline exists, but its commit API requires an existing parent.
+Target repository: [msrajput08/whatIfLab](https://github.com/msrajput08/whatIfLab). The owner authorized repository publication. A README-only baseline is on `main`; all implementation is on [`feat/global-platform`](https://github.com/msrajput08/whatIfLab/tree/feat/global-platform), reviewed through [draft PR #1](https://github.com/msrajput08/whatIfLab/pull/1).
 
-The owner's brief requires explicit approval before any direct write to `main`. The proposed exception is one small README-only initialization commit on `main`, then all implementation on `feat/global-platform` and a draft PR. Do not merge implementation into main or claim a PR exists until those operations actually succeed. An owner can alternatively initialize the repository themselves or provide an authenticated development-branch push environment.
+The remote implementation tree was verified against the tested local source. Review the PR and its CI checks before merging. No application deployment or production merge is implied by publishing source.
 
 ## 2. Create a separate staging deployment
 
@@ -43,7 +43,7 @@ For production, review `PRODUCTION_READINESS.md`, set a production database/orig
 
 ## GitHub Actions
 
-`ci.yml` verifies feature pushes and PRs. No Actions run has been claimed yet. `deploy.yml` is manual `workflow_dispatch`, not automatic main-branch deployment. Configure the GitHub `production` environment with a required reviewer, allowed branches and scoped Cloudflare secrets before enabling it. The environment label alone does not enforce approval. Manual workflows generally need to be present on the default branch before the GitHub UI exposes them.
+`ci.yml` verifies feature pushes and PRs. The first implementation push and PR checks both passed; inspect the PR for the current head result. `deploy.yml` is manual `workflow_dispatch`, not automatic main-branch deployment. Configure the GitHub `production` environment with a required reviewer, allowed branches and scoped Cloudflare secrets before enabling it. The environment label alone does not enforce approval. Manual workflows generally need to be present on the default branch before the GitHub UI exposes them.
 
 ## Rollback
 

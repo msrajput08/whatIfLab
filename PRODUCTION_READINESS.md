@@ -23,11 +23,11 @@
 | Performance                | Bundle sizes measured                                             | Real staging load/latency and field metrics                        |
 | Deployment                 | Build successful, preflight and migration scripts                 | Domain, credentials, D1, Access and approved staging release       |
 | Costs                      | Explicit model and code limits                                    | Account budgets, measured usage and recipient alerts               |
-| Repository review          | Local feature branch and source package                           | Authorized empty-repo initialization, remote commit and PR         |
+| Repository review          | Source published; draft PR #1 opened; implementation CI passed    | Owner review/merge                                                 |
 
 ## Release sequence
 
-1. Approve the minimal repository baseline or initialize it as owner, then publish/review the development branch and run CI.
+1. Review [PR #1](https://github.com/msrajput08/whatIfLab/pull/1), confirm its CI result, and approve the intended merge/release scope.
 2. Supply the real domain, monitored contact mailbox and authorized Cloudflare staging access. Configure D1 and Access following DEPLOYMENT.md.
 3. Complete deployed smoke, mobile, manual accessibility, abuse and load tests. Verify live source refresh and restoration from backup.
 4. Decide a truthful launch scope. A limited English calculator/data release can be evaluated separately from a global multilingual news/ad business. Do not silently redefine the owner's full master brief as complete.

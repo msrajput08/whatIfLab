@@ -1,4 +1,4 @@
-# Proposed PR: Build WhatIf Lab calculator and source-discovery foundation
+# PR: Build WhatIf Lab calculator and source-discovery foundation
 
 The empty repository has no usable application. This change adds 36 validated browser calculators, dated country/FX comparisons and an attributed official-source feed in a responsive Astro interface, with a Cloudflare Worker/D1 backend and authenticated editorial administration.
 
@@ -22,4 +22,4 @@ Use Node 24 and `npm ci`. Set the actual D1 ID and matching build/runtime PUBLIC
 
 No live deployment, general world newsroom, full translated catalogue, active analytics, CMP or advertising integration. GDELT is disabled; NASA/USGS coverage is narrow. Local browser/performance tests do not replace deployed smoke, load, screen-reader or operational testing. See PRODUCTION_READINESS.md. Owner approval is required for merging/main changes and production release. Roll back the Worker separately from D1, preserving a database backup and correction/audit state; detailed steps are in DEPLOYMENT.md.
 
-This file is a prepared description, not evidence that a PR has been opened.
+Published as [draft PR #1](https://github.com/msrajput08/whatIfLab/pull/1). Deployment and commercial launch remain pending.
