@@ -28,7 +28,7 @@ npm run test:integration
 npm audit --audit-level=high
 ```
 
-Recorded results: 191 unit tests, 65 Worker/D1 integration checks, 111 generated HTML pages and 4,206 checked internal links/assets. Evidence and the limits of browser/accessibility testing are in [TESTING.md](TESTING.md). These counts describe the recorded run, not a promise about future dependency versions.
+Recorded results: 191 unit tests, nine deployment safety tests, 65 Worker/D1 integration checks, 111 generated HTML pages and 4,206 checked internal links/assets. Evidence and the limits of browser/accessibility testing are in [TESTING.md](TESTING.md). These counts describe the recorded run, not a promise about future dependency versions.
 
 ## Project map
 
@@ -48,4 +48,4 @@ Recorded results: 191 unit tests, 65 Worker/D1 integration checks, 111 generated
 
 [Architecture](ARCHITECTURE.md) · [Product scope](PRODUCT_SPECIFICATION.md) · [Data and licensing](DATA_SOURCES.md) · [Localization](LOCALIZATION.md) · [SEO](SEO_STRATEGY.md) · [Monetization](MONETIZATION.md) · [Security](SECURITY.md) · [Testing](TESTING.md) · [Deployment and rollback](DEPLOYMENT.md) · [Costs](COST_MODEL.md) · [Contributing](CONTRIBUTING.md)
 
-The placeholder `.invalid` origin is intentional: deployment preflight rejects it, and staging pages stay out of search. No production database, credentials, domain, advertisement account or revenue is included. Original source material retains its provider's terms; this repository does not grant additional rights to that material.
+The owner-selected production origin, support email and admin allowlist are configured. Cloudflare Builds must use branch `feat/global-platform`, the repository root, build command `npm ci && npm run build`, and deploy command `npm run deploy`. The release script resolves D1, applies migrations before upload and then checks live routes; see DEPLOYMENT.md. The latest code verification passed, but Cloudflare deployment and signed-in admin access remain unverified. No advertisement account or revenue is included. Original source material retains its provider's terms; this repository does not grant additional rights to that material.

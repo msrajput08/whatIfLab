@@ -15,7 +15,7 @@ The requested deliverable is a live production service. This checklist records t
 | Advertising | Gated publisher/CMP/placement loader, ads.txt, withdrawal and kill switch | Real publisher approval, domain and CMP account validation; no revenue |
 | Admin/security | Signed JWT validation, allowlist, revision guards, bounded inputs, API limits and audit trail | Actual Access/MFA/alternate-host verification and account policies |
 | Operations | D1 readiness probe, source status, failure/budget alerts and scheduled retention | Deployment, account alerts/recipients, backup/restore and incident exercise |
-| Quality evidence | 191 unit tests, 65 Worker/D1 checks, 111 static pages, 4,206 local links/assets | Deployed smoke/load tests and manual accessibility review |
+| Quality evidence | 191 unit tests, nine deployment tests, 65 Worker/D1 checks, 111 static pages, 4,206 local links/assets | Deployed smoke/load tests and manual accessibility review |
 | Repository | Feature branch and PR #1; source-level CI | Explicit main merge scope and verified release configuration |
 
 ## Information needed for the live setup

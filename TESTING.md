@@ -53,3 +53,12 @@ Use the verification commands in README with Node 24. Rebuild after changing sou
 The `phase2-*` logs in docs/evidence supersede earlier count/size evidence. Tests additionally cover FTS publication/retraction, safe query syntax, category preservation, complete translation review/publish/source-invalidation, localized search and sitemaps, consent-only collection, event idempotency, invalid metrics, measurement/ad gates, homepage news pause and schema-aware readiness. All provider integration responses are fixtures in an ephemeral database; actual source snapshots are separate.
 
 A local Chromium UI session observed mixed search results and the article-only filter, an original explainer with headings/sources, its embedded interest-rate comparison changing from a 119.42 difference to 0.00 when both rates were set to 5%, privacy opt-in and later withdrawal, hidden ad option without configuration, the six-article listing and geographic search returning Germany. Server consent/deduplication semantics are independently exercised in D1 integration tests. No live Google ad/CMP account was used.
+
+
+## Production deployment patch — 1 December 2026
+
+Commit `eb684f24f8378f900f7d79ab1d9406f2f69b8c8e` passed both [push CI](https://github.com/msrajput08/whatIfLab/actions/runs/46642156795) and [PR CI](https://github.com/msrajput08/whatIfLab/actions/runs/46642166214). This run includes 191 unit tests, nine additional Node deployment tests, 65 Worker/D1 checks, the build/static audit, dependency audit and a successful Wrangler deployment dry run.
+
+Deployment tests check existing-database reuse, first-create idempotence, concurrent creation, authorization failures without accidental creation, pinned database/account mismatches, owner metadata, placeholder rejection and stale-release health rejection. These tests use injected database operations; they do not claim a real account was provisioned.
+
+The Cloudflare build associated with this commit failed. The owner's supplied earlier log showed no package/dependency discovery and the default npx wrangler deploy command, which could not locate static assets. Build branch/root/commands must be corrected in Cloudflare; successful GitHub CI or a dry run is not a successful live release.
