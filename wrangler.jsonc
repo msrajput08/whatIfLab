@@ -24,9 +24,6 @@
       "*/15 * * * *"
     ]
   },
-  "limits": {
-    "cpu_ms": 50
-  },
   "observability": {
     "enabled": true,
     "head_sampling_rate": 0.1
