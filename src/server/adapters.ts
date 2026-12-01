@@ -2,6 +2,7 @@ import { XMLParser } from 'fast-xml-parser';
 import { providers, indicators } from '../lib/providers';
 import { countries, languageCodes } from '../lib/i18n';
 import { strictDate } from '../lib/math';
+import worldGeography from '../lib/geography.json';
 const languageNames = new Intl.DisplayNames('en', { type: 'language' });
 const languageLookup = new Map(
   languageCodes.map((code) => [languageNames.of(code)?.toLowerCase(), code]),
@@ -89,40 +90,57 @@ async function hash(s: string) {
     .map((v) => v.toString(16).padStart(2, '0'))
     .join('');
 }
+export function classifyTopic(title: string) {
+  const groups: [string, RegExp][] = [
+    ['Economy', /inflation|interest rate|gdp|econom|monetary/i],
+    ['Environment', /climate|emission|environment|carbon|flood/i],
+    ['Health', /health|hospital|vaccine|disease/i],
+    ['Technology', /technology|artificial intelligence|cyber|software/i],
+    ['Education', /school|student|education|universit/i],
+    ['Sports', /sport|football|cricket|olympic/i],
+    ['Business', /business|trade|investment|company/i],
+  ];
+  return groups.find(([, re]) => re.test(title))?.[0] || 'World';
+}
 export const clusterKey = (title: string) =>
   title
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim()
     .slice(0, 180);
-function geography(title: string) {
-  const lower = title.toLowerCase();
-  const aliases: [string, string][] = [
-    ['united states', 'US'],
-    ['japan', 'JP'],
-    ['indonesia', 'ID'],
-    ['fiji', 'FJ'],
-    ['chile', 'CL'],
-    ['philippines', 'PH'],
-    ['new zealand', 'NZ'],
-    ['tonga', 'TO'],
-    ['papua new guinea', 'PG'],
-    ['alaska', 'US'],
-    ['california', 'US'],
-    ['puerto rico', 'PR'],
-    ['taiwan', 'TW'],
-  ];
-  const matches = aliases.filter(([name]) => new RegExp(`\\b${name}\\b`, 'i').test(lower));
-  const country = matches.length === 1 ? matches[0][1] : null;
-  const region =
-    country && ['JP', 'ID', 'PH', 'TW'].includes(country)
-      ? 'Asia'
-      : country && ['FJ', 'NZ', 'TO', 'PG'].includes(country)
-        ? 'Oceania'
-        : country && ['CL', 'US', 'PR'].includes(country)
-          ? 'Americas'
-          : null;
-  return { country, region, geo_inferred: country ? 1 : 0 };
+const geoWords = (s: string) =>
+  s
+    .normalize('NFKD')
+    .replace(/\p{M}/gu, '')
+    .toLocaleLowerCase()
+    .match(/[\p{L}\p{N}]+/gu) || [];
+const geoAliases = new Map<string, string | null>();
+for (const c of worldGeography)
+  for (const name of [c.name, ...c.aliases]) {
+    if (name.length < 4 || ['Georgia', 'Jordan', 'Chad', 'Turkey'].includes(name)) continue;
+    const key = geoWords(name).join(' ');
+    if (!key) continue;
+    if (geoAliases.has(key) && geoAliases.get(key) !== c.code) geoAliases.set(key, null);
+    else geoAliases.set(key, c.code);
+  }
+for (const [name, code] of [
+  ['alaska', 'US'],
+  ['california', 'US'],
+  ['tbilisi', 'GE'],
+  ['turkiye', 'TR'],
+  ['taiwan', 'TW'],
+])
+  geoAliases.set(name, code);
+export function geography(title: string) {
+  const words = geoWords(title),
+    names = new Set<string>();
+  for (let i = 0; i < words.length; i++)
+    for (let n = 1; n <= Math.min(8, words.length - i); n++) {
+      const match = geoAliases.get(words.slice(i, i + n).join(' '));
+      if (match) names.add(match);
+    }
+  const country = names.size === 1 ? [...names][0] : null;
+  return { country, region: country ? regionFor(country) : null, geo_inferred: country ? 1 : 0 };
 }
 export async function parseStories(
   id: string,
@@ -130,9 +148,14 @@ export async function parseStories(
   now = new Date().toISOString(),
 ): Promise<Story[]> {
   let rows: any[] = [];
-  if (id === 'nasa') {
+  const provider = providers.find((p) => p.id === id);
+  if (provider?.type === 'rss') {
     const parsed = parseXml(body);
     const items = parsed.rss?.channel?.item;
+    rows = items ? (Array.isArray(items) ? items : [items]) : [];
+  } else if (provider?.type === 'atom') {
+    const parsed = parseXml(body);
+    const items = parsed.feed?.entry;
     rows = items ? (Array.isArray(items) ? items : [items]) : [];
   } else if (id === 'usgs') {
     const parsed = JSON.parse(body);
@@ -149,31 +172,57 @@ export async function parseStories(
       const p = id === 'usgs' ? row.properties : row;
       const title = textOnly(id === 'usgs' ? p.title : p.title);
       if (title.length < 5) continue;
-      const url = canonicalUrl(id === 'nasa' ? p.link : p.url);
+      const link =
+        provider?.type === 'atom'
+          ? (Array.isArray(p.link)
+              ? p.link.find((x: any) => x['@_rel'] === 'alternate')
+              : p.link)?.['@_href']
+          : provider?.type === 'rss'
+            ? p.link
+            : p.url;
+      const url = canonicalUrl(link);
       const host = new URL(url).hostname;
       if (id === 'nasa' && host !== 'www.nasa.gov' && !host.endsWith('.nasa.gov')) continue;
       if (id === 'usgs' && host !== 'earthquake.usgs.gov') continue;
+      if (
+        provider &&
+        ['rss', 'atom'].includes(provider.type) &&
+        id !== 'nasa' &&
+        host !== provider.host
+      )
+        continue;
+      if (id === 'ecb-news' && !new URL(url).pathname.replace(/\/+/g, '/').startsWith('/press/pr/'))
+        continue;
       const raw =
-        id === 'nasa'
+        provider?.type === 'rss'
           ? p.pubDate
-          : id === 'usgs'
-            ? p.time
-            : p.seendate?.replace(
-                /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/,
-                '$1-$2-$3T$4:$5:$6Z',
-              );
+          : provider?.type === 'atom'
+            ? p.published || p.updated
+            : id === 'usgs'
+              ? p.time
+              : p.seendate?.replace(
+                  /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/,
+                  '$1-$2-$3T$4:$5:$6Z',
+                );
       const d = new Date(raw);
       if (!Number.isFinite(+d) || +d > new Date(now).getTime() + 300000) continue;
       const updated = id === 'usgs' ? new Date(p.updated) : d;
       if (!Number.isFinite(+updated)) continue;
       const geo =
-        id === 'usgs' ? geography(title) : { country: null, region: null, geo_inferred: 0 };
+        id === 'fed' ? { country: 'US', region: 'Americas', geo_inferred: 0 } : geography(title);
       output.push({
         id: await hash(url),
         url,
         title,
         source_id: id,
-        topic: id === 'nasa' ? 'Space' : 'Science',
+        topic:
+          id === 'nasa'
+            ? 'Space'
+            : id === 'usgs'
+              ? 'Science'
+              : ['fed', 'ecb-news'].includes(id)
+                ? 'Economy'
+                : classifyTopic(title),
         ...geo,
         language:
           id === 'gdelt'
@@ -187,7 +236,12 @@ export async function parseStories(
         source_status: id === 'usgs' ? textOnly(p.status, 30) : 'official source announcement',
         correction: null,
         revision: 1,
-        related_tool: id === 'nasa' ? 'light-travel-time' : null,
+        related_tool:
+          id === 'nasa'
+            ? 'light-travel-time'
+            : ['fed', 'ecb-news'].includes(id)
+              ? 'interest-rate-impact'
+              : null,
       });
     } catch {
       continue;
@@ -288,22 +342,5 @@ export function rankStories(
     : selected;
 }
 export function regionFor(country: string): string | null {
-  if (
-    'US CA MX BR AR CL CO PE PR CR GT EC UY VE PA BO HN SV NI CU DO HT JM TT'
-      .split(' ')
-      .includes(country)
-  )
-    return 'Americas';
-  if (
-    'JP CN IN ID PH TH VN SG MY KR TW PK BD NP LK AF IR IQ IL AE SA TR'.split(' ').includes(country)
-  )
-    return 'Asia';
-  if ('AU NZ FJ TO PG WS VU SB'.split(' ').includes(country)) return 'Oceania';
-  if (
-    'GB FR DE IT ES PT NL BE CH AT IE NO SE FI DK PL CZ UA RO GR HU IS'.split(' ').includes(country)
-  )
-    return 'Europe';
-  if ('ZA NG KE EG MA DZ GH ET TZ UG SN CM AO ZM ZW BW NA MZ'.split(' ').includes(country))
-    return 'Africa';
-  return null;
+  return worldGeography.find((c) => c.code === country)?.region || null;
 }

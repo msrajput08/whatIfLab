@@ -43,15 +43,18 @@ export function sameOrigin(request: Request) {
     request.headers.get('content-type')?.split(';')[0] === 'application/json'
   );
 }
-export function securityHeaders(response: Response, path: string, production = false) {
+export function securityHeaders(response: Response, path: string, production = false, ads = false) {
   const h = new Headers(response.headers);
   const embed = path.startsWith('/en/embed/') && path !== '/en/embed/';
+  const vendors = ads
+    ? ' https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.googletagservices.com'
+    : '';
   h.set('X-Content-Type-Options', 'nosniff');
   h.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   h.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
   h.set(
     'Content-Security-Policy',
-    `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'self'; frame-ancestors ${embed ? '*' : "'self'"}`,
+    `default-src 'self'; script-src 'self'${vendors}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:${vendors}; font-src 'self'; connect-src 'self'${vendors}; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'self'${vendors}; frame-ancestors ${embed ? '*' : "'self'"}`,
   );
   if (!embed) h.set('X-Frame-Options', 'SAMEORIGIN');
   if (production) h.set('Strict-Transport-Security', 'max-age=31536000');

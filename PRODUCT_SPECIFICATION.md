@@ -19,19 +19,27 @@ Two additional data experiences compare country population/GDP/life expectancy a
 
 ## Public experience
 
-Editorial masthead, compact navigation, search, category browsing, original tool descriptions, accessible chart tables, source attribution, independent edition/language/currency/unit settings, RTL shell, policies, contact route and empty/error states are implemented. The taxonomy defines 24 categories; only nine populated categories are public landing pages. Empty categories are not manufactured for SEO.
+Editorial masthead, compact navigation, search, category browsing, original tool descriptions, accessible chart tables, source attribution, independent edition/language/currency/unit settings, RTL shell, policies, contact route and empty/error states are implemented. The taxonomy defines 24 categories; nine calculator categories are static landing pages, with additional populated editorial categories served by D1. Empty categories are not manufactured for SEO.
 
 ## Editorial and administration
 
 Authorized editors can review/correct/retract source stories, manage original articles and categories, inspect provider health and jobs, maintain translation review states, inspect datasets and audit records, and pause news or the site. Revision checks reject conflicting edits. An enabled source is not equivalent to a verified factual article; source status and geography inference remain visible.
 
-## Explicitly incomplete scope
+## Commercial workflows implemented
 
-- Comprehensive breaking news across all countries, topics and languages; additional publisher agreements and sources are needed.
-- Native-reviewed full translations of tools/articles, localized editorial workflows, automatic translated publication and cross-language clustering.
-- General article/full-text search, personalized accounts, push notifications, measured trending/popularity and audience growth analytics.
-- Advanced physical simulations, maps, historical CPI, local tax/minimum-wage/cost-of-living datasets, weather, football/tournament engines and additional proposed tools beyond this catalogue.
-- Active advertising, a consent management platform, publisher verification, revenue reporting and automated monetization optimization.
-- Production deployment, operational alerting, live security review, load testing and real-user performance measurements.
+Published-content search covers calculators, original articles, reviewed article translations and attributed news. Six sourced original explainers include embedded calculators. The geographic explorer covers 249 ISO countries/territories with approximate positions, region mappings and an accessible table; missing area data is shown as unavailable.
 
-These are engineering and operational backlog items, not all external-account blockers. The complete master brief is therefore not fully delivered by this development release.
+Opt-in first-party measurement records page views, tool completions, share/download/search actions, session starts, return observations and Web Vitals samples. Admin displays aggregate dimensions and arithmetic means with limitations. Coverage trends count connected-source items in two 24-hour windows; popular tools require at least five observed completions. Neither is presented as worldwide popularity or total traffic.
+
+Article translations progress from draft to reviewed to published. The unchanged reviewed version appears at a locale URL, in full-text search, reciprocal hreflang and its sitemap. A source revision withdraws the translation for review. Public source status and admin source-failure/daily-budget alerts are implemented. Ad slots, ads.txt and the Google CMP/AdSense loader remain off until real owner configuration and consent.
+
+## Remaining master-brief requirements
+
+- Production hosting, actual D1/Access identity, monitored contact, deployed cron, recovery and real-user acceptance remain unverified.
+- Comprehensive local and multilingual reporting needs additional trustworthy sources, appropriate publisher rights and editorial capacity. Six official feeds are not universal news coverage.
+- Full tool/interface translations, native review and cross-language story clustering remain unfinished. The article workflow is implemented; translated production content is not fabricated.
+- Advanced physical simulations, historical CPI, local tax/minimum-wage/cost-of-living data, weather and football/tournament engines are not part of the 36-tool catalogue.
+- Search Console, billing/revenue integrations, real CMP account validation, AdSense approval, actual revenue and field p75 performance require connected services and observed data.
+- Load testing, deployed abuse controls, independent accessibility review, screen readers and real-device acceptance remain release work.
+
+The requested deliverable remains a production service. These gaps are tracked explicitly; the implementation milestone is not a declaration that the full master brief is complete.

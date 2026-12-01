@@ -1,6 +1,6 @@
 {
   "name": "whatif-lab",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -21,7 +21,9 @@
     "astro": "7.4.13",
     "fast-xml-parser": "5.12.1",
     "i18n-iso-countries": "7.14.0",
-    "jose": "6.2.18"
+    "jose": "6.2.18",
+    "web-vitals": "6.2.3",
+    "world-countries": "5.1.0"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

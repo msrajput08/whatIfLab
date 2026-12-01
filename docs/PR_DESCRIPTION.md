@@ -1,25 +1,9 @@
-# PR: Build WhatIf Lab calculator and source-discovery foundation
+Build WhatIf Lab’s calculator, editorial and commercial operations service on Astro, TypeScript, Cloudflare Workers and D1. Visitors can use 36 validated tools, six original interactive explainers, country/currency/geography experiences and attributed discovery from six official sources. Published-content search covers tools, articles, news and reviewed article translations.
 
-The empty repository has no usable application. This change adds 36 validated browser calculators, dated country/FX comparisons and an attributed official-source feed in a responsive Astro interface, with a Cloudflare Worker/D1 backend and authenticated editorial administration.
+The implementation adds opt-in usage/performance analytics, admin reports, source coverage trends, editorial review/retractions, source-revision-aware translation publishing, operational alerts, bounded ingestion and gated Google CMP/AdSense integration. Drafts, retractions and stale translations are removed from public search. Ads and measurement stay off without their required configuration/consent.
 
-## Architecture and affected areas
+Validation: 191 unit tests, 65 real Worker/D1 integration checks, typecheck, build, dependency audit and static audit passed locally. Build: 111 HTML pages, 4,206 checked local links/assets and 36 valid JSON-LD blocks. Browser checks cover search/filtering, interactive explainers, privacy choices and geography search. TESTING.md identifies accessibility/performance limits.
 
-- Static pages and small client modules keep calculations local and crawlable.
-- Worker source ingestion, datasets, editorial routes and D1 migration preserve provenance and corrections/retractions.
-- Access JWT verification, same-origin writes, revision conflicts and audit records protect administration.
-- Six interface shells are available; only English content is complete. Partial locales and source-discovery pages remain noindex.
-- Build/CI/deployment scripts, all requested repository documents and local verification evidence are included.
+Apply all five additive migrations before deploying this Worker. They create schema/search/analytics/review infrastructure and seed six original articles with INSERT OR IGNORE; test identities, translated test fixtures and bundled news are not imported into production. Configure a real origin, D1, Access identity and monitored contact. Preserve backups and deploy a matching schema/Worker revision; rollback instructions are in DEPLOYMENT.md.
 
-## Validation
-
-183 unit tests, 32 actual Worker/D1 integration checks, typecheck, build, dependency audit and static audit passed locally. Build produced 106 HTML pages with 3,159 checked local links/assets and 36 valid JSON-LD blocks. Browser observations covered four page compositions at seven widths and four static axe audits. See TESTING.md for precise limits; this is not a claim of complete accessibility/security certification or a GitHub Actions result.
-
-## Configuration and migration
-
-Use Node 24 and `npm ci`. Set the actual D1 ID and matching build/runtime PUBLIC_SITE_URL; provide PUBLIC_CONTACT_EMAIL for production. Admin requires ACCESS_TEAM_DOMAIN, ACCESS_AUD and ADMIN_EMAILS as runtime secrets. Apply `migrations/0001_initial.sql` to an authorized database. Keep ingestion disabled until sources and deployment are reviewed. No secrets or test fixtures are production data.
-
-## Known limits and release
-
-No live deployment, general world newsroom, full translated catalogue, active analytics, CMP or advertising integration. GDELT is disabled; NASA/USGS coverage is narrow. Local browser/performance tests do not replace deployed smoke, load, screen-reader or operational testing. See PRODUCTION_READINESS.md. Owner approval is required for merging/main changes and production release. Roll back the Worker separately from D1, preserving a database backup and correction/audit state; detailed steps are in DEPLOYMENT.md.
-
-Published as [draft PR #1](https://github.com/msrajput08/whatIfLab/pull/1). Deployment and commercial launch remain pending.
+Production service delivery remains in progress. No public deployment, complete multilingual newsroom, native-reviewed tool catalogue, live ad delivery or revenue is claimed. Real account configuration, publisher/CMP validation, broader sources/rights, remaining translations and deployed acceptance checks are still required. Main merge remains subject to the owner’s explicit scope.

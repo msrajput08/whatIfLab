@@ -1,81 +1,32 @@
-# WhatIf Lab — development delivery report
+# WhatIf Lab — commercial implementation checkpoint
 
-**1 December 2026, India time. Status: source published on GitHub; commercial launch pending.**
+1 December 2026, India time. The final objective is a production service. This report describes an engineering checkpoint and does not declare the master brief completed or the service live.
 
-## 1. Implemented functionality
+## Implementation
 
-Astro/TypeScript editorial website, browser calculations, result charts/tables/exports, sharing/embeds, tool search, categories, country/currency comparisons, provider registry and ingestion, ranked source discovery, original article CMS, protected administration, policies, sitemaps and verification workflows. See PRODUCT_SPECIFICATION.md for exact scope.
+- 36 validated browser calculators with sharing, CSV/image/print actions, methodology and embeds. Dated World Bank country comparisons and ECB currency references.
+- Six original sourced educational explainers with working embedded calculators, protected editorial CMS, category pages and full-text published-content search.
+- NASA, USGS, ECB press, Federal Reserve monetary, GOV.UK and New Zealand government discovery adapters; 84 actual selected source records in the dated snapshot. Broader world news is not implied.
+- 249-country/territory geographic point explorer, searchable accessible table, full region mapping, ODbL attribution and downloadable separate derived database. Unknown source area remains unavailable.
+- Opt-in first-party usage and performance observation, session/return events, country/language dimensions, admin aggregates, source coverage trends and measured popular-tool counts. No invented audience or revenue.
+- Complete article translation draft/review/publication workflow, source revision guards, localized article URLs, search, hreflang and sitemaps. A source change withdraws stale translations for review. Full tool/UI translations and native review remain unfinished.
+- Publisher/CMP/placement integration, consent handling, reserved lazy-loaded ad slots, ads.txt and admin activation gates. No live publisher configuration, ad delivery or earnings are claimed.
+- D1 readiness, provider status, source-failure/daily-budget alerts, retention cleanup and public event/search rate limits.
 
-## 2. Repository and pull request
+## Verification
 
-Repository: [msrajput08/whatIfLab](https://github.com/msrajput08/whatIfLab). The owner authorized publication after review of the local package. `main` contains the initial README baseline; all implementation is published on [`feat/global-platform`](https://github.com/msrajput08/whatIfLab/tree/feat/global-platform). [Draft PR #1](https://github.com/msrajput08/whatIfLab/pull/1) targets main.
+191 unit tests and 65 actual workerd/D1 integration checks passed, including all migrations twice, authenticated editorial flows, concurrent edits, FTS publication/retraction, translation withdrawal, consent/deduplication, ad gates and database failure. Type checking, production build and a static audit passed: 111 HTML pages, 4,206 internal links/assets, 36 JSON-LD blocks, no reported audit errors. npm reported zero known vulnerabilities at the recorded check. See docs/evidence and TESTING.md.
 
-The implementation commit is `593d5ff50852249036868eb7ef807e642b7af161`; its Git tree `0b832474bf4c01efe9170fc57c68d19c839cbed3` matches the tested local source exactly. Subsequent documentation commits record this handoff. GitHub Actions passed for both the implementation push and PR ([PR run](https://github.com/msrajput08/whatIfLab/actions/runs/46510506954)); any later head checks remain visible on the PR. No merge or deployment is claimed.
+Browser observation verified search across tools/articles/news, the article filter, original explainer rendering, a working embedded calculation, privacy opt-in and withdrawal, hidden advertising controls without a configured publisher, and country search. Earlier responsive and axe observations are documented separately and are not claimed as a complete audit of the new release.
 
-## 3. Deployment URL
+Worker bundle: 328,709 bytes. Shared CSS: 4,463 bytes gzip; calculator module: 15,420 bytes gzip; public runtime for Worker-rendered pages: 11,732 bytes gzip. These are asset measurements, not field performance. No production latency, availability, traffic, revenue or p75 result is claimed.
 
-No public production or staging URL. A local Worker preview was used for browser checks. `.invalid` metadata and a zero database ID deliberately block unconfigured deployment.
+## Repository and live release
 
-## 4. Completed tools
+Implementation is maintained on [feat/global-platform](https://github.com/msrajput08/whatIfLab/tree/feat/global-platform) through [PR #1](https://github.com/msrajput08/whatIfLab/pull/1). Main is not the deployment artifact. CI status must be read for the current commit, not inferred from the earlier successful milestone.
 
-36 calculators listed in PRODUCT_SPECIFICATION.md, plus the separate World Bank country comparison and ECB currency experience. Every catalogue calculator has input validation, defaults, method/assumptions and an independent reference example in tests.
+No public production URL is verified. A local Worker/D1 preview was exercised. The configured origin, database, owner support mailbox and Access identity still require real deployment values. Production remains the active goal. DEPLOYMENT.md gives migration, release verification and rollback steps; PRODUCTION_READINESS.md states remaining acceptance work.
 
-## 5. Countries and actual coverage
+Snapshots were fetched 30 November 2026 at 21:24:01 UTC; ECB reference date is 30 November. Scheduled production downloads are not active merely because the cron exists in source. The six official feeds do not satisfy comprehensive multilingual news. Search Console/billing integration, full tool translations, native review, advanced proposed datasets/simulations, real advertising approval, load testing, screen readers, real devices and live recovery remain outstanding.
 
-249 ISO countries/territories are selectable. Bundled observations cover 215 for population, 212 for GDP and 215 for life expectancy; missing values are not invented. USGS events are worldwide within its feed scope, while title-country inference and region mapping are partial. A country selector is not evidence of a local newsroom.
-
-## 6. Languages
-
-English content is complete for the implemented scope. Spanish, French, German, Hindi and Arabic have partial interface dictionaries and locale home routes. Other registered language codes support source filtering only. Full translations/native review remain unfinished; partial routes are noindex.
-
-## 7. Sources and licensing
-
-NASA headline/link metadata, USGS event facts, three whitelisted World Bank indicators and ECB reference rates are implemented with attribution and scoped reuse conditions. GDELT is optional/disabled after an unavailable endpoint probe; publisher rights would still need review. No full external articles or unlicensed publisher images are copied. DATA_SOURCES.md records terms and provenance.
-
-## 8. Refresh behavior
-
-Configured cron: 15 minutes; NASA/USGS eligible every 15 minutes, ECB hourly, World Bank weekly. Daily budget, item cap, retries, validators and locks are implemented. Page refresh reads the cache. Production ingestion remains disabled. Bundled source data was fetched 30 November 2026; FX source date is 27 November. Staleness is visible.
-
-## 9. Testing
-
-183 unit tests and 32 Worker/D1 integration checks passed. Type checking and production build passed. The static audit checked 106 HTML pages, 3,159 local links/assets and 36 JSON-LD blocks without reported errors. npm reported zero known dependency vulnerabilities. Local logs are included in docs/evidence; GitHub Actions results are separately available on PR #1.
-
-## 10. Security findings
-
-Fixed concurrent editorial overwrite/audit races, retraction resurrection during D1 failure, unsupported Worker fetch redirect mode, truncated-ingestion validator behavior and misleading mixed-dataset freshness. JWT verification, input/body limits, same-origin mutations, escaping, CSP and bounded providers are tested. A bounded independent agent review informed selected fixes; there was no comprehensive external penetration test. Live Access/WAF/backup configuration remains pending.
-
-## 11. Performance
-
-Measured generated asset sizes are in site-audit.txt. Shared CSS is approximately 4.2 KB gzip, calculator module 15.3 KB, shared site module 7.4 KB and data module 1.9 KB. These are component sizes, not total page transfer or real-user speed. No field Core Web Vitals, Lighthouse, load-test or production latency result exists.
-
-## 12. Accessibility
-
-Four static page compositions reported zero axe violations, with one or two incomplete rules each. Four compositions across seven widths had no document-level horizontal overflow. Arabic RTL and independent country/currency preference behavior were observed. Manual screen-reader, dynamic-feed/admin and real-device checks remain; no WCAG conformance claim is made.
-
-## 13. SEO
-
-Original static tool content, metadata, canonical generation, JSON-LD and sitemaps are implemented. Staging is deliberately excluded. Real domain configuration, Search Console validation and translated-page/hreflang publishing remain. Search-demand metrics and rankings have not been fabricated.
-
-## 14. AdSense
-
-Not activated or ready as a verified commercial publisher. No publisher ID, CMP, ads.txt seller record, ad script or revenue. The admin gate prevents premature activation. Policies/layout preparation do not substitute for implementation and approval.
-
-## 15. Costs
-
-Modeled Workers Paid infrastructure is $5/month for the 10k, 100k and 1m pageview scenarios and approximately $17.40 for 10m, under four invocations/pageview and 5 ms average CPU. This is unmeasured usage, not a guarantee. D1/log allowances cover the stated model; shared-account use, domain, rights, editorial work, translation and other services are excluded. COST_MODEL.md includes assumptions, current primary-source rates and a sensitivity case.
-
-## 16. External dependencies
-
-Cloudflare account/access, D1 provisioning, real domain, monitored contact mailbox, Access identity configuration and release approval. Future advertising requires publisher/consent setup; broad news requires dependable additional sources and reuse rights.
-
-## 17. Known limitations
-
-The full multilingual/global news brief is incomplete. Full translated publishing, broad topic coverage, complete geography, article search, trending/analytics, notifications, advanced simulations and active monetization need more engineering/editorial work. Production reliability is unverified. Those gaps are not all reducible to credentials.
-
-## 18. Exact owner steps
-
-Review PR #1 and its checks, then provide the intended HTTPS domain, public contact mailbox and authorized Cloudflare deployment access. Approve a budget/plan, configure real admin identities and follow DEPLOYMENT.md for D1/Access/smoke tests. Review the honest launch scope and authorize production only after its blockers are resolved. Never send account passwords or tokens in a public issue.
-
-## 19. Launch verdict
-
-**Ready for source review and approved staging preparation. Not ready to claim the entire master brief or commercial platform complete.** The delivered work is published source with recorded local evidence and a draft PR. Traffic, rankings, revenue and deployment remain unestablished.
+The cost scenario in COST_MODEL.md is explicitly a v0.1 model; the added consented event and search traffic must be measured before making a v0.2 budget claim.

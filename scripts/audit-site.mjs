@@ -2,6 +2,11 @@ import { readdir, readFile, stat, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { gzipSync } from 'node:zlib';
 const root = path.resolve('dist/client');
+const editorialPaths = new Set(
+  JSON.parse(await readFile('src/data/explainers.json', 'utf8')).map(
+    (a) => '/en/articles/' + a.slug + '/',
+  ),
+);
 const files = [];
 async function walk(dir) {
   for (const x of await readdir(dir, { withFileTypes: true })) {
@@ -42,6 +47,7 @@ for (const f of html) {
     const url = match[1].split(/[?#]/)[0];
     if (!url.startsWith('/') || url.startsWith('//')) continue;
     links++;
+    if (editorialPaths.has(url)) continue; // Published by the checked D1 editorial migration.
     if (/^\/api\/|^\/admin|^\/feed\.xml|^\/sitemap-articles\.xml|^\/en\/news\/story\//.test(url))
       continue;
     const target = path.join(root, url.endsWith('/') ? url + 'index.html' : url);

@@ -152,21 +152,7 @@ if (!stored) {
   } catch {}
 }
 apply();
-const search = document.getElementById('search-page-input') as HTMLInputElement | null;
-if (search) {
-  const q = new URLSearchParams(location.search).get('q') || '';
-  search.value = q;
-  const update = () => {
-    const value = search.value.trim().toLocaleLowerCase();
-    let count = 0;
-    document.querySelectorAll<HTMLElement>('[data-search]').forEach((a) => {
-      const show = a.dataset.search!.includes(value);
-      a.hidden = !show;
-      if (show) count++;
-    });
-    const status = document.getElementById('search-status');
-    if (status) status.textContent = `${count} matching tools`;
-  };
-  search.addEventListener('input', update);
-  update();
-}
+const searchForm = document.querySelector<HTMLFormElement>('.search-form');
+searchForm?.addEventListener('submit', () =>
+  document.dispatchEvent(new CustomEvent('whatif-event', { detail: 'search' })),
+);

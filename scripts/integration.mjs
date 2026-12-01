@@ -1,5 +1,5 @@
 import { Miniflare, Response, convertV4MiniflareOptions } from 'miniflare';
-import { readFile, stat } from 'node:fs/promises';
+import { readFile, stat, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { generateKeyPair, exportJWK, SignJWT } from 'jose';
@@ -83,9 +83,11 @@ const check = (condition, label) => {
 };
 try {
   const db = await mf.getD1Database('DB');
-  const migration = await readFile('migrations/0001_initial.sql', 'utf8');
-  await db.exec(migration);
-  await db.exec(migration);
+  for (const file of (await readdir('migrations')).filter((x) => x.endsWith('.sql')).sort()) {
+    const migration = await readFile('migrations/' + file, 'utf8');
+    await db.exec(migration);
+    await db.exec(migration);
+  }
   check(true, 'D1 migration applies and is idempotent');
   const jwt = await new SignJWT({ email: 'owner@example.test' })
     .setProtectedHeader({ alg: 'RS256', kid: jwk.kid })
@@ -178,7 +180,7 @@ try {
     .prepare("SELECT COUNT(*) AS n FROM audit_log WHERE target='understanding-rates'")
     .first();
   check(articleLog.n === 2, 'only successful article mutations produce audit records');
-  await db.prepare("UPDATE sources SET enabled=0 WHERE id IN('worldbank','ecb','gdelt')").run();
+  await db.prepare("UPDATE sources SET enabled=0 WHERE id NOT IN('nasa','usgs')").run();
   r = await post({ action: 'ingest' });
   console.log('Ingestion diagnostic:', r.status, await r.clone().text());
   check(
@@ -251,6 +253,194 @@ try {
       mixedCountry.fetchedAt === country.fetchedAt &&
       mixedCountry['SP.POP.TOTL'].fetchedAt === '2030-01-01T00:00:00.000Z',
     'mixed datasets preserve provenance and do not claim every observation was freshly fetched',
+  );
+  // Commercial flows use the same signed identity and real D1/FTS triggers.
+  await db.prepare("DELETE FROM usage_counters WHERE key LIKE 'admin:%'").run();
+  check((await get('/api/health')).status === 200, 'readiness checks the D1 schema');
+  const seeded = await get('/en/articles/understanding-rate-changes/');
+  const seededHtml = await seeded.text();
+  check(
+    seeded.status === 200 &&
+      seededHtml.includes('<h2>') &&
+      seededHtml.includes('class="article-calculator"'),
+    'seeded original explainer renders semantic sections and working calculator embed',
+  );
+  const money = await (await get('/en/category/money/')).text();
+  check(
+    money.includes('/en/tools/compound-interest/') &&
+      money.includes('/en/articles/understanding-rate-changes/'),
+    'category preserves calculators alongside original articles',
+  );
+  check(
+    (await (await get('/api/search?q=rate&kind=article')).json()).results.some(
+      (x) => x.id === 'understanding-rate-changes',
+    ),
+    'FTS search finds published original content',
+  );
+  check(
+    (await get('/api/search?q=%22%20OR%20%2A%20NEAR%28')).status === 200,
+    'FTS operators in public input cannot become query syntax',
+  );
+  check(
+    (await (await get('/api/config')).json()).ads === null,
+    'unconfigured publisher exposes no advertising loader configuration',
+  );
+  const event = {
+    consent: true,
+    id: crypto.randomUUID(),
+    session: crypto.randomUUID(),
+    event: 'page_view',
+    path: '/en/tools/compound-interest/',
+    country: 'DE',
+    locale: 'ar',
+  };
+  const sendEvent = (body, origin = 'https://lab.example') =>
+    get('/api/events', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', origin },
+      body: JSON.stringify(body),
+    });
+  check(
+    (await sendEvent(event, 'https://attacker.example')).status === 403,
+    'cross-origin analytics rejected',
+  );
+  check(
+    (await sendEvent({ ...event, consent: false })).status === 400,
+    'measurement requires explicit consent',
+  );
+  check((await sendEvent(null)).status === 400, 'non-object analytics payload is a client error');
+  check(
+    (await sendEvent({ ...event, path: event.path + '?principal=123' })).status === 400,
+    'analytics rejects query strings that may contain calculator values',
+  );
+  check(
+    (await sendEvent(event)).status === 204 && (await sendEvent(event)).status === 204,
+    'consented analytics accepts retried events',
+  );
+  const aggregate = await db
+    .prepare("SELECT SUM(count) AS n FROM analytics_daily WHERE event='page_view'")
+    .first();
+  const sessions = await db.prepare('SELECT pages FROM analytics_sessions').first();
+  check(
+    aggregate.n === 1 && sessions.pages === 1,
+    'event retry is counted once in aggregates and session pages',
+  );
+  check(
+    (await sendEvent({ ...event, id: crypto.randomUUID(), event: 'LCP', value: Infinity }))
+      .status === 400,
+    'invalid performance sample rejected',
+  );
+  const report = await (await get('/api/admin?resource=analytics', { headers })).json();
+  check(
+    report.dimensions[0].country === 'DE' && report.dimensions[0].locale === 'ar',
+    'admin reports measured independent country and language dimensions',
+  );
+  await post({ action: 'setting', key: 'analytics_enabled', value: false });
+  await sendEvent({ ...event, id: crypto.randomUUID() });
+  check(
+    (await db.prepare('SELECT COUNT(*) AS n FROM analytics_events').first()).n === 1,
+    'measurement kill switch stops recording',
+  );
+  await post({ action: 'setting', key: 'analytics_enabled', value: true });
+  const translation = {
+    action: 'content-translation',
+    locale: 'es',
+    sourcePath: '/en/articles/understanding-rates/',
+    title: 'Una explicación de tipos de interés',
+    description: 'Traducción de prueba: comprueba el flujo de revisión antes de publicar.',
+    body: 'Contenido de prueba en español para verificar la publicación y la revisión de fuentes. '.repeat(
+      4,
+    ),
+    status: 'draft',
+    revision: 0,
+  };
+  check((await post(translation)).status === 200, 'complete article translation saved as a draft');
+  check(
+    (await get('/es/articles/understanding-rates/')).status === 404,
+    'draft translation cannot be visited publicly',
+  );
+  check(
+    (await post({ ...translation, status: 'published', revision: 1 })).status === 400,
+    'unreviewed translation cannot be published',
+  );
+  check(
+    (await post({ ...translation, status: 'reviewed', revision: 1 })).status === 400,
+    'review requires explicit verification of text and calculations',
+  );
+  check(
+    (await post({ ...translation, status: 'reviewed', revision: 1, verified: true })).status ===
+      200,
+    'translation review records the authenticated reviewer',
+  );
+  check(
+    (
+      await post({
+        ...translation,
+        status: 'published',
+        revision: 2,
+        body: translation.body + 'Changed.',
+      })
+    ).status === 400,
+    'changing the reviewed translation requires fresh review',
+  );
+  check(
+    (await post({ ...translation, status: 'published', revision: 2 })).status === 200,
+    'unchanged reviewed translation publishes',
+  );
+  const localized = await get('/es/articles/understanding-rates/');
+  const localizedHtml = await localized.text();
+  check(
+    localized.status === 200 &&
+      localizedHtml.includes('<html lang="es">') &&
+      localizedHtml.includes('hreflang="es"'),
+    'published translation has language metadata and alternates',
+  );
+  check(
+    (await (await get('/sitemap-es.xml')).text()).includes('/es/articles/understanding-rates/'),
+    'published translation enters the locale sitemap',
+  );
+  check(
+    (await (await get('/api/search?q=explicación&language=es')).json()).results.length === 1,
+    'published translation enters language-specific FTS search',
+  );
+  check(
+    (
+      await post({
+        ...article,
+        body: 'New source revision requires translation review. '.repeat(10),
+        revision: 2,
+      })
+    ).status === 200,
+    'source revision edits successfully',
+  );
+  check(
+    (await get('/es/articles/understanding-rates/')).status === 404 &&
+      !(await (await get('/sitemap-es.xml')).text()).includes('/es/articles/understanding-rates/'),
+    'source edit withdraws stale translation from route and sitemap',
+  );
+  check(
+    (await (await get('/api/search?q=explicación&language=es')).json()).results.length === 0,
+    'source edit atomically removes the stale translation from FTS',
+  );
+  check(
+    (await (await get('/api/search?q=official&kind=news')).json()).results.length === 0,
+    'retracted source news stays absent from search',
+  );
+  const alerts = await db
+    .prepare("SELECT * FROM operational_alerts WHERE id='ingest-budget' AND resolved_at IS NULL")
+    .first();
+  check(!!alerts, 'daily ingestion limit creates an operational alert');
+  await post({ action: 'setting', key: 'news_paused', value: true });
+  check((await get('/feed.xml')).status === 503, 'news kill switch pauses public RSS');
+  check(
+    (await (await get('/en/')).text()).includes('temporarily paused for editorial review'),
+    'news kill switch also removes homepage news',
+  );
+  await post({ action: 'setting', key: 'news_paused', value: false });
+  await db.prepare('DROP TABLE settings').run();
+  check(
+    (await get('/api/health')).status === 503,
+    'readiness fails when the required database schema is unavailable',
   );
   // Retraction resilience: when the configured D1 source table is unavailable,
   // serving a bundled copy could resurrect an editorial withdrawal.

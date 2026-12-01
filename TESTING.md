@@ -5,10 +5,10 @@ Recorded local verification began on 30 November 2026 UTC (1 December in India).
 | Check                        | Result                                                                       | Evidence                                     |
 | ---------------------------- | ---------------------------------------------------------------------------- | -------------------------------------------- |
 | Astro/TypeScript             | Zero errors, warnings or hints                                               | `typecheck.txt`                              |
-| Unit tests                   | 183 passed in two files                                                      | `unit-tests.txt`, `tests/`                   |
-| Production build             | 106 HTML pages generated                                                     | `build.txt`                                  |
-| Static page audit            | 3,159 internal links/assets checked, 36 JSON-LD blocks, zero reported errors | `site-audit.txt`, `scripts/audit-site.mjs`   |
-| Actual Worker/D1 integration | 32 checks passed                                                             | `integration.txt`, `scripts/integration.mjs` |
+| Unit tests                   | 191 passed in three files                                                      | `unit-tests.txt`, `tests/`                   |
+| Production build             | 111 HTML pages generated                                                     | `build.txt`                                  |
+| Static page audit            | 4,206 internal links/assets checked, 36 JSON-LD blocks, zero reported errors | `site-audit.txt`, `scripts/audit-site.mjs`   |
+| Actual Worker/D1 integration | 65 checks passed                                                             | `integration.txt`, `scripts/integration.mjs` |
 | npm dependency audit         | Zero reported known vulnerabilities at verification time                     | `dependency-audit.json`                      |
 
 ## Numerical coverage
@@ -40,10 +40,16 @@ QA scripts write only to local `dist/client/__qa`. Run a clean `npm run build` b
 
 ## Performance measurements
 
-The final recorded build produced a 216,596-byte Worker bundle. Recorded gzip sizes: shared CSS 4,236 bytes, main calculator module 15,332 bytes, shared site module 7,360 bytes, data-tool module 1,925 bytes, admin module 1,877 bytes. These are file-size measurements, not end-to-end network totals or latency. Client bundles can import other chunks. Build elapsed time was about 1.3 seconds in this environment, not a user-performance metric.
+The final recorded build produced a 328,709-byte Worker bundle. Recorded gzip sizes: shared CSS 4,463 bytes, main calculator module 15,420 bytes, shared site module 7,260 bytes, data-tool module 1,924 bytes, admin module 2,466 bytes; Worker-page public runtime 11,732 bytes. These are file-size measurements, not end-to-end network totals or latency. Client bundles can import other chunks. Build elapsed time was about 1.3 seconds in this environment, not a user-performance metric.
 
 No production CPU distribution, cache ratio, load test, Lighthouse score, real-user Core Web Vitals, availability history or revenue data exists. Validate those on an approved staging deployment before commercial launch.
 
 ## Reproduce
 
 Use the verification commands in README with Node 24. Rebuild after changing source before running integration or the static audit. Keep failures visible; do not update reference outputs merely to make a failing formula test pass. Broaden testing when a change introduces a new risk, not by treating a repeated identical run as independent evidence.
+
+## Commercial checkpoint evidence
+
+The `phase2-*` logs in docs/evidence supersede earlier count/size evidence. Tests additionally cover FTS publication/retraction, safe query syntax, category preservation, complete translation review/publish/source-invalidation, localized search and sitemaps, consent-only collection, event idempotency, invalid metrics, measurement/ad gates, homepage news pause and schema-aware readiness. All provider integration responses are fixtures in an ephemeral database; actual source snapshots are separate.
+
+A local Chromium UI session observed mixed search results and the article-only filter, an original explainer with headings/sources, its embedded interest-rate comparison changing from a 119.42 difference to 0.00 when both rates were set to 5%, privacy opt-in and later withdrawal, hidden ad option without configuration, the six-article listing and geographic search returning Germany. Server consent/deduplication semantics are independently exercised in D1 integration tests. No live Google ad/CMP account was used.

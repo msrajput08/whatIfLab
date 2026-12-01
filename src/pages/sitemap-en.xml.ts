@@ -6,6 +6,8 @@ export const GET: APIRoute = ({ site }) => {
     'en/',
     'en/tools/',
     'en/compare/countries/',
+    'en/compare/world/',
+    'en/explainers/',
     'en/currency/',
     'en/data-sources/',
     ...Object.keys(policies).map((s) => `en/${s}/`),

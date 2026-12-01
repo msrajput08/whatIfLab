@@ -4,6 +4,9 @@ Planning model dated **1 December 2026**, in USD before taxes. This is not a bil
 
 ## Infrastructure assumptions
 
+**This numeric scenario was modeled for v0.1. It is not a v0.2 capacity estimate.** Consented page/event/Web Vitals requests, configuration fetches, FTS searches, translation triggers and additional provider ingestion increase requests and D1 writes. Measure opt-in rate, events per session, indexed rows and CPU on staging before using any budget estimate below. A one-million-write assumption may be exceeded substantially.
+
+
 Use a 30-day month, four billable Worker invocations per pageview, average five CPU milliseconds per invocation, and at most 2,880 scheduled invocations at the configured 50 ms ceiling. Count assets because this implementation runs the Worker first. Assume D1 stays below 5 GB, 50 indexed rows read per pageview on average and one million writes/month including index/maintenance work. Those usage assumptions must be replaced with measurements.
 
 Cloudflare Workers Paid has a $5 account minimum, including 10 million requests and 30 million CPU milliseconds monthly; excess costs $0.30/million requests and $0.02/million CPU milliseconds. Free has daily request and per-invocation CPU limits and is not assumed sufficient for the ingestion workload. [Official Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/).

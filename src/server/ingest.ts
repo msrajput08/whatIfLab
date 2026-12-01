@@ -30,6 +30,7 @@ export async function upsertStory(db: D1Database, s: Story) {
 }
 export async function ingest(env: Env) {
   if (!env.DB) throw Error('D1 database is not configured.');
+  await cleanupRetention(env.DB);
   if (env.INGESTION_ENABLED !== 'true') return { status: 'disabled', items: 0 };
   const db = env.DB,
     now = new Date().toISOString(),
@@ -53,7 +54,19 @@ export async function ingest(env: Env) {
       )
       .bind(key, budget)
       .first();
-    if (!admission) return { status: 'daily-budget-exhausted', items: 0 };
+    if (!admission) {
+      await db
+        .prepare(
+          "INSERT INTO operational_alerts(id,severity,message,observed_at,resolved_at) VALUES('ingest-budget','warning','Daily ingestion limit reached; fresh downloads resume next UTC day.',?,NULL) ON CONFLICT(id) DO UPDATE SET observed_at=excluded.observed_at,resolved_at=NULL",
+        )
+        .bind(now)
+        .run();
+      return { status: 'daily-budget-exhausted', items: 0 };
+    }
+    await db
+      .prepare("UPDATE operational_alerts SET resolved_at=? WHERE id='ingest-budget'")
+      .bind(now)
+      .run();
     await db
       .prepare('INSERT INTO jobs(id,started_at,status) VALUES(?,?,?)')
       .bind(jobId, now, 'running')
@@ -90,8 +103,8 @@ export async function ingest(env: Env) {
               await storeDataset(db, 'fx', data, now, data.date);
             } else {
               const stories = await parseStories(p.id, r.text, now);
-              if (!stories.length && p.id === 'nasa')
-                throw Error('No valid NASA entries in response.');
+              if (!stories.length && ['rss', 'atom'].includes(p.type))
+                throw Error('No valid entries in source response.');
               const existing = stories.length
                 ? await db
                     .prepare(
@@ -132,6 +145,10 @@ export async function ingest(env: Env) {
           }
         }
         await db
+          .prepare('UPDATE operational_alerts SET resolved_at=? WHERE id=?')
+          .bind(now, 'source:' + p.id)
+          .run();
+        await db
           .prepare(
             'UPDATE sources SET last_success=?,failures=0,next_retry=NULL,last_error=NULL WHERE id=?',
           )
@@ -143,27 +160,17 @@ export async function ingest(env: Env) {
         const error = String((e as Error).message).slice(0, 300);
         errors.push(`${p.id}: ${error}`);
         await db
+          .prepare(
+            'INSERT INTO operational_alerts(id,severity,message,observed_at,resolved_at) VALUES(?,?,?,?,NULL) ON CONFLICT(id) DO UPDATE SET message=excluded.message,observed_at=excluded.observed_at,resolved_at=NULL',
+          )
+          .bind('source:' + p.id, 'warning', p.name + ': ' + error, now)
+          .run();
+        await db
           .prepare('UPDATE sources SET failures=?,next_retry=?,last_error=? WHERE id=?')
           .bind(failures, new Date(Date.now() + delay * 60000).toISOString(), error, p.id)
           .run();
       }
     }
-    await db.batch([
-      db
-        .prepare(
-          "DELETE FROM stories WHERE published_at<? AND status='published' AND correction IS NULL",
-        )
-        .bind(new Date(Date.now() - 30 * 86400000).toISOString()),
-      db
-        .prepare('DELETE FROM jobs WHERE started_at<?')
-        .bind(new Date(Date.now() - 30 * 86400000).toISOString()),
-      db
-        .prepare('DELETE FROM audit_log WHERE created_at<?')
-        .bind(new Date(Date.now() - 90 * 86400000).toISOString()),
-      db
-        .prepare('DELETE FROM usage_counters WHERE key<?')
-        .bind(`ingest:${new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10)}`),
-    ]);
     await db
       .prepare('UPDATE jobs SET finished_at=?,status=?,items=?,detail=? WHERE id=?')
       .bind(
@@ -192,4 +199,33 @@ async function storeDataset(db: D1Database, id: string, data: unknown, now: stri
     )
     .bind(id, JSON.stringify(data), now, date)
     .run();
+}
+
+export async function cleanupRetention(db: D1Database) {
+  await db.batch([
+    db.prepare('DELETE FROM public_rate_limits WHERE expires_at<?').bind(Date.now()),
+    db
+      .prepare('DELETE FROM analytics_events WHERE created_at<?')
+      .bind(new Date(Date.now() - 7 * 86400000).toISOString()),
+    db
+      .prepare('DELETE FROM analytics_daily WHERE day<?')
+      .bind(new Date(Date.now() - 90 * 86400000).toISOString().slice(0, 10)),
+    db
+      .prepare('DELETE FROM analytics_sessions WHERE day<?')
+      .bind(new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10)),
+    db
+      .prepare(
+        "DELETE FROM stories WHERE published_at<? AND status='published' AND correction IS NULL",
+      )
+      .bind(new Date(Date.now() - 30 * 86400000).toISOString()),
+    db
+      .prepare('DELETE FROM jobs WHERE started_at<?')
+      .bind(new Date(Date.now() - 30 * 86400000).toISOString()),
+    db
+      .prepare('DELETE FROM audit_log WHERE created_at<?')
+      .bind(new Date(Date.now() - 90 * 86400000).toISOString()),
+    db
+      .prepare('DELETE FROM usage_counters WHERE key<?')
+      .bind(`ingest:${new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10)}`),
+  ]);
 }

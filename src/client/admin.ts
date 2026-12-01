@@ -21,17 +21,78 @@ async function refresh() {
         'Published stories',
         String(d.stories.find((s: any) => s.status === 'published')?.count || 0),
       ],
-      ['Analytics', 'Not connected'],
+      [
+        'Measured page views (30 days)',
+        String(d.analytics.events.find((x: any) => x.event === 'page_view')?.count || 0),
+      ],
     ]
       .map(
         ([k, v]) =>
           `<div class="admin-section"><span class="small muted">${k}</span><h2>${escapeHtml(v)}</h2></div>`,
       )
       .join('');
+    const analytics = await api('?resource=analytics');
+    document.getElementById('analytics-report')!.innerHTML =
+      '<p>' +
+      escapeHtml(analytics.limitations) +
+      '</p>' +
+      table(
+        analytics.events.map((r: any) => ({
+          event: r.event,
+          samples: r.count,
+          mean: ['LCP', 'INP', 'CLS'].includes(r.event)
+            ? Number(r.total / r.count).toFixed(3)
+            : 'Not applicable',
+        })),
+      ) +
+      '<h3>Consented sessions</h3>' +
+      table([
+        {
+          sessions: analytics.sessions?.sessions || 0,
+          pagesPerSession: analytics.sessions?.sessions
+            ? (analytics.sessions.pages / analytics.sessions.sessions).toFixed(2)
+            : 'No samples',
+        },
+      ]) +
+      '<h3>Country and language</h3>' +
+      table(analytics.dimensions) +
+      '<h3>Pages and events</h3>' +
+      table(analytics.paths);
+    const operations = await api('?resource=operations');
+    document.getElementById('operations-report')!.innerHTML =
+      '<p>' +
+      escapeHtml(operations.externalSearchConsole) +
+      '</p><p>' +
+      escapeHtml(operations.billing) +
+      '</p><h3>Ingestion counts</h3>' +
+      table(operations.usage) +
+      '<h3>Alerts</h3>' +
+      table(operations.alerts);
     await records();
   } catch (e) {
     status.textContent = (e as Error).message;
   }
+}
+function table(rows: any[]) {
+  if (!rows.length) return '<p>No measurements yet.</p>';
+  return (
+    '<table><thead><tr>' +
+    Object.keys(rows[0])
+      .map((k) => '<th scope="col">' + escapeHtml(k) + '</th>')
+      .join('') +
+    '</tr></thead><tbody>' +
+    rows
+      .map(
+        (r) =>
+          '<tr>' +
+          Object.values(r)
+            .map((v) => '<td>' + escapeHtml(v === null ? 'Unavailable' : v) + '</td>')
+            .join('') +
+          '</tr>',
+      )
+      .join('') +
+    '</tbody></table>'
+  );
 }
 async function records() {
   const resource = (document.getElementById('admin-resource') as HTMLSelectElement).value;
@@ -88,14 +149,29 @@ const specs: Record<string, [string, string, string, unknown][]> = {
     ['relatedTool', 'Related calculator slug (optional)', 'text', ''],
     ['revision', 'Current revision (0 for new)', 'number', 0],
   ],
+  'content-translation': [
+    ['locale', 'Target language code', 'text', 'es'],
+    ['sourcePath', 'Published English article path', 'text', ''],
+    ['title', 'Translated title', 'text', ''],
+    ['description', 'Translated description (30–320 characters)', 'textarea', ''],
+    ['body', 'Complete translated article', 'textarea', ''],
+    ['status', 'Review state', 'select', 'draft|reviewed|published'],
+    ['verified', 'I checked the translation, numbers and source meaning', 'checkbox', false],
+    ['revision', 'Current translation revision (0 for new)', 'number', 0],
+  ],
   translation: [
     ['locale', 'Language code', 'text', 'es'],
     ['key', 'Content key', 'text', ''],
     ['text', 'Translation', 'textarea', ''],
     ['status', 'Review state', 'select', 'draft|reviewed'],
   ],
+  'ad-placement': [
+    ['id', 'Placement', 'select', 'content-end|article-end'],
+    ['slot', 'Publisher numeric ad slot', 'text', ''],
+    ['enabled', 'Enable placement after deployment approval', 'checkbox', false],
+  ],
   setting: [
-    ['key', 'Feature', 'select', 'maintenance|news_paused|ads_enabled'],
+    ['key', 'Feature', 'select', 'maintenance|news_paused|analytics_enabled|ads_enabled'],
     ['value', 'Enabled', 'checkbox', false],
   ],
 };

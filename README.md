@@ -2,7 +2,7 @@
 
 An editorial-style collection of 36 interactive calculators, dated country and currency comparisons, and attributed official-source news discovery. Built with Astro, TypeScript, a Cloudflare Worker and D1. Calculations run in the browser; no AI or paid data API is required for the implemented tools.
 
-**Status: development source published in [PR #1](https://github.com/msrajput08/whatIfLab/pull/1); not deployed or commercially ready.** English tool content is complete. Five other languages have partial interface translations. Source coverage is NASA/USGS, not a comprehensive world newsroom. Advertising and third-party analytics are disabled. Read [DELIVERY_REPORT.md](DELIVERY_REPORT.md) for the full status and [PRODUCTION_READINESS.md](PRODUCTION_READINESS.md) for blockers.
+**Status: commercial implementation in progress on [PR #1](https://github.com/msrajput08/whatIfLab/pull/1); production deployment is not yet verified.** The service now includes full-text published-content search, six original interactive explainers, consented usage/performance analytics, an article translation review/publishing workflow, six official news adapters, geography exploration, operational alerts and gated AdSense/CMP integration. Full native-reviewed tool translations, comprehensive global reporting and live account configuration remain outstanding. See [DELIVERY_REPORT.md](DELIVERY_REPORT.md) and [PRODUCTION_READINESS.md](PRODUCTION_READINESS.md).
 
 ## Run locally
 
@@ -28,7 +28,7 @@ npm run test:integration
 npm audit --audit-level=high
 ```
 
-Recorded results: 183 unit tests, 32 Worker/D1 integration checks, 106 generated HTML pages and 3,159 checked internal links/assets. Evidence and the limits of browser/accessibility testing are in [TESTING.md](TESTING.md). These counts describe the recorded run, not a promise about future dependency versions.
+Recorded results: 191 unit tests, 65 Worker/D1 integration checks, 111 generated HTML pages and 4,206 checked internal links/assets. Evidence and the limits of browser/accessibility testing are in [TESTING.md](TESTING.md). These counts describe the recorded run, not a promise about future dependency versions.
 
 ## Project map
 

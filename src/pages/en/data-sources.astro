@@ -11,8 +11,8 @@ import { providers, indicators } from '../../lib/providers';
     <div class="eyebrow">Transparent by design</div>
     <h1>Know what is behind a result.</h1>
     <p>
-      Source dates and licenses are part of the information, not fine print. Registry reviewed 30
-      November 2026.
+      Source dates and licenses are part of the information, not fine print. Individual source
+      review dates appear in the registry.
     </p>
   </div>
   {providers.map((p) => (
@@ -51,6 +51,14 @@ import { providers, indicators } from '../../lib/providers';
         year.
       </p>
     ))}
+    <h2>Country geography</h2>
+    <p>
+      Region, area, coordinate and name metadata is derived from{' '}
+      <a href="https://github.com/mledoze/countries">mledoze/countries</a>, version 5.1.0, under{' '}
+      <a href="/licenses/ODbL.txt">ODbL 1.0</a>.{' '}
+      <a href="/data/geography.json">Download the derived database</a>. Coordinates are approximate;
+      these classifications do not endorse a position on disputed territories.
+    </p>
     <h2>Constants and formulas</h2>
     <p>
       Science tools link to BIPM and NASA reference material where applicable. Other deterministic

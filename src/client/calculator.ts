@@ -5,6 +5,17 @@ import { preferences, numberFormat } from './site';
 const root = document.querySelector<HTMLElement>('[data-tool]');
 if (root) {
   const tool = bySlug.get(root.dataset.tool!)!;
+  document
+    .getElementById('open-share')
+    ?.addEventListener('click', () =>
+      document.dispatchEvent(new CustomEvent('whatif-event', { detail: 'share' })),
+    );
+  for (const id of ['download-csv', 'download-image'])
+    document
+      .getElementById(id)
+      ?.addEventListener('click', () =>
+        document.dispatchEvent(new CustomEvent('whatif-event', { detail: 'download' })),
+      );
   const form = document.getElementById('calculator-form') as HTMLFormElement;
   let values = defaults(tool),
     result: Result;
@@ -105,6 +116,8 @@ if (root) {
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     run();
+    if (!document.getElementById('calculation-error')!.textContent)
+      document.dispatchEvent(new CustomEvent('whatif-event', { detail: 'tool_complete' }));
   });
   form.addEventListener('reset', (e) => {
     e.preventDefault();

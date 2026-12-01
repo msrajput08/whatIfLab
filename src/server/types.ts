@@ -9,6 +9,9 @@ export interface Env {
   ACCESS_AUD?: string;
   ADMIN_EMAILS?: string;
   ENVIRONMENT?: string;
+  ADSENSE_PUBLISHER_ID?: string;
+  ADSENSE_APPROVED?: string;
+  CMP_PROVIDER?: string;
 }
 export interface Story {
   id: string;

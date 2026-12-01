@@ -6,7 +6,7 @@ import { tools } from '../../lib/tools';
 <Layout title="Search tools and topics" noindex>
   <div class="page-header">
     <h1>Find your next question.</h1>
-    <p>Search titles, topics and descriptions across the tool collection.</p>
+    <p>Search calculators, published explainers and attributed news.</p>
   </div>
   <form class="search-form" role="search" action="/en/search/">
     <label class="sr-only" for="search-page-input">
@@ -19,14 +19,23 @@ import { tools } from '../../lib/tools';
       placeholder="Try inflation, space or time"
       maxlength="100"
     />
+    <label for="search-kind" class="sr-only">
+      Content type
+    </label>
+    <select id="search-kind" name="kind">
+      <option value="all">All content</option>
+      <option value="tool">Tools</option>
+      <option value="article">Original explainers</option>
+      <option value="news">News discovery</option>
+    </select>
     <button class="button" type="submit">
       Search
     </button>
   </form>
   <p id="search-status" role="status" class="small muted">
-    36 tools
+    Search published content
   </p>
-  <div class="search-results">
+  <div class="search-results" id="content-search-results">
     {tools.map((t) => (
       <article data-search={`${t.title} ${t.description} ${t.category}`.toLowerCase()}>
         <div class="eyebrow">{t.category}</div>

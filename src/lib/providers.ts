@@ -70,6 +70,63 @@ export const providers = [
     coverage: 'Optional broad discovery; endpoint returned HTTP 503 during verification',
     reviewed: '2026-11-30',
   },
+  {
+    id: 'ecb-news',
+    name: 'European Central Bank press releases',
+    url: 'https://www.ecb.europa.eu/rss/press.html',
+    host: 'www.ecb.europa.eu',
+    type: 'rss',
+    enabled: true,
+    intervalMinutes: 15,
+    license:
+      'Attributed accurate reuse under ECB terms. Only press-release URLs; named-author speeches and papers excluded. No media.',
+    terms: 'https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html',
+    coverage: 'Euro-area monetary and institutional announcements, English',
+    reviewed: '2026-12-01',
+  },
+  {
+    id: 'fed',
+    name: 'Federal Reserve Board',
+    url: 'https://www.federalreserve.gov/feeds/press_monetary.xml',
+    host: 'www.federalreserve.gov',
+    type: 'rss',
+    enabled: true,
+    intervalMinutes: 15,
+    license:
+      'Board-produced public-domain information with credit; no third-party material, seals or images.',
+    terms: 'https://www.federalreserve.gov/disclaimer.htm',
+    coverage: 'US monetary-policy announcements; not general national reporting',
+    reviewed: '2026-12-01',
+  },
+  {
+    id: 'govuk',
+    name: 'UK Government',
+    url: 'https://www.gov.uk/search/news-and-communications.atom',
+    host: 'www.gov.uk',
+    type: 'atom',
+    enabled: true,
+    intervalMinutes: 15,
+    license:
+      'Open Government Licence v3 with attribution; official metadata only, no logos or third-party media.',
+    terms: 'https://www.gov.uk/help/reuse-govuk-content',
+    coverage:
+      'UK government announcements, including international statements; official viewpoint, not independent reporting',
+    reviewed: '2026-12-01',
+  },
+  {
+    id: 'beehive',
+    name: 'New Zealand Government',
+    url: 'https://www.beehive.govt.nz/rss.xml',
+    host: 'www.beehive.govt.nz',
+    type: 'rss',
+    enabled: true,
+    intervalMinutes: 15,
+    license:
+      'Crown content may be reproduced accurately with attribution; third-party content, photos and logos excluded.',
+    terms: 'https://www.beehive.govt.nz/copyright',
+    coverage: 'New Zealand government announcements; official viewpoint, not independent reporting',
+    reviewed: '2026-12-01',
+  },
 ] as const;
 export const indicators = [
   {

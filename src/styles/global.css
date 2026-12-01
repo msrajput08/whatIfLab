@@ -1194,3 +1194,49 @@ dialog p {
     font-size: 12pt;
   }
 }
+
+.privacy-banner {
+  border-top: 1px solid var(--line, #dbe2ea);
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.privacy-banner[hidden],
+.ad-slot[hidden] {
+  display: none;
+}
+.ad-slot {
+  min-height: 280px;
+  margin-block: 2rem;
+  text-align: center;
+  background: #f6f8fb;
+  border: 1px solid #e2e8f0;
+}
+#privacy-dialog input[type='checkbox'] {
+  width: auto;
+}
+#privacy-dialog .check-label {
+  margin-block: 1rem;
+}
+.search-form select {
+  max-width: 220px;
+}
+
+.world-map {
+  width: 100%;
+  height: auto;
+  max-height: 500px;
+  margin-block: 1rem;
+}
+.world-map a:focus circle,
+.world-map a:hover circle {
+  r: 7;
+  fill: #a3380b;
+  stroke: #111;
+  stroke-width: 2;
+}
+
+.article-calculator { width:100%; min-height:760px; border:1px solid var(--border); border-radius:12px; background:var(--surface); }
+@media(max-width:600px){.article-calculator{min-height:1040px;}}

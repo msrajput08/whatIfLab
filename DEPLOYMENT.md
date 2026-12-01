@@ -14,7 +14,7 @@ The remote implementation tree was verified against the tested local source. Rev
 2. In an authenticated checkout, create D1 with `npx wrangler d1 create whatif-lab` and place the returned ID in `wrangler.jsonc`. For distinct staging/production, use separate config files, Worker names and database IDs; this repository does not automatically provision multiple environments.
 3. Set `PUBLIC_SITE_URL` in the build environment and Wrangler vars to the same real HTTPS staging origin. Set `ENVIRONMENT=staging` in both the build shell and Worker vars, and keep ingestion disabled initially. For local secrets use ignored `.dev.vars`; do not commit actual values.
 4. Install and verify with README commands. Export `PUBLIC_CONTACT_EMAIL` to a monitored mailbox for the production build. Inspect the generated contact page.
-5. Apply migration to the intended database: `npx wrangler d1 migrations apply whatif-lab --remote`. Confirm the account/database before running it. The migration adds the schema and source registry; it does not import test fixtures or bundled stories into production.
+5. Apply migration to the intended database: `npx wrangler d1 migrations apply whatif-lab --remote`. Confirm the account/database before running it. The migrations add schema, search/analytics/review triggers, official source configuration and six original educational articles. They do not import test fixtures or bundled news into production.
 6. Create Cloudflare Access self-hosted applications protecting both `/admin*` and `/api/admin*`. Require the approved identity provider, explicit users and MFA. Add Worker secrets using `npx wrangler secret put ACCESS_TEAM_DOMAIN`, `ACCESS_AUD` and `ADMIN_EMAILS`. The team domain must be an HTTPS `*.cloudflareaccess.com` origin, with no trailing slash.
 7. Run `node scripts/preflight.mjs`; it checks database ID, HTTPS build/runtime origin and built artifacts. It does not prove Access or DNS is correct. Run `npm run deploy` only with the approved credentials and release decision.
 8. Check real URLs and Access behavior below. Then, after reviewing source terms, set `INGESTION_ENABLED=true` and deploy the approved config. The next scheduler invocation fetches current records. Inspect jobs/provider health; do not import old bundled news as if it were current.
@@ -39,7 +39,7 @@ Verify `/` redirects, a calculator works with JavaScript, static defaults remain
 
 Inspect `/robots.txt`, `/sitemap-index.xml`, the English and article sitemaps, HTML canonicals and noindex behavior. Test denied Access at the direct Worker URL as well as the custom domain. Verify unauthorized APIs cannot be reached by alternate hostnames. Test keyboard/screen-reader flows and real mobile browsers. Configure provider-error, Worker-error and budget alerts with actual recipients. Perform an authorized load test and backup/restore drill.
 
-For production, review `PRODUCTION_READINESS.md`, set a production database/origin and `ENVIRONMENT=production` in both build and runtime, rebuild, rerun checks, and obtain the owner's release approval. Domain routing and certificates must be validated. Do not turn on ads as part of this deployment: that implementation remains separately blocked.
+For production, review `PRODUCTION_READINESS.md`, set a production database/origin and `ENVIRONMENT=production` in both build and runtime, rebuild, rerun checks, and obtain the owner's release approval. Domain routing and certificates must be validated. Advertising activation remains a separate account/CMP verification step; follow MONETIZATION.md.
 
 ## GitHub Actions
 
@@ -48,3 +48,9 @@ For production, review `PRODUCTION_READINESS.md`, set a production database/orig
 ## Rollback
 
 Record the known-good Worker version, Git commit and database backup before release. Pause ingestion if its output is suspect. Roll back the Worker to the known-good version through Cloudflare's deployment interface, or redeploy the recorded commit with the matching config. Worker rollback does not undo database changes. This first migration is additive/idempotent; future incompatible schema changes require a backward-compatible migration plan. Restore D1 only from a validated backup/time-travel point after reviewing lost writes. Recheck retraction/audit state, identity enforcement, public routes and scheduler before reopening traffic.
+
+## Additional release checks
+
+Before public release, verify server-rendered `/en/search/` finds the seeded explainers and actual ingested stories, draft/retracted content is absent, and `/api/health` proves schema availability. Observe that no analytics event is sent before opt-in, that withdrawal stops subsequent events, and that events never include inputs/query text. A missing publisher configuration must return `ads:null` from `/api/config`.
+
+Test an actual translated draft → review → publish → source edit cycle with the owner’s authorized editor. Verify route, search, hreflang and sitemap withdrawal after the source edit. Ingestion cron also runs retention cleanup when downloads are disabled; do not disable the scheduled trigger while analytics is active without providing another cleanup schedule. Run staged migration/restore tests with the actual account.

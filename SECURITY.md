@@ -22,6 +22,12 @@ Review included a bounded independent agent inspection of sources and selected e
 
 ## Residual risks and owner tasks
 
-The actual Cloudflare Access application, session policy, MFA, account permissions, WAF/rate controls, secret management and deployment environment are not configured or verified. No public production endpoint exists. Broad public-API abuse protection and load testing remain operational work. A 50 ms CPU limit and ingestion quotas are not a complete account spending cap. Monitor upstream rights/accuracy and review dependencies; an audit reporting zero known vulnerabilities does not prove absence of defects.
+The actual Cloudflare Access application, session policy, MFA, account permissions, WAF/rate controls, secret management and deployment environment are not configured or verified. No public production endpoint exists. Application search and analytics have expiring per-network minute quotas; account-wide WAF/abuse policy and load testing remain operational work. A 50 ms CPU limit and ingestion quotas are not a complete account spending cap. Monitor upstream rights/accuracy and review dependencies; an audit reporting zero known vulnerabilities does not prove absence of defects.
 
 Do not commit `.env`, `.dev.vars`, tokens, Access JWTs or personal exports. Configure a private vulnerability-reporting channel before launch; do not place credentials or exploit details in public issues. Rotate a compromised secret at its issuer, revoke affected access, pause the site if needed, preserve relevant audit records and redeploy a reviewed version. Back up D1 before schema changes; refer to [DEPLOYMENT.md](DEPLOYMENT.md) for rollback.
+
+## Commercial paths
+
+Analytics requires same-origin JSON, explicit consent, a 2 KiB body bound, registered event types, constrained route paths and finite metric values. Search is capped and literal token quoting prevents user FTS operators. Query strings and calculator values are never stored by the collector. Minute limits store short-lived hashed network identifiers, not raw IPs; hashing is not a guarantee of irreversible anonymity. Scheduled cleanup removes expired rate records, dedupe IDs after seven days, session hashes after 30 days and aggregates after 90 days.
+
+Translation publication uses expected revisions, a reviewer confirmation, unchanged reviewed text and an atomic source-revision guard. Source mutation triggers withdraw stale translations from the full-text index. Real account identity and independent editorial/native-language judgment remain necessary.

@@ -1,0 +1,31 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Coverage trends and popular tools"
+  description="Observed source coverage and consented tool activity, without invented popularity counts."
+  noindex
+>
+  <div class="page-header">
+    <h1>What is getting attention?</h1>
+    <p>
+      Coverage trends describe the connected source collection. They are not a measure of worldwide
+      public opinion.
+    </p>
+  </div>
+  <section>
+    <h2>Source coverage over the last 24 hours</h2>
+    <div id="coverage-trends"></div>
+  </section>
+  <section class="section">
+    <h2>Tools people are using</h2>
+    <p>
+      Based on completed calculations from consenting visitors in the last 30 days. At least five
+      observations are required.
+    </p>
+    <div id="popular-tools">
+      <p>No qualifying usage measurements yet.</p>
+    </div>
+  </section>
+</Layout>

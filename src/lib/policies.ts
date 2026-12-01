@@ -32,7 +32,7 @@ export const policies: Record<
       },
       {
         heading: 'Browser storage',
-        text: 'We store edition, interface language, source-language preference, display currency, measurement units and time zone in local storage under whatif.preferences. These preferences support requested functionality. You can remove them through browser site-data settings. We do not currently load advertising, analytics or tracking scripts.',
+        text: 'We store edition, interface language, source-language preference, display currency, measurement units and time zone in local storage under whatif.preferences. These preferences support requested functionality. You can remove them through browser site-data settings. Optional first-party usage and Web Vitals measurement starts only after you opt in through Privacy choices. It records route, event, selected edition/language, a random session identifier and performance measurements, never calculator inputs or search text. Session hashes are kept for 30 days, event deduplication IDs for 7 days and aggregate counts for 90 days.',
       },
       {
         heading: 'Network and operational records',
@@ -43,8 +43,8 @@ export const policies: Record<
         text: 'Administrative access uses Cloudflare Access and an explicit allowed-email list. Administrative audit events retain the verified operator email, action and time. External source links, WhatsApp and sharing apps have their own privacy practices; they receive information when you choose to open or use them.',
       },
       {
-        heading: 'Future advertising or analytics',
-        text: 'Advertising and third-party analytics are disabled in this release. A future change requires updated notices and any applicable consent integration before those services load. This page must be reviewed against the actual production configuration before commercial launch.',
+        heading: 'Advertising and withdrawal',
+        text: 'Advertisements stay off unless the operator supplies approved publisher settings and the Google certified consent manager is configured. Opting into advertising opens that consent manager; ads require its consent signals as well. Global Privacy Control prevents advertising activation. Privacy choices in the footer lets you withdraw optional measurement or ads. Server rate limiting uses short-lived hashed network identifiers for abuse prevention; raw IP addresses are not stored in application analytics.',
       },
     ],
   },
@@ -77,7 +77,7 @@ export const policies: Record<
     sections: [
       {
         heading: 'Initial discovery coverage',
-        text: 'The enabled news adapters are NASA announcement headlines and USGS magnitude 4.5+ observations. NASA text is linked to the original source without copying article bodies or images. USGS numeric observations retain provisional or reviewed status. This initial selection does not provide comprehensive politics, business, sports or entertainment reporting.',
+        text: 'The enabled discovery adapters cover NASA announcements, USGS magnitude 4.5+ observations, ECB press releases, Federal Reserve monetary releases, GOV.UK announcements and New Zealand government releases. NASA text is linked to the original source without copying article bodies or images. USGS numeric observations retain provisional or reviewed status. This initial selection does not provide comprehensive politics, business, sports or entertainment reporting.',
       },
       {
         heading: 'Ranking and geography',
@@ -144,11 +144,11 @@ export const policies: Record<
       },
       {
         heading: 'Placement rules',
-        text: 'Any future placement must be labeled, reserve its dimensions and avoid calculation inputs, results controls and misleading click targets. We do not require ad interaction, refresh pages for impressions or publish artificial engagement counters.',
+        text: 'Every enabled placement is labeled, reserves its dimensions and avoids calculation inputs, results controls and misleading click targets. We do not require ad interaction, refresh pages for impressions or publish artificial engagement counters.',
       },
       {
         heading: 'Before activation',
-        text: 'The operator must obtain the required provider approval, configure the exact publisher information, implement applicable consent behavior and verify the final mobile layout. A site setting alone cannot bypass these deployment gates.',
+        text: 'The operator must obtain the required provider approval, configure the exact publisher information, configure and validate the provided certified-CMP integration and verify the final mobile layout. A site setting alone cannot bypass these deployment gates.',
       },
     ],
   },
@@ -166,7 +166,7 @@ export const policies: Record<
       },
       {
         heading: 'Language registry and review',
-        text: 'The central registry supports more than 100 standardized language codes for source filtering and future translation entries. Selecting a source language filters available items; it does not translate them. Draft translations are stored separately with a review status. Only complete, reviewed content should receive localized indexable pages and hreflang relationships.',
+        text: 'The central registry supports more than 100 standardized language codes for source filtering and future translation entries. Selecting a source language filters available items; it does not translate them. Article translations have a draft, reviewed and published workflow with recorded reviewer and source revision. Only the unchanged reviewed text can publish to a localized page, search and sitemap. A source edit withdraws the translation for review. Complete tool and interface translations still require separate implementation and native review.',
       },
       {
         heading: 'Number, currency and unit behavior',
@@ -205,6 +205,24 @@ export const policies: Record<
       {
         heading: 'Embeds and corrections',
         text: 'Use the provided embed mechanism with visible attribution. If you believe content infringes your rights, report the exact location and your supporting claim through the contact channel. The owner must finalize the public rights-request contact before launch.',
+      },
+    ],
+  },
+  cookies: {
+    title: 'Cookie and browser-storage policy',
+    intro: 'Necessary preferences are separate from optional measurement and advertising.',
+    sections: [
+      {
+        heading: 'Necessary preferences',
+        text: 'Edition, language, units, currency and time zone are stored locally to remember requested settings. Privacy choices are stored locally so optional features remain off or follow your decision.',
+      },
+      {
+        heading: 'Optional measurement',
+        text: 'After opt-in, a random session token in session storage and a last-visit timestamp in local storage help estimate consented sessions and returning visits. No calculator values or search query text are transmitted. Clearing browser site data removes these identifiers; turning measurement off removes optional session storage.',
+      },
+      {
+        heading: 'Advertising providers',
+        text: 'Approved advertising uses a separate certified consent manager. Google and its selected vendors may use cookies or local storage under that manager’s notices and choices. No live ad is requested by this implementation before the required consent signals. Use Privacy choices to withdraw; ad withdrawal reloads the page to stop loaded vendor code.',
       },
     ],
   },

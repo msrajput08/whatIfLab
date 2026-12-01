@@ -47,4 +47,10 @@ Browser cache directives exist, but there is no claim of a deployed CDN cache-hi
 
 ## Operational boundaries
 
-Public search covers the tool catalogue, not a full multilingual article index. Editorial text is plain text, escaped before rendering. Translation memory supports review states but does not automatically publish fully translated tools. Advertising activation is blocked until a reviewed integration is added. Account-level cost alerts, Access policy, backups, deployment permissions and monitoring recipients require owner configuration.
+Public search combines the tool catalogue with a D1 FTS5 index of published articles, news metadata and reviewed article translations. SQL triggers remove drafts and retractions from the index. Literal CJK/Thai searches use bounded substring matching. Editorial text supports escaped paragraphs and level-two headings. Article translation publication checks reviewer state and source revision; source changes automatically withdraw affected translations. Tool translations remain separate unfinished work. Advertising requires deployment approval flags, an exact publisher ID, enabled placements and successful Google CMP consent signals. Account-level cost alerts, Access policy, backups, deployment permissions and monitoring recipients require owner configuration.
+
+## Commercial endpoints and storage
+
+`/en/search/` server-renders results; `/api/search` returns the same bounded search. `/api/events` accepts same-origin consented observations; `/api/config` exposes only public feature settings. `/en/explainers/` lists published originals, `/en/compare/world/` presents geographic points and a searchable table, `/en/trending/` reports source counts and consented tool completions, and `/en/status/` reports recorded provider health. `/api/health` probes the required D1 schema and returns 503 when unavailable.
+
+Migrations 0002–0005 add opt-in aggregates/deduplication/session records, expiring public rate counters, operational alerts, placement records, translation publication, FTS triggers, four additional official sources and six original educational articles. Editorial seeding uses INSERT OR IGNORE to preserve existing edits. No translated test fixture or administrator test identity is seeded.

@@ -23,3 +23,13 @@ await build({
   platform: 'browser',
   minify: true,
 });
+
+await build({
+  entryPoints: ['src/client/privacy.ts'],
+  outfile: 'dist/client/public-runtime.js',
+  bundle: true,
+  format: 'esm',
+  target: 'es2022',
+  platform: 'browser',
+  minify: true,
+});

@@ -1,0 +1,4281 @@
+{
+  "source": "https://github.com/mledoze/countries",
+  "version": "5.1.0",
+  "license": "ODbL-1.0",
+  "derived": true,
+  "description": "Region/area/coordinate/name subset. Available under ODbL 1.0; administrative groupings and approximate coordinates are not a position on disputed territories.",
+  "countries": [
+    {
+      "code": "AF",
+      "name": "Afghanistan",
+      "region": "Asia",
+      "subregion": "Southern Asia",
+      "latlng": [
+        33,
+        65
+      ],
+      "area": 652230,
+      "aliases": [
+        "Afghanistan",
+        "Islamic Republic of Afghanistan",
+        "Afġānistān"
+      ]
+    },
+    {
+      "code": "AX",
+      "name": "Åland Islands",
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "latlng": [
+        60.116667,
+        19.9
+      ],
+      "area": 1580,
+      "aliases": [
+        "Åland Islands",
+        "Åland Islands",
+        "Aaland",
+        "Aland",
+        "Ahvenanmaa"
+      ]
+    },
+    {
+      "code": "AL",
+      "name": "Albania",
+      "region": "Europe",
+      "subregion": "Southeast Europe",
+      "latlng": [
+        41,
+        20
+      ],
+      "area": 28748,
+      "aliases": [
+        "Albania",
+        "Republic of Albania",
+        "Shqipëri",
+        "Shqipëria",
+        "Shqipnia"
+      ]
+    },
+    {
+      "code": "DZ",
+      "name": "Algeria",
+      "region": "Africa",
+      "subregion": "Northern Africa",
+      "latlng": [
+        28,
+        3
+      ],
+      "area": 2381741,
+      "aliases": [
+        "Algeria",
+        "People's Democratic Republic of Algeria",
+        "Dzayer",
+        "Algérie"
+      ]
+    },
+    {
+      "code": "AS",
+      "name": "American Samoa",
+      "region": "Oceania",
+      "subregion": "Polynesia",
+      "latlng": [
+        -14.33333333,
+        -170
+      ],
+      "area": 199,
+      "aliases": [
+        "American Samoa",
+        "American Samoa",
+        "Amerika Sāmoa",
+        "Amelika Sāmoa",
+        "Sāmoa Amelika"
+      ]
+    },
+    {
+      "code": "AD",
+      "name": "Andorra",
+      "region": "Europe",
+      "subregion": "Southern Europe",
+      "latlng": [
+        42.5,
+        1.5
+      ],
+      "area": 468,
+      "aliases": [
+        "Andorra",
+        "Principality of Andorra",
+        "Principality of Andorra",
+        "Principat d'Andorra"
+      ]
+    },
+    {
+      "code": "AO",
+      "name": "Angola",
+      "region": "Africa",
+      "subregion": "Middle Africa",
+      "latlng": [
+        -12.5,
+        18.5
+      ],
+      "area": 1246700,
+      "aliases": [
+        "Angola",
+        "Republic of Angola",
+        "República de Angola",
+        "ʁɛpublika de an'ɡɔla"
+      ]
+    },
+    {
+      "code": "AI",
+      "name": "Anguilla",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "latlng": [
+        18.25,
+        -63.16666666
+      ],
+      "area": 91,
+      "aliases": [
+        "Anguilla",
+        "Anguilla"
+      ]
+    },
+    {
+      "code": "AQ",
+      "name": "Antarctica",
+      "region": "Antarctica",
+      "subregion": "",
+      "latlng": [
+        -90,
+        0
+      ],
+      "area": 14000000,
+      "aliases": [
+        "Antarctica",
+        "Antarctica"
+      ]
+    },
+    {
+      "code": "AG",
+      "name": "Antigua & Barbuda",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "latlng": [
+        17.05,
+        -61.8
+      ],
+      "area": 442,
+      "aliases": [
+        "Antigua and Barbuda",
+        "Antigua and Barbuda"
+      ]
+    },
+    {
+      "code": "AR",
+      "name": "Argentina",
+      "region": "Americas",
+      "subregion": "South America",
+      "latlng": [
+        -34,
+        -64
+      ],
+      "area": 2780400,
+      "aliases": [
+        "Argentina",
+        "Argentine Republic",
+        "Argentine Republic",
+        "República Argentina"
+      ]
+    },
+    {
+      "code": "AM",
+      "name": "Armenia",
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "latlng": [
+        40,
+        45
+      ],
+      "area": 29743,
+      "aliases": [
+        "Armenia",
+        "Republic of Armenia",
+        "Hayastan",
+        "Republic of Armenia",
+        "Հայաստանի Հանրապետություն"
+      ]
+    },
+    {
+      "code": "AW",
+      "name": "Aruba",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "latlng": [
+        12.5,
+        -69.96666666
+      ],
+      "area": 180,
+      "aliases": [
+        "Aruba",
+        "Aruba"
+      ]
+    },
+    {
+      "code": "AU",
+      "name": "Australia",
+      "region": "Oceania",
+      "subregion": "Australia and New Zealand",
+      "latlng": [
+        -27,
+        133
+      ],
+      "area": 7692024,
+      "aliases": [
+        "Australia",
+        "Commonwealth of Australia"
+      ]
+    },
+    {
+      "code": "AT",
+      "name": "Austria",
+      "region": "Europe",
+      "subregion": "Central Europe",
+      "latlng": [
+        47.33333333,
+        13.33333333
+      ],
+      "area": 83871,
+      "aliases": [
+        "Austria",
+        "Republic of Austria",
+        "Osterreich",
+        "Oesterreich"
+      ]
+    },
+    {
+      "code": "AZ",
+      "name": "Azerbaijan",
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "latlng": [
+        40.5,
+        47.5
+      ],
+      "area": 86600,
+      "aliases": [
+        "Azerbaijan",
+        "Republic of Azerbaijan",
+        "Republic of Azerbaijan",
+        "Azərbaycan Respublikası"
+      ]
+    },
+    {
+      "code": "BS",
+      "name": "Bahamas",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "latlng": [
+        24.25,
+        -76
+      ],
+      "area": 13943,
+      "aliases": [
+        "Bahamas",
+        "Commonwealth of the Bahamas",
+        "Commonwealth of the Bahamas"
+      ]
+    },
+    {
+      "code": "BH",
+      "name": "Bahrain",
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "latlng": [
+        26,
+        50.55
+      ],
+      "area": 765,
+      "aliases": [
+        "Bahrain",
+        "Kingdom of Bahrain",
+        "Kingdom of Bahrain",
+        "Mamlakat al-Baḥrayn"
+      ]
+    },
+    {
+      "code": "BD",
+      "name": "Bangladesh",
+      "region": "Asia",
+      "subregion": "Southern Asia",
+      "latlng": [
+        24,
+        90
+      ],
+      "area": 147570,
+      "aliases": [
+        "Bangladesh",
+        "People's Republic of Bangladesh",
+        "People's Republic of Bangladesh",
+        "Gônôprôjatôntri Bangladesh"
+      ]
+    },
+    {
+      "code": "BB",
+      "name": "Barbados",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "latlng": [
+        13.16666666,
+        -59.53333333
+      ],
+      "area": 430,
+      "aliases": [
+        "Barbados",
+        "Barbados"
+      ]
+    },
+    {
+      "code": "BY",
+      "name": "Belarus",
+      "region": "Europe",
+      "subregion": "Eastern Europe",
+      "latlng": [
+        53,
+        28
+      ],
+      "area": 207600,
+      "aliases": [
+        "Belarus",
+        "Republic of Belarus",
+        "Bielaruś",
+        "Republic of Belarus",
+        "Белоруссия",
+        "Республика Белоруссия"
+      ]
+    },
+    {
+      "code": "BE",
+      "name": "Belgium",
+      "region": "Europe",
+      "subregion": "Western Europe",
+      "latlng": [
+        50.83333333,
+        4
+      ],
+      "area": 30528,
+      "aliases": [
+        "Belgium",
+        "Kingdom of Belgium",
+        "België",
+        "Belgie",
+        "Belgien",
+        "Belgique",
+        "Kingdom of Belgium",
+        "Koninkrijk België",
+        "Royaume de Belgique",
+        "Königreich Belgien"
+      ]
+    },
+    {
+      "code": "BZ",
+      "name": "Belize",
+      "region": "Americas",
+      "subregion": "Central America",
+      "latlng": [
+        17.25,
+        -88.75
+      ],
+      "area": 22966,
+      "aliases": [
+        "Belize",
+        "Belize"
+      ]
+    },
+    {
+      "code": "BJ",
+      "name": "Benin",
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "latlng": [
+        9.5,
+        2.25
+      ],
+      "area": 112622,
+      "aliases": [
+        "Benin",
+        "Republic of Benin",
+        "Republic of Benin",
+        "République du Bénin"
+      ]
+    },
+    {
+      "code": "BM",
+      "name": "Bermuda",
+      "region": "Americas",
+      "subregion": "North America",
+      "latlng": [
+        32.33333333,
+        -64.75
+      ],
+      "area": 54,
+      "aliases": [
+        "Bermuda",
+        "Bermuda",
+        "The Islands of Bermuda",
+        "The Bermudas",
+        "Somers Isles"
+      ]
+    },
+    {
+      "code": "BT",
+      "name": "Bhutan",
+      "region": "Asia",
+      "subregion": "Southern Asia",
+      "latlng": [
+        27.5,
+        90.5
+      ],
+      "area": 38394,
+      "aliases": [
+        "Bhutan",
+        "Kingdom of Bhutan",
+        "Kingdom of Bhutan"
+      ]
+    },
+    {
+      "code": "BO",
+      "name": "Bolivia",
+      "region": "Americas",
+      "subregion": "South America",
+      "latlng": [
+        -17,
+        -65
+      ],
+      "area": 1098581,
+      "aliases": [
+        "Bolivia",
+        "Plurinational State of Bolivia",
+        "Buliwya",
+        "Wuliwya",
+        "Bolivia, Plurinational State of",
+        "Plurinational State of Bolivia",
+        "Estado Plurinacional de Bolivia",
+        "Buliwya Mamallaqta",
+        "Wuliwya Suyu",
+        "Tetã Volívia"
+      ]
+    },
+    {
+      "code": "BA",
+      "name": "Bosnia & Herzegovina",
+      "region": "Europe",
+      "subregion": "Southeast Europe",
+      "latlng": [
+        44,
+        18
+      ],
+      "area": 51209,
+      "aliases": [
+        "Bosnia and Herzegovina",
+        "Bosnia and Herzegovina",
+        "Bosnia-Herzegovina",
+        "Босна и Херцеговина"
+      ]
+    },
+    {
+      "code": "BW",
+      "name": "Botswana",
+      "region": "Africa",
+      "subregion": "Southern Africa",
+      "latlng": [
+        -22,
+        24
+      ],
+      "area": 582000,
+      "aliases": [
+        "Botswana",
+        "Republic of Botswana",
+        "Republic of Botswana",
+        "Lefatshe la Botswana"
+      ]
+    },
+    {
+      "code": "BV",
+      "name": "Bouvet Island",
+      "region": "Antarctica",
+      "subregion": "",
+      "latlng": [
+        -54.43333333,
+        3.4
+      ],
+      "area": 49,
+      "aliases": [
+        "Bouvet Island",
+        "Bouvet Island",
+        "Bouvetøya",
+        "Bouvet-øya"
+      ]
+    },
+    {
+      "code": "BR",
+      "name": "Brazil",
+      "region": "Americas",
+      "subregion": "South America",
+      "latlng": [
+        -10,
+        -55
+      ],
+      "area": 8515767,
+      "aliases": [
+        "Brazil",
+        "Federative Republic of Brazil",
+        "Brasil",
+        "Federative Republic of Brazil",
+        "República Federativa do Brasil"
+      ]
+    },
+    {
+      "code": "IO",
+      "name": "British Indian Ocean Territory",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "latlng": [
+        -6,
+        71.5
+      ],
+      "area": 60,
+      "aliases": [
+        "British Indian Ocean Territory",
+        "British Indian Ocean Territory"
+      ]
+    },
+    {
+      "code": "VG",
+      "name": "British Virgin Islands",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "latlng": [
+        18.431383,
+        -64.62305
+      ],
+      "area": 151,
+      "aliases": [
+        "British Virgin Islands",
+        "Virgin Islands",
+        "Virgin Islands, British"
+      ]
+    },
+    {
+      "code": "BN",
+      "name": "Brunei",
+      "region": "Asia",
+      "subregion": "South-Eastern Asia",
+      "latlng": [
+        4.5,
+        114.66666666
+      ],
+      "area": 5765,
+      "aliases": [
+        "Brunei",
+        "Nation of Brunei, Abode of Peace",
+        "Brunei Darussalam",
+        "Nation of Brunei",
+        "the Abode of Peace"
+      ]
+    },
+    {
+      "code": "BG",
+      "name": "Bulgaria",
+      "region": "Europe",
+      "subregion": "Southeast Europe",
+      "latlng": [
+        43,
+        25
+      ],
+      "area": 110879,
+      "aliases": [
+        "Bulgaria",
+        "Republic of Bulgaria",
+        "Republic of Bulgaria",
+        "Република България"
+      ]
+    },
+    {
+      "code": "BF",
+      "name": "Burkina Faso",
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "latlng": [
+        13,
+        -2
+      ],
+      "area": 272967,
+      "aliases": [
+        "Burkina Faso",
+        "Burkina Faso"
+      ]
+    },
+    {
+      "code": "BI",
+      "name": "Burundi",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "latlng": [
+        -3.5,
+        30
+      ],
+      "area": 27834,
+      "aliases": [
+        "Burundi",
+        "Republic of Burundi",
+        "Republic of Burundi",
+        "Republika y'Uburundi",
+        "République du Burundi"
+      ]
+    },
+    {
+      "code": "KH",
+      "name": "Cambodia",
+      "region": "Asia",
+      "subregion": "South-Eastern Asia",
+      "latlng": [
+        13,
+        105
+      ],
+      "area": 181035,
+      "aliases": [
+        "Cambodia",
+        "Kingdom of Cambodia",
+        "Kingdom of Cambodia"
+      ]
+    },
+    {
+      "code": "CM",
+      "name": "Cameroon",
+      "region": "Africa",
+      "subregion": "Middle Africa",
+      "latlng": [
+        6,
+        12
+      ],
+      "area": 475442,
+      "aliases": [
+        "Cameroon",
+        "Republic of Cameroon",
+        "Republic of Cameroon",
+        "République du Cameroun"
+      ]
+    },
+    {
+      "code": "CA",
+      "name": "Canada",
+      "region": "Americas",
+      "subregion": "North America",
+      "latlng": [
+        60,
+        -95
+      ],
+      "area": 9984670,
+      "aliases": [
+        "Canada",
+        "Canada"
+      ]
+    },
+    {
+      "code": "CV",
+      "name": "Cape Verde",
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "latlng": [
+        16,
+        -24
+      ],
+      "area": 4033,
+      "aliases": [
+        "Cape Verde",
+        "Republic of Cabo Verde",
+        "Republic of Cabo Verde",
+        "República de Cabo Verde"
+      ]
+    },
+    {
+      "code": "BQ",
+      "name": "Caribbean Netherlands",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "latlng": [
+        12.18,
+        -68.25
+      ],
+      "area": 328,
+      "aliases": [
+        "Caribbean Netherlands",
+        "Bonaire, Sint Eustatius and Saba",
+        "BES islands",
+        "Bonaire Sint Eustatius and Saba"
+      ]
+    },
+    {
+      "code": "KY",
+      "name": "Cayman Islands",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "latlng": [
+        19.5,
+        -80.5
+      ],
+      "area": 264,
+      "aliases": [
+        "Cayman Islands",
+        "Cayman Islands"
+      ]
+    },
+    {
+      "code": "CF",
+      "name": "Central African Republic",
+      "region": "Africa",
+      "subregion": "Middle Africa",
+      "latlng": [
+        7,
+        21
+      ],
+      "area": 622984,
+      "aliases": [
+        "Central African Republic",
+        "Central African Republic",
+        "Central African Republic",
+        "République centrafricaine"
+      ]
+    },
+    {
+      "code": "TD",
+      "name": "Chad",
+      "region": "Africa",
+      "subregion": "Middle Africa",
+      "latlng": [
+        15,
+        19
+      ],
+      "area": 1284000,
+      "aliases": [
+        "Chad",
+        "Republic of Chad",
+        "Tchad",
+        "Republic of Chad",
+        "République du Tchad"
+      ]
+    },
+    {
+      "code": "CL",
+      "name": "Chile",
+      "region": "Americas",
+      "subregion": "South America",
+      "latlng": [
+        -30,
+        -71
+      ],
+      "area": 756102,
+      "aliases": [
+        "Chile",
+        "Republic of Chile",
+        "Republic of Chile",
+        "República de Chile"
+      ]
+    },
+    {
+      "code": "CN",
+      "name": "China",
+      "region": "Asia",
+      "subregion": "Eastern Asia",
+      "latlng": [
+        35,
+        105
+      ],
+      "area": 9706961,
+      "aliases": [
+        "China",
+        "People's Republic of China",
+        "Zhōngguó",
+        "Zhongguo",
+        "Zhonghua",
+        "People's Republic of China",
+        "中华人民共和国",
+        "Zhōnghuá Rénmín Gònghéguó"
+      ]
+    },
+    {
+      "code": "CX",
+      "name": "Christmas Island",
+      "region": "Oceania",
+      "subregion": "Australia and New Zealand",
+      "latlng": [
+        -10.5,
+        105.66666666
+      ],
+      "area": 135,
+      "aliases": [
+        "Christmas Island",
+        "Territory of Christmas Island",
+        "Territory of Christmas Island"
+      ]
+    },
+    {
+      "code": "CC",
+      "name": "Cocos (Keeling) Islands",
+      "region": "Oceania",
+      "subregion": "Australia and New Zealand",
+      "latlng": [
+        -12.5,
+        96.83333333
+      ],
+      "area": 14,
+      "aliases": [
+        "Cocos (Keeling) Islands",
+        "Territory of the Cocos (Keeling) Islands",
+        "Keeling Islands",
+        "Cocos Islands"
+      ]
+    },
+    {
+      "code": "CO",
+      "name": "Colombia",
+      "region": "Americas",
+      "subregion": "South America",
+      "latlng": [
+        4,
+        -72
+      ],
+      "area": 1141748,
+      "aliases": [
+        "Colombia",
+        "Republic of Colombia",
+        "Republic of Colombia",
+        "República de Colombia"
+      ]
+    },
+    {
+      "code": "KM",
+      "name": "Comoros",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "latlng": [
+        -12.16666666,
+        44.25
+      ],
+      "area": 1862,
+      "aliases": [
+        "Comoros",
+        "Union of the Comoros",
+        "Union of the Comoros",
+        "Union des Comores",
+        "Udzima wa Komori",
+        "al-Ittiḥād al-Qumurī"
+      ]
+    },
+    {
+      "code": "CG",
+      "name": "Congo - Brazzaville",
+      "region": "Africa",
+      "subregion": "Middle Africa",
+      "latlng": [
+        -1,
+        15
+      ],
+      "area": 342000,
+      "aliases": [
+        "Republic of the Congo",
+        "Republic of the Congo",
+        "Congo",
+        "Congo-Brazzaville"
+      ]
+    },
+    {
+      "code": "CD",
+      "name": "Congo - Kinshasa",
+      "region": "Africa",
+      "subregion": "Middle Africa",
+      "latlng": [
+        0,
+        25
+      ],
+      "area": 2344858,
+      "aliases": [
+        "DR Congo",
+        "Democratic Republic of the Congo",
+        "DR Congo",
+        "Congo-Kinshasa",
+        "Congo, the Democratic Republic of the",
+        "Democratic Republic of Congo"
+      ]
+    },
+    {
+      "code": "CK",
+      "name": "Cook Islands",
+      "region": "Oceania",
+      "subregion": "Polynesia",
+      "latlng": [
+        -21.23333333,
+        -159.76666666
+      ],
+      "area": 236,
+      "aliases": [
+        "Cook Islands",
+        "Cook Islands",
+        "Kūki 'Āirani"
+      ]
+    },
+    {
+      "code": "CR",
+      "name": "Costa Rica",
+      "region": "Americas",
+      "subregion": "Central America",
+      "latlng": [
+        10,
+        -84
+      ],
+      "area": 51100,
+      "aliases": [
+        "Costa Rica",
+        "Republic of Costa Rica",
+        "Republic of Costa Rica",
+        "República de Costa Rica"
+      ]
+    },
+    {
+      "code": "CI",
+      "name": "Côte d’Ivoire",
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "latlng": [
+        8,
+        -5
+      ],
+      "area": 322463,
+      "aliases": [
+        "Ivory Coast",
+        "Republic of Côte d'Ivoire",
+        "Côte d'Ivoire",
+        "Cote d'Ivoire",
+        "Ivory Coast",
+        "Republic of Côte d'Ivoire",
+        "République de Côte d'Ivoire"
+      ]
+    },
+    {
+      "code": "HR",
+      "name": "Croatia",
+      "region": "Europe",
+      "subregion": "Southeast Europe",
+      "latlng": [
+        45.16666666,
+        15.5
+      ],
+      "area": 56594,
+      "aliases": [
+        "Croatia",
+        "Republic of Croatia",
+        "Hrvatska",
+        "Republic of Croatia",
+        "Republika Hrvatska"
+      ]
+    },
+    {
+      "code": "CU",
+      "name": "Cuba",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "latlng": [
+        21.5,
+        -80
+      ],
+      "area": 109884,
+      "aliases": [
+        "Cuba",
+        "Republic of Cuba",
+        "Republic of Cuba",
+        "República de Cuba"
+      ]
+    },
+    {
+      "code": "CW",
+      "name": "Curaçao",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "latlng": [
+        12.116667,
+        -68.933333
+      ],
+      "area": 444,
+      "aliases": [
+        "Curaçao",
+        "Country of Curaçao",
+        "Curacao",
+        "Kòrsou",
+        "Country of Curaçao",
+        "Land Curaçao",
+        "Pais Kòrsou"
+      ]
+    },
+    {
+      "code": "CY",
+      "name": "Cyprus",
+      "region": "Europe",
+      "subregion": "Southern Europe",
+      "latlng": [
+        35,
+        33
+      ],
+      "area": 9251,
+      "aliases": [
+        "Cyprus",
+        "Republic of Cyprus",
+        "Kýpros",
+        "Kıbrıs",
+        "Republic of Cyprus",
+        "Κυπριακή Δημοκρατία",
+        "Kıbrıs Cumhuriyeti"
+      ]
+    },
+    {
+      "code": "CZ",
+      "name": "Czechia",
+      "region": "Europe",
+      "subregion": "Central Europe",
+      "latlng": [
+        49.75,
+        15.5
+      ],
+      "area": 78865,
+      "aliases": [
+        "Czechia",
+        "Czech Republic",
+        "Česká republika",
+        "Česko"
+      ]
+    },
+    {
+      "code": "DK",
+      "name": "Denmark",
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "latlng": [
+        56,
+        10
+      ],
+      "area": 43094,
+      "aliases": [
+        "Denmark",
+        "Kingdom of Denmark",
+        "Danmark",
+        "Kingdom of Denmark",
+        "Kongeriget Danmark"
+      ]
+    },
+    {
+      "code": "DJ",
+      "name": "Djibouti",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "latlng": [
+        11.5,
+        43
+      ],
+      "area": 23200,
+      "aliases": [
+        "Djibouti",
+        "Republic of Djibouti",
+        "Jabuuti",
+        "Gabuuti",
+        "Republic of Djibouti",
+        "République de Djibouti",
+        "Gabuutih Ummuuno",
+        "Jamhuuriyadda Jabuuti"
+      ]
+    },
+    {
+      "code": "DM",
+      "name": "Dominica",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "latlng": [
+        15.41666666,
+        -61.33333333
+      ],
+      "area": 751,
+      "aliases": [
+        "Dominica",
+        "Commonwealth of Dominica",
+        "Dominique",
+        "Wai‘tu kubuli",
+        "Commonwealth of Dominica"
+      ]
+    },
+    {
+      "code": "DO",
+      "name": "Dominican Republic",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "latlng": [
+        19,
+        -70.66666666
+      ],
+      "area": 48671,
+      "aliases": [
+        "Dominican Republic",
+        "Dominican Republic"
+      ]
+    },
+    {
+      "code": "EC",
+      "name": "Ecuador",
+      "region": "Americas",
+      "subregion": "South America",
+      "latlng": [
+        -2,
+        -77.5
+      ],
+      "area": 276841,
+      "aliases": [
+        "Ecuador",
+        "Republic of Ecuador",
+        "Republic of Ecuador",
+        "República del Ecuador"
+      ]
+    },
+    {
+      "code": "EG",
+      "name": "Egypt",
+      "region": "Africa",
+      "subregion": "Northern Africa",
+      "latlng": [
+        27,
+        30
+      ],
+      "area": 1002450,
+      "aliases": [
+        "Egypt",
+        "Arab Republic of Egypt",
+        "Arab Republic of Egypt"
+      ]
+    },
+    {
+      "code": "SV",
+      "name": "El Salvador",
+      "region": "Americas",
+      "subregion": "Central America",
+      "latlng": [
+        13.83333333,
+        -88.91666666
+      ],
+      "area": 21041,
+      "aliases": [
+        "El Salvador",
+        "Republic of El Salvador",
+        "Republic of El Salvador",
+        "República de El Salvador"
+      ]
+    },
+    {
+      "code": "GQ",
+      "name": "Equatorial Guinea",
+      "region": "Africa",
+      "subregion": "Middle Africa",
+      "latlng": [
+        2,
+        10
+      ],
+      "area": 28051,
+      "aliases": [
+        "Equatorial Guinea",
+        "Republic of Equatorial Guinea",
+        "Republic of Equatorial Guinea",
+        "República de Guinea Ecuatorial",
+        "République de Guinée équatoriale",
+        "República da Guiné Equatorial"
+      ]
+    },
+    {
+      "code": "ER",
+      "name": "Eritrea",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "latlng": [
+        15,
+        39
+      ],
+      "area": 117600,
+      "aliases": [
+        "Eritrea",
+        "State of Eritrea",
+        "State of Eritrea",
+        "ሃገረ ኤርትራ",
+        "Dawlat Iritriyá",
+        "ʾErtrā",
+        "Iritriyā"
+      ]
+    },
+    {
+      "code": "EE",
+      "name": "Estonia",
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "latlng": [
+        59,
+        26
+      ],
+      "area": 45227,
+      "aliases": [
+        "Estonia",
+        "Republic of Estonia",
+        "Eesti",
+        "Republic of Estonia",
+        "Eesti Vabariik"
+      ]
+    },
+    {
+      "code": "SZ",
+      "name": "Eswatini",
+      "region": "Africa",
+      "subregion": "Southern Africa",
+      "latlng": [
+        -26.5,
+        31.5
+      ],
+      "area": 17364,
+      "aliases": [
+        "Eswatini",
+        "Kingdom of Eswatini",
+        "Swaziland",
+        "weSwatini",
+        "Swatini",
+        "Ngwane",
+        "Kingdom of Eswatini",
+        "Umbuso weSwatini"
+      ]
+    },
+    {
+      "code": "ET",
+      "name": "Ethiopia",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "latlng": [
+        8,
+        38
+      ],
+      "area": 1104300,
+      "aliases": [
+        "Ethiopia",
+        "Federal Democratic Republic of Ethiopia",
+        "ʾĪtyōṗṗyā",
+        "Federal Democratic Republic of Ethiopia",
+        "የኢትዮጵያ ፌዴራላዊ ዲሞክራሲያዊ ሪፐብሊክ"
+      ]
+    },
+    {
+      "code": "FK",
+      "name": "Falkland Islands",
+      "region": "Americas",
+      "subregion": "South America",
+      "latlng": [
+        -51.75,
+        -59
+      ],
+      "area": 12173,
+      "aliases": [
+        "Falkland Islands",
+        "Falkland Islands",
+        "Islas Malvinas",
+        "Falkland Islands (Malvinas)"
+      ]
+    },
+    {
+      "code": "FO",
+      "name": "Faroe Islands",
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "latlng": [
+        62,
+        -7
+      ],
+      "area": 1393,
+      "aliases": [
+        "Faroe Islands",
+        "Faroe Islands",
+        "Føroyar",
+        "Færøerne",
+        "Faeroe Islands"
+      ]
+    },
+    {
+      "code": "FJ",
+      "name": "Fiji",
+      "region": "Oceania",
+      "subregion": "Melanesia",
+      "latlng": [
+        -18,
+        175
+      ],
+      "area": 18272,
+      "aliases": [
+        "Fiji",
+        "Republic of Fiji",
+        "Viti",
+        "Republic of Fiji",
+        "Matanitu ko Viti",
+        "Fijī Gaṇarājya"
+      ]
+    },
+    {
+      "code": "FI",
+      "name": "Finland",
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "latlng": [
+        64,
+        26
+      ],
+      "area": 338424,
+      "aliases": [
+        "Finland",
+        "Republic of Finland",
+        "Suomi",
+        "Republic of Finland",
+        "Suomen tasavalta",
+        "Republiken Finland"
+      ]
+    },
+    {
+      "code": "FR",
+      "name": "France",
+      "region": "Europe",
+      "subregion": "Western Europe",
+      "latlng": [
+        46,
+        2
+      ],
+      "area": 551695,
+      "aliases": [
+        "France",
+        "French Republic",
+        "French Republic",
+        "République française"
+      ]
+    },
+    {
+      "code": "GF",
+      "name": "French Guiana",
+      "region": "Americas",
+      "subregion": "South America",
+      "latlng": [
+        4,
+        -53
+      ],
+      "area": 83534,
+      "aliases": [
+        "French Guiana",
+        "Guiana",
+        "Guiana",
+        "Guyane"
+      ]
+    },
+    {
+      "code": "PF",
+      "name": "French Polynesia",
+      "region": "Oceania",
+      "subregion": "Polynesia",
+      "latlng": [
+        -15,
+        -140
+      ],
+      "area": 4167,
+      "aliases": [
+        "French Polynesia",
+        "French Polynesia",
+        "Polynésie française",
+        "French Polynesia",
+        "Pōrīnetia Farāni"
+      ]
+    },
+    {
+      "code": "TF",
+      "name": "French Southern Territories",
+      "region": "Antarctica",
+      "subregion": "",
+      "latlng": [
+        -49.25,
+        69.167
+      ],
+      "area": 7747,
+      "aliases": [
+        "French Southern and Antarctic Lands",
+        "Territory of the French Southern and Antarctic Lands",
+        "French Southern Territories"
+      ]
+    },
+    {
+      "code": "GA",
+      "name": "Gabon",
+      "region": "Africa",
+      "subregion": "Middle Africa",
+      "latlng": [
+        -1,
+        11.75
+      ],
+      "area": 267668,
+      "aliases": [
+        "Gabon",
+        "Gabonese Republic",
+        "Gabonese Republic",
+        "République Gabonaise"
+      ]
+    },
+    {
+      "code": "GM",
+      "name": "Gambia",
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "latlng": [
+        13.46666666,
+        -16.56666666
+      ],
+      "area": 10689,
+      "aliases": [
+        "Gambia",
+        "Republic of the Gambia",
+        "Republic of the Gambia"
+      ]
+    },
+    {
+      "code": "GE",
+      "name": "Georgia",
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "latlng": [
+        42,
+        43.5
+      ],
+      "area": 69700,
+      "aliases": [
+        "Georgia",
+        "Georgia",
+        "Sakartvelo"
+      ]
+    },
+    {
+      "code": "DE",
+      "name": "Germany",
+      "region": "Europe",
+      "subregion": "Western Europe",
+      "latlng": [
+        51,
+        9
+      ],
+      "area": 357114,
+      "aliases": [
+        "Germany",
+        "Federal Republic of Germany",
+        "Federal Republic of Germany",
+        "Bundesrepublik Deutschland"
+      ]
+    },
+    {
+      "code": "GH",
+      "name": "Ghana",
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "latlng": [
+        8,
+        -2
+      ],
+      "area": 238533,
+      "aliases": [
+        "Ghana",
+        "Republic of Ghana"
+      ]
+    },
+    {
+      "code": "GI",
+      "name": "Gibraltar",
+      "region": "Europe",
+      "subregion": "Southern Europe",
+      "latlng": [
+        36.13333333,
+        -5.35
+      ],
+      "area": 6,
+      "aliases": [
+        "Gibraltar",
+        "Gibraltar"
+      ]
+    },
+    {
+      "code": "GR",
+      "name": "Greece",
+      "region": "Europe",
+      "subregion": "Southern Europe",
+      "latlng": [
+        39,
+        22
+      ],
+      "area": 131990,
+      "aliases": [
+        "Greece",
+        "Hellenic Republic",
+        "Elláda",
+        "Hellenic Republic",
+        "Ελληνική Δημοκρατία"
+      ]
+    },
+    {
+      "code": "GL",
+      "name": "Greenland",
+      "region": "Americas",
+      "subregion": "North America",
+      "latlng": [
+        72,
+        -40
+      ],
+      "area": 2166086,
+      "aliases": [
+        "Greenland",
+        "Greenland",
+        "Grønland"
+      ]
+    },
+    {
+      "code": "GD",
+      "name": "Grenada",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "latlng": [
+        12.11666666,
+        -61.66666666
+      ],
+      "area": 344,
+      "aliases": [
+        "Grenada",
+        "Grenada"
+      ]
+    },
+    {
+      "code": "GP",
+      "name": "Guadeloupe",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "latlng": [
+        16.25,
+        -61.583333
+      ],
+      "area": 1628,
+      "aliases": [
+        "Guadeloupe",
+        "Guadeloupe",
+        "Gwadloup"
+      ]
+    },
+    {
+      "code": "GU",
+      "name": "Guam",
+      "region": "Oceania",
+      "subregion": "Micronesia",
+      "latlng": [
+        13.46666666,
+        144.78333333
+      ],
+      "area": 549,
+      "aliases": [
+        "Guam",
+        "Guam",
+        "Guåhån"
+      ]
+    },
+    {
+      "code": "GT",
+      "name": "Guatemala",
+      "region": "Americas",
+      "subregion": "Central America",
+      "latlng": [
+        15.5,
+        -90.25
+      ],
+      "area": 108889,
+      "aliases": [
+        "Guatemala",
+        "Republic of Guatemala"
+      ]
+    },
+    {
+      "code": "GG",
+      "name": "Guernsey",
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "latlng": [
+        49.46666666,
+        -2.58333333
+      ],
+      "area": 78,
+      "aliases": [
+        "Guernsey",
+        "Bailiwick of Guernsey",
+        "Bailiwick of Guernsey",
+        "Bailliage de Guernesey"
+      ]
+    },
+    {
+      "code": "GN",
+      "name": "Guinea",
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "latlng": [
+        11,
+        -10
+      ],
+      "area": 245857,
+      "aliases": [
+        "Guinea",
+        "Republic of Guinea",
+        "Republic of Guinea",
+        "République de Guinée"
+      ]
+    },
+    {
+      "code": "GW",
+      "name": "Guinea-Bissau",
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "latlng": [
+        12,
+        -15
+      ],
+      "area": 36125,
+      "aliases": [
+        "Guinea-Bissau",
+        "Republic of Guinea-Bissau",
+        "Republic of Guinea-Bissau",
+        "República da Guiné-Bissau"
+      ]
+    },
+    {
+      "code": "GY",
+      "name": "Guyana",
+      "region": "Americas",
+      "subregion": "South America",
+      "latlng": [
+        5,
+        -59
+      ],
+      "area": 214969,
+      "aliases": [
+        "Guyana",
+        "Co-operative Republic of Guyana",
+        "Co-operative Republic of Guyana"
+      ]
+    },
+    {
+      "code": "HT",
+      "name": "Haiti",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "latlng": [
+        19,
+        -72.41666666
+      ],
+      "area": 27750,
+      "aliases": [
+        "Haiti",
+        "Republic of Haiti",
+        "Republic of Haiti",
+        "République d'Haïti",
+        "Repiblik Ayiti"
+      ]
+    },
+    {
+      "code": "HM",
+      "name": "Heard & McDonald Islands",
+      "region": "Antarctica",
+      "subregion": "",
+      "latlng": [
+        -53.1,
+        72.51666666
+      ],
+      "area": 412,
+      "aliases": [
+        "Heard Island and McDonald Islands",
+        "Heard Island and McDonald Islands",
+        "Heard Island and McDonald Islands"
+      ]
+    },
+    {
+      "code": "HN",
+      "name": "Honduras",
+      "region": "Americas",
+      "subregion": "Central America",
+      "latlng": [
+        15,
+        -86.5
+      ],
+      "area": 112492,
+      "aliases": [
+        "Honduras",
+        "Republic of Honduras",
+        "Republic of Honduras",
+        "República de Honduras"
+      ]
+    },
+    {
+      "code": "HK",
+      "name": "Hong Kong SAR China",
+      "region": "Asia",
+      "subregion": "Eastern Asia",
+      "latlng": [
+        22.267,
+        114.188
+      ],
+      "area": 1104,
+      "aliases": [
+        "Hong Kong",
+        "Hong Kong Special Administrative Region of the People's Republic of China"
+      ]
+    },
+    {
+      "code": "HU",
+      "name": "Hungary",
+      "region": "Europe",
+      "subregion": "Central Europe",
+      "latlng": [
+        47,
+        20
+      ],
+      "area": 93028,
+      "aliases": [
+        "Hungary",
+        "Hungary"
+      ]
+    },
+    {
+      "code": "IS",
+      "name": "Iceland",
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "latlng": [
+        65,
+        -18
+      ],
+      "area": 103000,
+      "aliases": [
+        "Iceland",
+        "Iceland",
+        "Island",
+        "Republic of Iceland",
+        "Lýðveldið Ísland"
+      ]
+    },
+    {
+      "code": "IN",
+      "name": "India",
+      "region": "Asia",
+      "subregion": "Southern Asia",
+      "latlng": [
+        20,
+        77
+      ],
+      "area": 3287590,
+      "aliases": [
+        "India",
+        "Republic of India",
+        "Bhārat",
+        "Republic of India",
+        "Bharat Ganrajya",
+        "இந்தியா"
+      ]
+    },
+    {
+      "code": "ID",
+      "name": "Indonesia",
+      "region": "Asia",
+      "subregion": "South-Eastern Asia",
+      "latlng": [
+        -5,
+        120
+      ],
+      "area": 1904569,
+      "aliases": [
+        "Indonesia",
+        "Republic of Indonesia",
+        "Republic of Indonesia",
+        "Republik Indonesia"
+      ]
+    },
+    {
+      "code": "IR",
+      "name": "Iran",
+      "region": "Asia",
+      "subregion": "Southern Asia",
+      "latlng": [
+        32,
+        53
+      ],
+      "area": 1648195,
+      "aliases": [
+        "Iran",
+        "Islamic Republic of Iran",
+        "Islamic Republic of Iran",
+        "Iran, Islamic Republic of",
+        "Jomhuri-ye Eslāmi-ye Irān"
+      ]
+    },
+    {
+      "code": "IQ",
+      "name": "Iraq",
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "latlng": [
+        33,
+        44
+      ],
+      "area": 438317,
+      "aliases": [
+        "Iraq",
+        "Republic of Iraq",
+        "Republic of Iraq",
+        "Jumhūriyyat al-‘Irāq"
+      ]
+    },
+    {
+      "code": "IE",
+      "name": "Ireland",
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "latlng": [
+        53,
+        -8
+      ],
+      "area": 70273,
+      "aliases": [
+        "Ireland",
+        "Republic of Ireland",
+        "Éire",
+        "Republic of Ireland",
+        "Poblacht na hÉireann"
+      ]
+    },
+    {
+      "code": "IM",
+      "name": "Isle of Man",
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "latlng": [
+        54.25,
+        -4.5
+      ],
+      "area": 572,
+      "aliases": [
+        "Isle of Man",
+        "Isle of Man",
+        "Ellan Vannin",
+        "Mann",
+        "Mannin"
+      ]
+    },
+    {
+      "code": "IL",
+      "name": "Israel",
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "latlng": [
+        31.47,
+        35.13
+      ],
+      "area": 20770,
+      "aliases": [
+        "Israel",
+        "State of Israel",
+        "State of Israel",
+        "Medīnat Yisrā'el"
+      ]
+    },
+    {
+      "code": "IT",
+      "name": "Italy",
+      "region": "Europe",
+      "subregion": "Southern Europe",
+      "latlng": [
+        42.83333333,
+        12.83333333
+      ],
+      "area": 301336,
+      "aliases": [
+        "Italy",
+        "Italian Republic",
+        "Italian Republic",
+        "Repubblica italiana"
+      ]
+    },
+    {
+      "code": "JM",
+      "name": "Jamaica",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "latlng": [
+        18.25,
+        -77.5
+      ],
+      "area": 10991,
+      "aliases": [
+        "Jamaica",
+        "Jamaica"
+      ]
+    },
+    {
+      "code": "JP",
+      "name": "Japan",
+      "region": "Asia",
+      "subregion": "Eastern Asia",
+      "latlng": [
+        36,
+        138
+      ],
+      "area": 377930,
+      "aliases": [
+        "Japan",
+        "Japan",
+        "Nippon",
+        "Nihon"
+      ]
+    },
+    {
+      "code": "JE",
+      "name": "Jersey",
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "latlng": [
+        49.25,
+        -2.16666666
+      ],
+      "area": 116,
+      "aliases": [
+        "Jersey",
+        "Bailiwick of Jersey",
+        "Bailiwick of Jersey",
+        "Bailliage de Jersey",
+        "Bailliage dé Jèrri"
+      ]
+    },
+    {
+      "code": "JO",
+      "name": "Jordan",
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "latlng": [
+        31,
+        36
+      ],
+      "area": 89342,
+      "aliases": [
+        "Jordan",
+        "Hashemite Kingdom of Jordan",
+        "Hashemite Kingdom of Jordan",
+        "al-Mamlakah al-Urdunīyah al-Hāshimīyah"
+      ]
+    },
+    {
+      "code": "KZ",
+      "name": "Kazakhstan",
+      "region": "Asia",
+      "subregion": "Central Asia",
+      "latlng": [
+        48,
+        68
+      ],
+      "area": 2724900,
+      "aliases": [
+        "Kazakhstan",
+        "Republic of Kazakhstan",
+        "Qazaqstan",
+        "Казахстан",
+        "Republic of Kazakhstan",
+        "Қазақстан Республикасы",
+        "Qazaqstan Respublïkası",
+        "Республика Казахстан",
+        "Respublika Kazakhstan"
+      ]
+    },
+    {
+      "code": "KE",
+      "name": "Kenya",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "latlng": [
+        1,
+        38
+      ],
+      "area": 580367,
+      "aliases": [
+        "Kenya",
+        "Republic of Kenya",
+        "Republic of Kenya",
+        "Jamhuri ya Kenya"
+      ]
+    },
+    {
+      "code": "KI",
+      "name": "Kiribati",
+      "region": "Oceania",
+      "subregion": "Micronesia",
+      "latlng": [
+        1.41666666,
+        173
+      ],
+      "area": 811,
+      "aliases": [
+        "Kiribati",
+        "Independent and Sovereign Republic of Kiribati",
+        "Republic of Kiribati",
+        "Ribaberiki Kiribati"
+      ]
+    },
+    {
+      "code": "KW",
+      "name": "Kuwait",
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "latlng": [
+        29.5,
+        45.75
+      ],
+      "area": 17818,
+      "aliases": [
+        "Kuwait",
+        "State of Kuwait",
+        "State of Kuwait",
+        "Dawlat al-Kuwait"
+      ]
+    },
+    {
+      "code": "KG",
+      "name": "Kyrgyzstan",
+      "region": "Asia",
+      "subregion": "Central Asia",
+      "latlng": [
+        41,
+        75
+      ],
+      "area": 199951,
+      "aliases": [
+        "Kyrgyzstan",
+        "Kyrgyz Republic",
+        "Киргизия",
+        "Kyrgyz Republic",
+        "Кыргыз Республикасы",
+        "Kyrgyz Respublikasy"
+      ]
+    },
+    {
+      "code": "LA",
+      "name": "Laos",
+      "region": "Asia",
+      "subregion": "South-Eastern Asia",
+      "latlng": [
+        18,
+        105
+      ],
+      "area": 236800,
+      "aliases": [
+        "Laos",
+        "Lao People's Democratic Republic",
+        "Lao People's Democratic Republic",
+        "Sathalanalat Paxathipatai Paxaxon Lao"
+      ]
+    },
+    {
+      "code": "LV",
+      "name": "Latvia",
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "latlng": [
+        57,
+        25
+      ],
+      "area": 64559,
+      "aliases": [
+        "Latvia",
+        "Republic of Latvia",
+        "Republic of Latvia",
+        "Latvijas Republika"
+      ]
+    },
+    {
+      "code": "LB",
+      "name": "Lebanon",
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "latlng": [
+        33.83333333,
+        35.83333333
+      ],
+      "area": 10452,
+      "aliases": [
+        "Lebanon",
+        "Lebanese Republic",
+        "Lebanese Republic",
+        "Al-Jumhūrīyah Al-Libnānīyah"
+      ]
+    },
+    {
+      "code": "LS",
+      "name": "Lesotho",
+      "region": "Africa",
+      "subregion": "Southern Africa",
+      "latlng": [
+        -29.5,
+        28.5
+      ],
+      "area": 30355,
+      "aliases": [
+        "Lesotho",
+        "Kingdom of Lesotho",
+        "Kingdom of Lesotho",
+        "Muso oa Lesotho"
+      ]
+    },
+    {
+      "code": "LR",
+      "name": "Liberia",
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "latlng": [
+        6.5,
+        -9.5
+      ],
+      "area": 111369,
+      "aliases": [
+        "Liberia",
+        "Republic of Liberia",
+        "Republic of Liberia"
+      ]
+    },
+    {
+      "code": "LY",
+      "name": "Libya",
+      "region": "Africa",
+      "subregion": "Northern Africa",
+      "latlng": [
+        25,
+        17
+      ],
+      "area": 1759540,
+      "aliases": [
+        "Libya",
+        "State of Libya",
+        "State of Libya",
+        "Dawlat Libya"
+      ]
+    },
+    {
+      "code": "LI",
+      "name": "Liechtenstein",
+      "region": "Europe",
+      "subregion": "Western Europe",
+      "latlng": [
+        47.26666666,
+        9.53333333
+      ],
+      "area": 160,
+      "aliases": [
+        "Liechtenstein",
+        "Principality of Liechtenstein",
+        "Principality of Liechtenstein",
+        "Fürstentum Liechtenstein"
+      ]
+    },
+    {
+      "code": "LT",
+      "name": "Lithuania",
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "latlng": [
+        56,
+        24
+      ],
+      "area": 65300,
+      "aliases": [
+        "Lithuania",
+        "Republic of Lithuania",
+        "Republic of Lithuania",
+        "Lietuvos Respublika"
+      ]
+    },
+    {
+      "code": "LU",
+      "name": "Luxembourg",
+      "region": "Europe",
+      "subregion": "Western Europe",
+      "latlng": [
+        49.75,
+        6.16666666
+      ],
+      "area": 2586,
+      "aliases": [
+        "Luxembourg",
+        "Grand Duchy of Luxembourg",
+        "Grand Duchy of Luxembourg",
+        "Grand-Duché de Luxembourg",
+        "Großherzogtum Luxemburg",
+        "Groussherzogtum Lëtzebuerg"
+      ]
+    },
+    {
+      "code": "MO",
+      "name": "Macao SAR China",
+      "region": "Asia",
+      "subregion": "Eastern Asia",
+      "latlng": [
+        22.16666666,
+        113.55
+      ],
+      "area": 30,
+      "aliases": [
+        "Macau",
+        "Macao Special Administrative Region of the People's Republic of China",
+        "Macao",
+        "Macao Special Administrative Region of the People's Republic of China",
+        "中華人民共和國澳門特別行政區",
+        "Região Administrativa Especial de Macau da República Popular da China"
+      ]
+    },
+    {
+      "code": "MG",
+      "name": "Madagascar",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "latlng": [
+        -20,
+        47
+      ],
+      "area": 587041,
+      "aliases": [
+        "Madagascar",
+        "Republic of Madagascar",
+        "Republic of Madagascar",
+        "Repoblikan'i Madagasikara",
+        "République de Madagascar"
+      ]
+    },
+    {
+      "code": "MW",
+      "name": "Malawi",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "latlng": [
+        -13.5,
+        34
+      ],
+      "area": 118484,
+      "aliases": [
+        "Malawi",
+        "Republic of Malawi",
+        "Republic of Malawi"
+      ]
+    },
+    {
+      "code": "MY",
+      "name": "Malaysia",
+      "region": "Asia",
+      "subregion": "South-Eastern Asia",
+      "latlng": [
+        2.5,
+        112.5
+      ],
+      "area": 330803,
+      "aliases": [
+        "Malaysia",
+        "Malaysia"
+      ]
+    },
+    {
+      "code": "MV",
+      "name": "Maldives",
+      "region": "Asia",
+      "subregion": "Southern Asia",
+      "latlng": [
+        3.25,
+        73
+      ],
+      "area": 300,
+      "aliases": [
+        "Maldives",
+        "Republic of the Maldives",
+        "Maldive Islands",
+        "Republic of the Maldives",
+        "Dhivehi Raajjeyge Jumhooriyya"
+      ]
+    },
+    {
+      "code": "ML",
+      "name": "Mali",
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "latlng": [
+        17,
+        -4
+      ],
+      "area": 1240192,
+      "aliases": [
+        "Mali",
+        "Republic of Mali",
+        "Republic of Mali",
+        "République du Mali"
+      ]
+    },
+    {
+      "code": "MT",
+      "name": "Malta",
+      "region": "Europe",
+      "subregion": "Southern Europe",
+      "latlng": [
+        35.83333333,
+        14.58333333
+      ],
+      "area": 316,
+      "aliases": [
+        "Malta",
+        "Republic of Malta",
+        "Republic of Malta",
+        "Repubblika ta' Malta"
+      ]
+    },
+    {
+      "code": "MH",
+      "name": "Marshall Islands",
+      "region": "Oceania",
+      "subregion": "Micronesia",
+      "latlng": [
+        9,
+        168
+      ],
+      "area": 181,
+      "aliases": [
+        "Marshall Islands",
+        "Republic of the Marshall Islands",
+        "Republic of the Marshall Islands",
+        "Aolepān Aorōkin M̧ajeļ"
+      ]
+    },
+    {
+      "code": "MQ",
+      "name": "Martinique",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "latlng": [
+        14.666667,
+        -61
+      ],
+      "area": 1128,
+      "aliases": [
+        "Martinique",
+        "Martinique"
+      ]
+    },
+    {
+      "code": "MR",
+      "name": "Mauritania",
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "latlng": [
+        20,
+        -12
+      ],
+      "area": 1030700,
+      "aliases": [
+        "Mauritania",
+        "Islamic Republic of Mauritania",
+        "Islamic Republic of Mauritania",
+        "al-Jumhūriyyah al-ʾIslāmiyyah al-Mūrītāniyyah"
+      ]
+    },
+    {
+      "code": "MU",
+      "name": "Mauritius",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "latlng": [
+        -20.28333333,
+        57.55
+      ],
+      "area": 2040,
+      "aliases": [
+        "Mauritius",
+        "Republic of Mauritius",
+        "Republic of Mauritius",
+        "République de Maurice"
+      ]
+    },
+    {
+      "code": "YT",
+      "name": "Mayotte",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "latlng": [
+        -12.83333333,
+        45.16666666
+      ],
+      "area": 374,
+      "aliases": [
+        "Mayotte",
+        "Department of Mayotte",
+        "Department of Mayotte",
+        "Département de Mayotte"
+      ]
+    },
+    {
+      "code": "MX",
+      "name": "Mexico",
+      "region": "Americas",
+      "subregion": "North America",
+      "latlng": [
+        23,
+        -102
+      ],
+      "area": 1964375,
+      "aliases": [
+        "Mexico",
+        "United Mexican States",
+        "Mexicanos",
+        "United Mexican States",
+        "Estados Unidos Mexicanos"
+      ]
+    },
+    {
+      "code": "FM",
+      "name": "Micronesia",
+      "region": "Oceania",
+      "subregion": "Micronesia",
+      "latlng": [
+        6.91666666,
+        158.25
+      ],
+      "area": 702,
+      "aliases": [
+        "Micronesia",
+        "Federated States of Micronesia",
+        "Federated States of Micronesia",
+        "Micronesia, Federated States of"
+      ]
+    },
+    {
+      "code": "MD",
+      "name": "Moldova",
+      "region": "Europe",
+      "subregion": "Eastern Europe",
+      "latlng": [
+        47,
+        29
+      ],
+      "area": 33846,
+      "aliases": [
+        "Moldova",
+        "Republic of Moldova",
+        "Moldova, Republic of",
+        "Republic of Moldova",
+        "Republica Moldova"
+      ]
+    },
+    {
+      "code": "MC",
+      "name": "Monaco",
+      "region": "Europe",
+      "subregion": "Western Europe",
+      "latlng": [
+        43.73333333,
+        7.4
+      ],
+      "area": 2.02,
+      "aliases": [
+        "Monaco",
+        "Principality of Monaco",
+        "Principality of Monaco",
+        "Principauté de Monaco"
+      ]
+    },
+    {
+      "code": "MN",
+      "name": "Mongolia",
+      "region": "Asia",
+      "subregion": "Eastern Asia",
+      "latlng": [
+        46,
+        105
+      ],
+      "area": 1564110,
+      "aliases": [
+        "Mongolia",
+        "Mongolia"
+      ]
+    },
+    {
+      "code": "ME",
+      "name": "Montenegro",
+      "region": "Europe",
+      "subregion": "Southeast Europe",
+      "latlng": [
+        42.5,
+        19.3
+      ],
+      "area": 13812,
+      "aliases": [
+        "Montenegro",
+        "Montenegro",
+        "Crna Gora"
+      ]
+    },
+    {
+      "code": "MS",
+      "name": "Montserrat",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "latlng": [
+        16.75,
+        -62.2
+      ],
+      "area": 102,
+      "aliases": [
+        "Montserrat",
+        "Montserrat"
+      ]
+    },
+    {
+      "code": "MA",
+      "name": "Morocco",
+      "region": "Africa",
+      "subregion": "Northern Africa",
+      "latlng": [
+        32,
+        -5
+      ],
+      "area": 446550,
+      "aliases": [
+        "Morocco",
+        "Kingdom of Morocco",
+        "Kingdom of Morocco",
+        "Al-Mamlakah al-Maġribiyah"
+      ]
+    },
+    {
+      "code": "MZ",
+      "name": "Mozambique",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "latlng": [
+        -18.25,
+        35
+      ],
+      "area": 801590,
+      "aliases": [
+        "Mozambique",
+        "Republic of Mozambique",
+        "Republic of Mozambique",
+        "República de Moçambique"
+      ]
+    },
+    {
+      "code": "MM",
+      "name": "Myanmar (Burma)",
+      "region": "Asia",
+      "subregion": "South-Eastern Asia",
+      "latlng": [
+        22,
+        98
+      ],
+      "area": 676578,
+      "aliases": [
+        "Myanmar",
+        "Republic of the Union of Myanmar",
+        "Burma",
+        "Republic of the Union of Myanmar",
+        "Pyidaunzu Thanmăda Myăma Nainngandaw"
+      ]
+    },
+    {
+      "code": "NA",
+      "name": "Namibia",
+      "region": "Africa",
+      "subregion": "Southern Africa",
+      "latlng": [
+        -22,
+        17
+      ],
+      "area": 825615,
+      "aliases": [
+        "Namibia",
+        "Republic of Namibia",
+        "Namibië",
+        "Republic of Namibia"
+      ]
+    },
+    {
+      "code": "NR",
+      "name": "Nauru",
+      "region": "Oceania",
+      "subregion": "Micronesia",
+      "latlng": [
+        -0.53333333,
+        166.91666666
+      ],
+      "area": 21,
+      "aliases": [
+        "Nauru",
+        "Republic of Nauru",
+        "Naoero",
+        "Pleasant Island",
+        "Republic of Nauru",
+        "Ripublik Naoero"
+      ]
+    },
+    {
+      "code": "NP",
+      "name": "Nepal",
+      "region": "Asia",
+      "subregion": "Southern Asia",
+      "latlng": [
+        28,
+        84
+      ],
+      "area": 147181,
+      "aliases": [
+        "Nepal",
+        "Federal Democratic Republic of Nepal",
+        "Federal Democratic Republic of Nepal",
+        "Loktāntrik Ganatantra Nepāl"
+      ]
+    },
+    {
+      "code": "NL",
+      "name": "Netherlands",
+      "region": "Europe",
+      "subregion": "Western Europe",
+      "latlng": [
+        52.5,
+        5.75
+      ],
+      "area": 41850,
+      "aliases": [
+        "Netherlands",
+        "Kingdom of the Netherlands",
+        "Holland",
+        "Nederland",
+        "The Netherlands"
+      ]
+    },
+    {
+      "code": "NC",
+      "name": "New Caledonia",
+      "region": "Oceania",
+      "subregion": "Melanesia",
+      "latlng": [
+        -21.5,
+        165.5
+      ],
+      "area": 18575,
+      "aliases": [
+        "New Caledonia",
+        "New Caledonia"
+      ]
+    },
+    {
+      "code": "NZ",
+      "name": "New Zealand",
+      "region": "Oceania",
+      "subregion": "Australia and New Zealand",
+      "latlng": [
+        -41,
+        174
+      ],
+      "area": 270467,
+      "aliases": [
+        "New Zealand",
+        "New Zealand",
+        "Aotearoa"
+      ]
+    },
+    {
+      "code": "NI",
+      "name": "Nicaragua",
+      "region": "Americas",
+      "subregion": "Central America",
+      "latlng": [
+        13,
+        -85
+      ],
+      "area": 130373,
+      "aliases": [
+        "Nicaragua",
+        "Republic of Nicaragua",
+        "Republic of Nicaragua",
+        "República de Nicaragua"
+      ]
+    },
+    {
+      "code": "NE",
+      "name": "Niger",
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "latlng": [
+        16,
+        8
+      ],
+      "area": 1267000,
+      "aliases": [
+        "Niger",
+        "Republic of Niger",
+        "Nijar"
+      ]
+    },
+    {
+      "code": "NG",
+      "name": "Nigeria",
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "latlng": [
+        10,
+        8
+      ],
+      "area": 923768,
+      "aliases": [
+        "Nigeria",
+        "Federal Republic of Nigeria",
+        "Nijeriya",
+        "Naíjíríà",
+        "Federal Republic of Nigeria"
+      ]
+    },
+    {
+      "code": "NU",
+      "name": "Niue",
+      "region": "Oceania",
+      "subregion": "Polynesia",
+      "latlng": [
+        -19.03333333,
+        -169.86666666
+      ],
+      "area": 260,
+      "aliases": [
+        "Niue",
+        "Niue"
+      ]
+    },
+    {
+      "code": "NF",
+      "name": "Norfolk Island",
+      "region": "Oceania",
+      "subregion": "Australia and New Zealand",
+      "latlng": [
+        -29.03333333,
+        167.95
+      ],
+      "area": 36,
+      "aliases": [
+        "Norfolk Island",
+        "Territory of Norfolk Island",
+        "Territory of Norfolk Island",
+        "Teratri of Norf'k Ailen"
+      ]
+    },
+    {
+      "code": "KP",
+      "name": "North Korea",
+      "region": "Asia",
+      "subregion": "Eastern Asia",
+      "latlng": [
+        40,
+        127
+      ],
+      "area": 120538,
+      "aliases": [
+        "North Korea",
+        "Democratic People's Republic of Korea",
+        "Democratic People's Republic of Korea",
+        "DPRK",
+        "조선민주주의인민공화국",
+        "Chosŏn Minjujuŭi Inmin Konghwaguk",
+        "Korea, Democratic People's Republic of"
+      ]
+    },
+    {
+      "code": "MK",
+      "name": "North Macedonia",
+      "region": "Europe",
+      "subregion": "Southeast Europe",
+      "latlng": [
+        41.83333333,
+        22
+      ],
+      "area": 25713,
+      "aliases": [
+        "North Macedonia",
+        "Republic of North Macedonia",
+        "The former Yugoslav Republic of Macedonia",
+        "Republic of North Macedonia",
+        "Macedonia, The Former Yugoslav Republic of",
+        "Република Северна Македонија",
+        "Macedonia"
+      ]
+    },
+    {
+      "code": "MP",
+      "name": "Northern Mariana Islands",
+      "region": "Oceania",
+      "subregion": "Micronesia",
+      "latlng": [
+        15.2,
+        145.75
+      ],
+      "area": 464,
+      "aliases": [
+        "Northern Mariana Islands",
+        "Commonwealth of the Northern Mariana Islands",
+        "Commonwealth of the Northern Mariana Islands",
+        "Sankattan Siha Na Islas Mariånas"
+      ]
+    },
+    {
+      "code": "NO",
+      "name": "Norway",
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "latlng": [
+        62,
+        10
+      ],
+      "area": 323802,
+      "aliases": [
+        "Norway",
+        "Kingdom of Norway",
+        "Norge",
+        "Noreg",
+        "Kingdom of Norway",
+        "Kongeriket Norge",
+        "Kongeriket Noreg"
+      ]
+    },
+    {
+      "code": "OM",
+      "name": "Oman",
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "latlng": [
+        21,
+        57
+      ],
+      "area": 309500,
+      "aliases": [
+        "Oman",
+        "Sultanate of Oman",
+        "Sultanate of Oman",
+        "Salṭanat ʻUmān"
+      ]
+    },
+    {
+      "code": "PK",
+      "name": "Pakistan",
+      "region": "Asia",
+      "subregion": "Southern Asia",
+      "latlng": [
+        30,
+        70
+      ],
+      "area": 881912,
+      "aliases": [
+        "Pakistan",
+        "Islamic Republic of Pakistan",
+        "Pākistān",
+        "Islamic Republic of Pakistan",
+        "Islāmī Jumhūriya'eh Pākistān"
+      ]
+    },
+    {
+      "code": "PW",
+      "name": "Palau",
+      "region": "Oceania",
+      "subregion": "Micronesia",
+      "latlng": [
+        7.5,
+        134.5
+      ],
+      "area": 459,
+      "aliases": [
+        "Palau",
+        "Republic of Palau",
+        "Republic of Palau",
+        "Beluu er a Belau"
+      ]
+    },
+    {
+      "code": "PS",
+      "name": "Palestinian Territories",
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "latlng": [
+        31.9,
+        35.2
+      ],
+      "area": 6220,
+      "aliases": [
+        "Palestine",
+        "State of Palestine",
+        "Palestine, State of",
+        "State of Palestine",
+        "Dawlat Filasṭin"
+      ]
+    },
+    {
+      "code": "PA",
+      "name": "Panama",
+      "region": "Americas",
+      "subregion": "Central America",
+      "latlng": [
+        9,
+        -80
+      ],
+      "area": 75417,
+      "aliases": [
+        "Panama",
+        "Republic of Panama",
+        "Republic of Panama",
+        "República de Panamá"
+      ]
+    },
+    {
+      "code": "PG",
+      "name": "Papua New Guinea",
+      "region": "Oceania",
+      "subregion": "Melanesia",
+      "latlng": [
+        -6,
+        147
+      ],
+      "area": 462840,
+      "aliases": [
+        "Papua New Guinea",
+        "Independent State of Papua New Guinea",
+        "Independent State of Papua New Guinea",
+        "Independen Stet bilong Papua Niugini"
+      ]
+    },
+    {
+      "code": "PY",
+      "name": "Paraguay",
+      "region": "Americas",
+      "subregion": "South America",
+      "latlng": [
+        -23,
+        -58
+      ],
+      "area": 406752,
+      "aliases": [
+        "Paraguay",
+        "Republic of Paraguay",
+        "Republic of Paraguay",
+        "República del Paraguay",
+        "Tetã Paraguái"
+      ]
+    },
+    {
+      "code": "PE",
+      "name": "Peru",
+      "region": "Americas",
+      "subregion": "South America",
+      "latlng": [
+        -10,
+        -76
+      ],
+      "area": 1285216,
+      "aliases": [
+        "Peru",
+        "Republic of Peru",
+        "Republic of Peru",
+        "República del Perú"
+      ]
+    },
+    {
+      "code": "PH",
+      "name": "Philippines",
+      "region": "Asia",
+      "subregion": "South-Eastern Asia",
+      "latlng": [
+        13,
+        122
+      ],
+      "area": 342353,
+      "aliases": [
+        "Philippines",
+        "Republic of the Philippines",
+        "Republic of the Philippines",
+        "Repúblika ng Pilipinas"
+      ]
+    },
+    {
+      "code": "PN",
+      "name": "Pitcairn Islands",
+      "region": "Oceania",
+      "subregion": "Polynesia",
+      "latlng": [
+        -25.06666666,
+        -130.1
+      ],
+      "area": 47,
+      "aliases": [
+        "Pitcairn Islands",
+        "Pitcairn Group of Islands",
+        "Pitcairn",
+        "Pitcairn Henderson Ducie and Oeno Islands"
+      ]
+    },
+    {
+      "code": "PL",
+      "name": "Poland",
+      "region": "Europe",
+      "subregion": "Central Europe",
+      "latlng": [
+        52,
+        20
+      ],
+      "area": 312679,
+      "aliases": [
+        "Poland",
+        "Republic of Poland",
+        "Republic of Poland",
+        "Rzeczpospolita Polska"
+      ]
+    },
+    {
+      "code": "PT",
+      "name": "Portugal",
+      "region": "Europe",
+      "subregion": "Southern Europe",
+      "latlng": [
+        39.5,
+        -8
+      ],
+      "area": 92090,
+      "aliases": [
+        "Portugal",
+        "Portuguese Republic",
+        "Portuguesa",
+        "Portuguese Republic",
+        "República Portuguesa"
+      ]
+    },
+    {
+      "code": "PR",
+      "name": "Puerto Rico",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "latlng": [
+        18.25,
+        -66.5
+      ],
+      "area": 8870,
+      "aliases": [
+        "Puerto Rico",
+        "Commonwealth of Puerto Rico",
+        "Commonwealth of Puerto Rico",
+        "Estado Libre Asociado de Puerto Rico"
+      ]
+    },
+    {
+      "code": "QA",
+      "name": "Qatar",
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "latlng": [
+        25.5,
+        51.25
+      ],
+      "area": 11586,
+      "aliases": [
+        "Qatar",
+        "State of Qatar",
+        "State of Qatar",
+        "Dawlat Qaṭar"
+      ]
+    },
+    {
+      "code": "RE",
+      "name": "Réunion",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "latlng": [
+        -21.15,
+        55.5
+      ],
+      "area": 2511,
+      "aliases": [
+        "Réunion",
+        "Réunion Island",
+        "Reunion"
+      ]
+    },
+    {
+      "code": "RO",
+      "name": "Romania",
+      "region": "Europe",
+      "subregion": "Southeast Europe",
+      "latlng": [
+        46,
+        25
+      ],
+      "area": 238391,
+      "aliases": [
+        "Romania",
+        "Romania",
+        "Rumania",
+        "Roumania",
+        "România"
+      ]
+    },
+    {
+      "code": "RU",
+      "name": "Russia",
+      "region": "Europe",
+      "subregion": "Eastern Europe",
+      "latlng": [
+        60,
+        100
+      ],
+      "area": 17098242,
+      "aliases": [
+        "Russia",
+        "Russian Federation",
+        "Russian Federation",
+        "Российская Федерация"
+      ]
+    },
+    {
+      "code": "RW",
+      "name": "Rwanda",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "latlng": [
+        -2,
+        30
+      ],
+      "area": 26338,
+      "aliases": [
+        "Rwanda",
+        "Republic of Rwanda",
+        "Republic of Rwanda",
+        "Repubulika y'u Rwanda",
+        "République du Rwanda"
+      ]
+    },
+    {
+      "code": "WS",
+      "name": "Samoa",
+      "region": "Oceania",
+      "subregion": "Polynesia",
+      "latlng": [
+        -13.58333333,
+        -172.33333333
+      ],
+      "area": 2842,
+      "aliases": [
+        "Samoa",
+        "Independent State of Samoa",
+        "Independent State of Samoa",
+        "Malo Saʻoloto Tutoʻatasi o Sāmoa"
+      ]
+    },
+    {
+      "code": "SM",
+      "name": "San Marino",
+      "region": "Europe",
+      "subregion": "Southern Europe",
+      "latlng": [
+        43.76666666,
+        12.41666666
+      ],
+      "area": 61,
+      "aliases": [
+        "San Marino",
+        "Most Serene Republic of San Marino",
+        "Republic of San Marino",
+        "Repubblica di San Marino"
+      ]
+    },
+    {
+      "code": "ST",
+      "name": "São Tomé & Príncipe",
+      "region": "Africa",
+      "subregion": "Middle Africa",
+      "latlng": [
+        1,
+        7
+      ],
+      "area": 964,
+      "aliases": [
+        "São Tomé and Príncipe",
+        "Democratic Republic of São Tomé and Príncipe",
+        "Democratic Republic of São Tomé and Príncipe",
+        "Sao Tome and Principe",
+        "República Democrática de São Tomé e Príncipe"
+      ]
+    },
+    {
+      "code": "SA",
+      "name": "Saudi Arabia",
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "latlng": [
+        25,
+        45
+      ],
+      "area": 2149690,
+      "aliases": [
+        "Saudi Arabia",
+        "Kingdom of Saudi Arabia",
+        "Saudi",
+        "Kingdom of Saudi Arabia",
+        "Al-Mamlakah al-‘Arabiyyah as-Su‘ūdiyyah"
+      ]
+    },
+    {
+      "code": "SN",
+      "name": "Senegal",
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "latlng": [
+        14,
+        -14
+      ],
+      "area": 196722,
+      "aliases": [
+        "Senegal",
+        "Republic of Senegal",
+        "Republic of Senegal",
+        "République du Sénégal"
+      ]
+    },
+    {
+      "code": "RS",
+      "name": "Serbia",
+      "region": "Europe",
+      "subregion": "Southeast Europe",
+      "latlng": [
+        44,
+        21
+      ],
+      "area": 88361,
+      "aliases": [
+        "Serbia",
+        "Republic of Serbia",
+        "Srbija",
+        "Republika Srbija",
+        "Србија",
+        "Република Србија",
+        "Republic of Serbia"
+      ]
+    },
+    {
+      "code": "SC",
+      "name": "Seychelles",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "latlng": [
+        -4.58333333,
+        55.66666666
+      ],
+      "area": 452,
+      "aliases": [
+        "Seychelles",
+        "Republic of Seychelles",
+        "Republic of Seychelles",
+        "Repiblik Sesel",
+        "République des Seychelles"
+      ]
+    },
+    {
+      "code": "SL",
+      "name": "Sierra Leone",
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "latlng": [
+        8.5,
+        -11.5
+      ],
+      "area": 71740,
+      "aliases": [
+        "Sierra Leone",
+        "Republic of Sierra Leone",
+        "Republic of Sierra Leone"
+      ]
+    },
+    {
+      "code": "SG",
+      "name": "Singapore",
+      "region": "Asia",
+      "subregion": "South-Eastern Asia",
+      "latlng": [
+        1.36666666,
+        103.8
+      ],
+      "area": 710,
+      "aliases": [
+        "Singapore",
+        "Republic of Singapore",
+        "Singapura",
+        "Republik Singapura",
+        "新加坡共和国"
+      ]
+    },
+    {
+      "code": "SX",
+      "name": "Sint Maarten",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "latlng": [
+        18.033333,
+        -63.05
+      ],
+      "area": 34,
+      "aliases": [
+        "Sint Maarten",
+        "Sint Maarten",
+        "Sint Maarten (Dutch part)"
+      ]
+    },
+    {
+      "code": "SK",
+      "name": "Slovakia",
+      "region": "Europe",
+      "subregion": "Central Europe",
+      "latlng": [
+        48.66666666,
+        19.5
+      ],
+      "area": 49037,
+      "aliases": [
+        "Slovakia",
+        "Slovak Republic",
+        "Slovak Republic",
+        "Slovenská republika"
+      ]
+    },
+    {
+      "code": "SI",
+      "name": "Slovenia",
+      "region": "Europe",
+      "subregion": "Central Europe",
+      "latlng": [
+        46.11666666,
+        14.81666666
+      ],
+      "area": 20273,
+      "aliases": [
+        "Slovenia",
+        "Republic of Slovenia",
+        "Republic of Slovenia",
+        "Republika Slovenija"
+      ]
+    },
+    {
+      "code": "SB",
+      "name": "Solomon Islands",
+      "region": "Oceania",
+      "subregion": "Melanesia",
+      "latlng": [
+        -8,
+        159
+      ],
+      "area": 28896,
+      "aliases": [
+        "Solomon Islands",
+        "Solomon Islands"
+      ]
+    },
+    {
+      "code": "SO",
+      "name": "Somalia",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "latlng": [
+        10,
+        49
+      ],
+      "area": 637657,
+      "aliases": [
+        "Somalia",
+        "Federal Republic of Somalia",
+        "aṣ-Ṣūmāl",
+        "Federal Republic of Somalia",
+        "Jamhuuriyadda Federaalka Soomaaliya",
+        "Jumhūriyyat aṣ-Ṣūmāl al-Fiderāliyya"
+      ]
+    },
+    {
+      "code": "ZA",
+      "name": "South Africa",
+      "region": "Africa",
+      "subregion": "Southern Africa",
+      "latlng": [
+        -29,
+        24
+      ],
+      "area": 1221037,
+      "aliases": [
+        "South Africa",
+        "Republic of South Africa",
+        "Suid-Afrika",
+        "Republic of South Africa"
+      ]
+    },
+    {
+      "code": "GS",
+      "name": "South Georgia & South Sandwich Islands",
+      "region": "Antarctica",
+      "subregion": "",
+      "latlng": [
+        -54.5,
+        -37
+      ],
+      "area": 3903,
+      "aliases": [
+        "South Georgia",
+        "South Georgia and the South Sandwich Islands",
+        "South Georgia and the South Sandwich Islands"
+      ]
+    },
+    {
+      "code": "KR",
+      "name": "South Korea",
+      "region": "Asia",
+      "subregion": "Eastern Asia",
+      "latlng": [
+        37,
+        127.5
+      ],
+      "area": 100210,
+      "aliases": [
+        "South Korea",
+        "Republic of Korea",
+        "Korea, Republic of",
+        "Republic of Korea"
+      ]
+    },
+    {
+      "code": "SS",
+      "name": "South Sudan",
+      "region": "Africa",
+      "subregion": "Middle Africa",
+      "latlng": [
+        7,
+        30
+      ],
+      "area": 619745,
+      "aliases": [
+        "South Sudan",
+        "Republic of South Sudan"
+      ]
+    },
+    {
+      "code": "ES",
+      "name": "Spain",
+      "region": "Europe",
+      "subregion": "Southern Europe",
+      "latlng": [
+        40,
+        -4
+      ],
+      "area": 505992,
+      "aliases": [
+        "Spain",
+        "Kingdom of Spain",
+        "Kingdom of Spain",
+        "Reino de España"
+      ]
+    },
+    {
+      "code": "LK",
+      "name": "Sri Lanka",
+      "region": "Asia",
+      "subregion": "Southern Asia",
+      "latlng": [
+        7,
+        81
+      ],
+      "area": 65610,
+      "aliases": [
+        "Sri Lanka",
+        "Democratic Socialist Republic of Sri Lanka",
+        "ilaṅkai",
+        "Democratic Socialist Republic of Sri Lanka"
+      ]
+    },
+    {
+      "code": "BL",
+      "name": "St. Barthélemy",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "latlng": [
+        18.5,
+        -63.41666666
+      ],
+      "area": 21,
+      "aliases": [
+        "Saint Barthélemy",
+        "Collectivity of Saint Barthélemy",
+        "St. Barthelemy",
+        "Collectivity of Saint Barthélemy",
+        "Collectivité de Saint-Barthélemy"
+      ]
+    },
+    {
+      "code": "SH",
+      "name": "St. Helena",
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "latlng": [
+        -15.95,
+        -5.72
+      ],
+      "area": 394,
+      "aliases": [
+        "Saint Helena, Ascension and Tristan da Cunha",
+        "Saint Helena, Ascension and Tristan da Cunha",
+        "Saint Helena",
+        "St. Helena, Ascension and Tristan da Cunha"
+      ]
+    },
+    {
+      "code": "KN",
+      "name": "St. Kitts & Nevis",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "latlng": [
+        17.33333333,
+        -62.75
+      ],
+      "area": 261,
+      "aliases": [
+        "Saint Kitts and Nevis",
+        "Federation of Saint Christopher and Nevis",
+        "Federation of Saint Christopher and Nevis"
+      ]
+    },
+    {
+      "code": "LC",
+      "name": "St. Lucia",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "latlng": [
+        13.88333333,
+        -60.96666666
+      ],
+      "area": 616,
+      "aliases": [
+        "Saint Lucia",
+        "Saint Lucia"
+      ]
+    },
+    {
+      "code": "MF",
+      "name": "St. Martin",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "latlng": [
+        18.08333333,
+        -63.95
+      ],
+      "area": 53,
+      "aliases": [
+        "Saint Martin",
+        "Saint Martin",
+        "Collectivity of Saint Martin",
+        "Collectivité de Saint-Martin",
+        "Saint Martin (French part)"
+      ]
+    },
+    {
+      "code": "PM",
+      "name": "St. Pierre & Miquelon",
+      "region": "Americas",
+      "subregion": "North America",
+      "latlng": [
+        46.83333333,
+        -56.33333333
+      ],
+      "area": 242,
+      "aliases": [
+        "Saint Pierre and Miquelon",
+        "Saint Pierre and Miquelon",
+        "Collectivité territoriale de Saint-Pierre-et-Miquelon"
+      ]
+    },
+    {
+      "code": "VC",
+      "name": "St. Vincent & Grenadines",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "latlng": [
+        13.25,
+        -61.2
+      ],
+      "area": 389,
+      "aliases": [
+        "Saint Vincent and the Grenadines",
+        "Saint Vincent and the Grenadines"
+      ]
+    },
+    {
+      "code": "SD",
+      "name": "Sudan",
+      "region": "Africa",
+      "subregion": "Northern Africa",
+      "latlng": [
+        15,
+        30
+      ],
+      "area": 1886068,
+      "aliases": [
+        "Sudan",
+        "Republic of the Sudan",
+        "Republic of the Sudan",
+        "Jumhūrīyat as-Sūdān"
+      ]
+    },
+    {
+      "code": "SR",
+      "name": "Suriname",
+      "region": "Americas",
+      "subregion": "South America",
+      "latlng": [
+        4,
+        -56
+      ],
+      "area": 163820,
+      "aliases": [
+        "Suriname",
+        "Republic of Suriname",
+        "Sarnam",
+        "Sranangron",
+        "Republic of Suriname",
+        "Republiek Suriname"
+      ]
+    },
+    {
+      "code": "SJ",
+      "name": "Svalbard & Jan Mayen",
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "latlng": [
+        78,
+        20
+      ],
+      "area": null,
+      "aliases": [
+        "Svalbard and Jan Mayen",
+        "Svalbard og Jan Mayen",
+        "Svalbard and Jan Mayen Islands"
+      ]
+    },
+    {
+      "code": "SE",
+      "name": "Sweden",
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "latlng": [
+        62,
+        15
+      ],
+      "area": 450295,
+      "aliases": [
+        "Sweden",
+        "Kingdom of Sweden",
+        "Kingdom of Sweden",
+        "Konungariket Sverige"
+      ]
+    },
+    {
+      "code": "CH",
+      "name": "Switzerland",
+      "region": "Europe",
+      "subregion": "Western Europe",
+      "latlng": [
+        47,
+        8
+      ],
+      "area": 41284,
+      "aliases": [
+        "Switzerland",
+        "Swiss Confederation",
+        "Swiss Confederation",
+        "Schweiz",
+        "Suisse",
+        "Svizzera",
+        "Svizra"
+      ]
+    },
+    {
+      "code": "SY",
+      "name": "Syria",
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "latlng": [
+        35,
+        38
+      ],
+      "area": 185180,
+      "aliases": [
+        "Syria",
+        "Syrian Arab Republic",
+        "Syrian Arab Republic",
+        "Al-Jumhūrīyah Al-ʻArabīyah As-Sūrīyah"
+      ]
+    },
+    {
+      "code": "TW",
+      "name": "Taiwan",
+      "region": "Asia",
+      "subregion": "Eastern Asia",
+      "latlng": [
+        23.5,
+        121
+      ],
+      "area": 36193,
+      "aliases": [
+        "Taiwan",
+        "Republic of China (Taiwan)",
+        "Táiwān",
+        "Republic of China",
+        "中華民國",
+        "Zhōnghuá Mínguó",
+        "Chinese Taipei"
+      ]
+    },
+    {
+      "code": "TJ",
+      "name": "Tajikistan",
+      "region": "Asia",
+      "subregion": "Central Asia",
+      "latlng": [
+        39,
+        71
+      ],
+      "area": 143100,
+      "aliases": [
+        "Tajikistan",
+        "Republic of Tajikistan",
+        "Toçikiston",
+        "Republic of Tajikistan",
+        "Ҷумҳурии Тоҷикистон",
+        "Çumhuriyi Toçikiston"
+      ]
+    },
+    {
+      "code": "TZ",
+      "name": "Tanzania",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "latlng": [
+        -6,
+        35
+      ],
+      "area": 945087,
+      "aliases": [
+        "Tanzania",
+        "United Republic of Tanzania",
+        "Tanzania, United Republic of",
+        "United Republic of Tanzania",
+        "Jamhuri ya Muungano wa Tanzania"
+      ]
+    },
+    {
+      "code": "TH",
+      "name": "Thailand",
+      "region": "Asia",
+      "subregion": "South-Eastern Asia",
+      "latlng": [
+        15,
+        100
+      ],
+      "area": 513120,
+      "aliases": [
+        "Thailand",
+        "Kingdom of Thailand",
+        "Prathet",
+        "Thai",
+        "Kingdom of Thailand",
+        "ราชอาณาจักรไทย",
+        "Ratcha Anachak Thai"
+      ]
+    },
+    {
+      "code": "TL",
+      "name": "Timor-Leste",
+      "region": "Asia",
+      "subregion": "South-Eastern Asia",
+      "latlng": [
+        -8.83333333,
+        125.91666666
+      ],
+      "area": 14874,
+      "aliases": [
+        "Timor-Leste",
+        "Democratic Republic of Timor-Leste",
+        "East Timor",
+        "Timor",
+        "Democratic Republic of Timor-Leste",
+        "República Democrática de Timor-Leste",
+        "Repúblika Demokrátika Timór-Leste",
+        "Timór Lorosa'e",
+        "Timor Lorosae"
+      ]
+    },
+    {
+      "code": "TG",
+      "name": "Togo",
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "latlng": [
+        8,
+        1.16666666
+      ],
+      "area": 56785,
+      "aliases": [
+        "Togo",
+        "Togolese Republic",
+        "Togolese",
+        "Togolese Republic",
+        "République Togolaise"
+      ]
+    },
+    {
+      "code": "TK",
+      "name": "Tokelau",
+      "region": "Oceania",
+      "subregion": "Polynesia",
+      "latlng": [
+        -9,
+        -172
+      ],
+      "area": 12,
+      "aliases": [
+        "Tokelau",
+        "Tokelau"
+      ]
+    },
+    {
+      "code": "TO",
+      "name": "Tonga",
+      "region": "Oceania",
+      "subregion": "Polynesia",
+      "latlng": [
+        -20,
+        -175
+      ],
+      "area": 747,
+      "aliases": [
+        "Tonga",
+        "Kingdom of Tonga"
+      ]
+    },
+    {
+      "code": "TT",
+      "name": "Trinidad & Tobago",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "latlng": [
+        11,
+        -61
+      ],
+      "area": 5130,
+      "aliases": [
+        "Trinidad and Tobago",
+        "Republic of Trinidad and Tobago",
+        "Republic of Trinidad and Tobago"
+      ]
+    },
+    {
+      "code": "TN",
+      "name": "Tunisia",
+      "region": "Africa",
+      "subregion": "Northern Africa",
+      "latlng": [
+        34,
+        9
+      ],
+      "area": 163610,
+      "aliases": [
+        "Tunisia",
+        "Tunisian Republic",
+        "Republic of Tunisia",
+        "al-Jumhūriyyah at-Tūnisiyyah"
+      ]
+    },
+    {
+      "code": "TR",
+      "name": "Türkiye",
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "latlng": [
+        39,
+        35
+      ],
+      "area": 783562,
+      "aliases": [
+        "Türkiye",
+        "Republic of Türkiye",
+        "Turkiye",
+        "Republic of Turkey",
+        "Türkiye Cumhuriyeti"
+      ]
+    },
+    {
+      "code": "TM",
+      "name": "Turkmenistan",
+      "region": "Asia",
+      "subregion": "Central Asia",
+      "latlng": [
+        40,
+        60
+      ],
+      "area": 488100,
+      "aliases": [
+        "Turkmenistan",
+        "Turkmenistan"
+      ]
+    },
+    {
+      "code": "TC",
+      "name": "Turks & Caicos Islands",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "latlng": [
+        21.75,
+        -71.58333333
+      ],
+      "area": 948,
+      "aliases": [
+        "Turks and Caicos Islands",
+        "Turks and Caicos Islands"
+      ]
+    },
+    {
+      "code": "TV",
+      "name": "Tuvalu",
+      "region": "Oceania",
+      "subregion": "Polynesia",
+      "latlng": [
+        -8,
+        178
+      ],
+      "area": 26,
+      "aliases": [
+        "Tuvalu",
+        "Tuvalu"
+      ]
+    },
+    {
+      "code": "UM",
+      "name": "U.S. Outlying Islands",
+      "region": "Americas",
+      "subregion": "North America",
+      "latlng": [
+        19.3,
+        166.633333
+      ],
+      "area": 34.2,
+      "aliases": [
+        "United States Minor Outlying Islands",
+        "United States Minor Outlying Islands"
+      ]
+    },
+    {
+      "code": "VI",
+      "name": "U.S. Virgin Islands",
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "latlng": [
+        18.35,
+        -64.933333
+      ],
+      "area": 347,
+      "aliases": [
+        "United States Virgin Islands",
+        "Virgin Islands of the United States",
+        "Virgin Islands, U.S."
+      ]
+    },
+    {
+      "code": "UG",
+      "name": "Uganda",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "latlng": [
+        1,
+        32
+      ],
+      "area": 241550,
+      "aliases": [
+        "Uganda",
+        "Republic of Uganda",
+        "Republic of Uganda",
+        "Jamhuri ya Uganda"
+      ]
+    },
+    {
+      "code": "UA",
+      "name": "Ukraine",
+      "region": "Europe",
+      "subregion": "Eastern Europe",
+      "latlng": [
+        49,
+        32
+      ],
+      "area": 603500,
+      "aliases": [
+        "Ukraine",
+        "Ukraine",
+        "Ukrayina"
+      ]
+    },
+    {
+      "code": "AE",
+      "name": "United Arab Emirates",
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "latlng": [
+        24,
+        54
+      ],
+      "area": 83600,
+      "aliases": [
+        "United Arab Emirates",
+        "United Arab Emirates",
+        "Emirates"
+      ]
+    },
+    {
+      "code": "GB",
+      "name": "United Kingdom",
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "latlng": [
+        54,
+        -2
+      ],
+      "area": 242900,
+      "aliases": [
+        "United Kingdom",
+        "United Kingdom of Great Britain and Northern Ireland",
+        "Great Britain"
+      ]
+    },
+    {
+      "code": "US",
+      "name": "United States",
+      "region": "Americas",
+      "subregion": "North America",
+      "latlng": [
+        38,
+        -97
+      ],
+      "area": 9372610,
+      "aliases": [
+        "United States",
+        "United States of America",
+        "United States of America"
+      ]
+    },
+    {
+      "code": "UY",
+      "name": "Uruguay",
+      "region": "Americas",
+      "subregion": "South America",
+      "latlng": [
+        -33,
+        -56
+      ],
+      "area": 181034,
+      "aliases": [
+        "Uruguay",
+        "Oriental Republic of Uruguay",
+        "Oriental Republic of Uruguay",
+        "República Oriental del Uruguay"
+      ]
+    },
+    {
+      "code": "UZ",
+      "name": "Uzbekistan",
+      "region": "Asia",
+      "subregion": "Central Asia",
+      "latlng": [
+        41,
+        64
+      ],
+      "area": 447400,
+      "aliases": [
+        "Uzbekistan",
+        "Republic of Uzbekistan",
+        "Republic of Uzbekistan",
+        "O‘zbekiston Respublikasi",
+        "Ўзбекистон Республикаси"
+      ]
+    },
+    {
+      "code": "VU",
+      "name": "Vanuatu",
+      "region": "Oceania",
+      "subregion": "Melanesia",
+      "latlng": [
+        -16,
+        167
+      ],
+      "area": 12189,
+      "aliases": [
+        "Vanuatu",
+        "Republic of Vanuatu",
+        "Republic of Vanuatu",
+        "Ripablik blong Vanuatu",
+        "République de Vanuatu"
+      ]
+    },
+    {
+      "code": "VA",
+      "name": "Vatican City",
+      "region": "Europe",
+      "subregion": "Southern Europe",
+      "latlng": [
+        41.9,
+        12.45
+      ],
+      "area": 0.44,
+      "aliases": [
+        "Vatican City",
+        "Vatican City State",
+        "Holy See (Vatican City State)",
+        "Vatican City State",
+        "Vatican",
+        "Stato della Città del Vaticano"
+      ]
+    },
+    {
+      "code": "VE",
+      "name": "Venezuela",
+      "region": "Americas",
+      "subregion": "South America",
+      "latlng": [
+        8,
+        -66
+      ],
+      "area": 916445,
+      "aliases": [
+        "Venezuela",
+        "Bolivarian Republic of Venezuela",
+        "Bolivarian Republic of Venezuela",
+        "Venezuela, Bolivarian Republic of",
+        "República Bolivariana de Venezuela"
+      ]
+    },
+    {
+      "code": "VN",
+      "name": "Vietnam",
+      "region": "Asia",
+      "subregion": "South-Eastern Asia",
+      "latlng": [
+        16.16666666,
+        107.83333333
+      ],
+      "area": 331212,
+      "aliases": [
+        "Vietnam",
+        "Socialist Republic of Vietnam",
+        "Socialist Republic of Vietnam",
+        "Cộng hòa Xã hội chủ nghĩa Việt Nam",
+        "Viet Nam"
+      ]
+    },
+    {
+      "code": "WF",
+      "name": "Wallis & Futuna",
+      "region": "Oceania",
+      "subregion": "Polynesia",
+      "latlng": [
+        -13.3,
+        -176.2
+      ],
+      "area": 142,
+      "aliases": [
+        "Wallis and Futuna",
+        "Territory of the Wallis and Futuna Islands",
+        "Territory of the Wallis and Futuna Islands",
+        "Territoire des îles Wallis et Futuna"
+      ]
+    },
+    {
+      "code": "EH",
+      "name": "Western Sahara",
+      "region": "Africa",
+      "subregion": "Northern Africa",
+      "latlng": [
+        24.5,
+        -13
+      ],
+      "area": 266000,
+      "aliases": [
+        "Western Sahara",
+        "Sahrawi Arab Democratic Republic",
+        "Taneẓroft Tutrimt"
+      ]
+    },
+    {
+      "code": "YE",
+      "name": "Yemen",
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "latlng": [
+        15,
+        48
+      ],
+      "area": 527968,
+      "aliases": [
+        "Yemen",
+        "Republic of Yemen",
+        "Yemeni Republic",
+        "al-Jumhūriyyah al-Yamaniyyah"
+      ]
+    },
+    {
+      "code": "ZM",
+      "name": "Zambia",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "latlng": [
+        -15,
+        30
+      ],
+      "area": 752612,
+      "aliases": [
+        "Zambia",
+        "Republic of Zambia",
+        "Republic of Zambia"
+      ]
+    },
+    {
+      "code": "ZW",
+      "name": "Zimbabwe",
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "latlng": [
+        -20,
+        30
+      ],
+      "area": 390757,
+      "aliases": [
+        "Zimbabwe",
+        "Republic of Zimbabwe",
+        "Republic of Zimbabwe"
+      ]
+    }
+  ]
+}

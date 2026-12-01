@@ -4,6 +4,9 @@ import { providers } from '../lib/providers';
 import { languageCodes } from '../lib/i18n';
 import { ingest } from './ingest';
 import type { Env } from './types';
+import { analyticsReport } from './analytics';
+import { approvedPublisher } from './monetization';
+import { saveTranslation } from './translations';
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), {
     status,
@@ -50,8 +53,36 @@ export async function adminApi(request: Request, env: Env, actor: string) {
       'articles',
       'translations',
       'settings',
+      'ad_placements',
+      'operational_alerts',
+      'content_translations',
     ];
     const resource = url.searchParams.get('resource') || 'overview';
+    if (resource === 'analytics') return json(await analyticsReport(db));
+    if (resource === 'operations') {
+      const [usage, alerts, translationStatus] = await Promise.all([
+        db
+          .prepare(
+            "SELECT key,count FROM usage_counters WHERE key LIKE 'ingest:%' ORDER BY key DESC LIMIT 7",
+          )
+          .all(),
+        db.prepare('SELECT * FROM operational_alerts ORDER BY observed_at DESC LIMIT 50').all(),
+        db
+          .prepare(
+            'SELECT locale,status,COUNT(*) AS count FROM content_translations GROUP BY locale,status',
+          )
+          .all(),
+      ]);
+      return json({
+        usage: usage.results,
+        alerts: alerts.results,
+        translations: translationStatus.results,
+        adsDeploymentReady: !!approvedPublisher(env),
+        externalSearchConsole: 'Not connected; no impressions or rankings are inferred.',
+        billing:
+          'Cloudflare account billing must be read in the owner account; ingestion counters are not currency charges.',
+      });
+    }
     if (resource === 'overview') {
       const [stories, jobs, articles, health] = await Promise.all([
         db.prepare('SELECT status,COUNT(*) AS count FROM stories GROUP BY status').all(),
@@ -64,7 +95,7 @@ export async function adminApi(request: Request, env: Env, actor: string) {
         articles: articles.results,
         jobs: jobs.results,
         sources: health.results,
-        analytics: { status: 'not-connected', traffic: null, search: null, cost: null },
+        analytics: await analyticsReport(db),
         ingestionEnabled: env.INGESTION_ENABLED === 'true',
         actor,
       });
@@ -228,6 +259,10 @@ export async function adminApi(request: Request, env: Env, actor: string) {
         return json({ error: 'The article changed. Reload its current revision.' }, 409);
       return json({ ok: true });
     }
+    if (action === 'content-translation') {
+      const result = await saveTranslation(db, actor, body);
+      return json(result, result.conflict ? 409 : 200);
+    }
     if (action === 'translation') {
       const locale = str(body.locale, 2, 15),
         key = str(body.key, 1, 150),
@@ -249,9 +284,9 @@ export async function adminApi(request: Request, env: Env, actor: string) {
     }
     if (action === 'setting') {
       const key = str(body.key, 1, 50);
-      if (!['maintenance', 'news_paused', 'ads_enabled'].includes(key))
+      if (!['maintenance', 'news_paused', 'ads_enabled', 'analytics_enabled'].includes(key))
         throw Error('Unsupported setting.');
-      if (key === 'ads_enabled' && body.value === true)
+      if (key === 'ads_enabled' && body.value === true && !approvedPublisher(env))
         throw Error(
           'Ad activation requires publisher approval, CMP and a reviewed deployment. It cannot be enabled here.',
         );
@@ -266,11 +301,31 @@ export async function adminApi(request: Request, env: Env, actor: string) {
       ]);
       return json({ ok: true });
     }
+    if (action === 'ad-placement') {
+      const id = str(body.id, 1, 30),
+        slot = str(body.slot, 5, 20);
+      if (!['content-end', 'article-end'].includes(id) || !/^\d{5,20}$/.test(slot))
+        throw Error(
+          'Choose a supported placement and the numeric slot from your publisher account.',
+        );
+      await db.batch([
+        db
+          .prepare(
+            'INSERT INTO ad_placements(id,slot,enabled,updated_at) VALUES(?,?,?,?) ON CONFLICT(id) DO UPDATE SET slot=excluded.slot,enabled=excluded.enabled,updated_at=excluded.updated_at',
+          )
+          .bind(id, slot, body.enabled === true ? 1 : 0, now),
+        await audit(db, actor, action, id, { enabled: body.enabled === true }),
+      ]);
+      return json({
+        ok: true,
+        message: 'Placement saved. Ads still require deployment approval and visitor consent.',
+      });
+    }
     return json({ error: 'Unknown action.' }, 400);
   } catch (e) {
     return json({ error: (e as Error).message }, 400);
   }
 }
 export function adminHtml(actor: string, css: string) {
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Administration | WhatIf Lab</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="${css}"></head><body><header class="container masthead"><a class="brand" href="/en/">WhatIf Lab</a><span>Administration</span></header><main class="container"><h1>Editorial & operations desk</h1><p id="admin-identity"></p><p class="notice">Only configured, measured data appears here. Traffic, search performance and provider billing require external account integrations.</p><div id="admin-summary" class="admin-grid"></div><div class="actions"><button class="button" id="run-ingestion">Run permitted ingestion</button><button class="button secondary" id="refresh-admin">Refresh records</button></div><p id="admin-status" role="status"></p><section class="admin-section"><h2>Browse records</h2><label for="admin-resource">Resource</label><select id="admin-resource">${['sources', 'stories', 'articles', 'categories', 'translations', 'datasets', 'jobs', 'audit_log', 'settings'].map((t) => `<option>${t}</option>`).join('')}</select><div id="admin-records" class="table-wrap admin-log"></div></section><section class="admin-section"><h2>Review or edit a record</h2><p>Choose an action. Required fields are shown below. Use the current revision when correcting an existing story or article. Article bodies are plain text; no HTML is executed.</p><label for="admin-action">Action</label><select id="admin-action"><option value="source">Source enable / disable</option><option value="story">Story correction / review / retraction</option><option value="category">Category</option><option value="article">Explainer article</option><option value="translation">Translation memory</option><option value="setting">Maintenance / feed pause</option></select><form id="admin-editor"><div id="admin-fields"></div><button class="button" type="submit">Save reviewed change</button></form></section><section class="admin-section"><h2>Release connections</h2><ul><li>Analytics and Search Console: unavailable until configured.</li><li>Billing and infrastructure cost telemetry: unavailable until configured.</li><li>Advertising: disabled; activation requires a reviewed implementation and publisher approval.</li><li>Translation memory entries: export and rebuild reviewed content before indexing a new language.</li></ul></section></main><script type="module" src="/admin.js"></script></body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Administration | WhatIf Lab</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="${css}"></head><body><header class="container masthead"><a class="brand" href="/en/">WhatIf Lab</a><span>Administration</span></header><main class="container"><h1>Editorial & operations desk</h1><p id="admin-identity"></p><p class="notice">Only configured, measured data appears here. Usage below comes only from opted-in visitors. Search Console and billing remain separate external services.</p><div id="admin-summary" class="admin-grid"></div><div class="actions"><button class="button" id="run-ingestion">Run permitted ingestion</button><button class="button secondary" id="refresh-admin">Refresh records</button></div><p id="admin-status" role="status"></p><section class="admin-section"><h2>Browse records</h2><label for="admin-resource">Resource</label><select id="admin-resource">${['sources', 'stories', 'articles', 'categories', 'translations', 'content_translations', 'datasets', 'jobs', 'audit_log', 'settings', 'ad_placements', 'operational_alerts'].map((t) => `<option>${t}</option>`).join('')}</select><div id="admin-records" class="table-wrap admin-log"></div></section><section class="admin-section"><h2>Review or edit a record</h2><p>Choose an action. Required fields are shown below. Use the current revision when correcting an existing story or article. Article bodies are plain text; no HTML is executed.</p><label for="admin-action">Action</label><select id="admin-action"><option value="source">Source enable / disable</option><option value="story">Story correction / review / retraction</option><option value="category">Category</option><option value="article">Explainer article</option><option value="translation">Interface translation memory</option><option value="content-translation">Article translation and publication</option><option value="setting">Feature settings</option><option value="ad-placement">Advertising placement</option></select><form id="admin-editor"><div id="admin-fields"></div><button class="button" type="submit">Save reviewed change</button></form></section><section class="admin-section"><h2>Measured usage and performance</h2><p>Only consented samples. Performance is shown as a mean, not p75.</p><div id="analytics-report" class="table-wrap"></div></section><section class="admin-section"><h2>Operations and release health</h2><div id="operations-report" class="table-wrap"></div></section></main><script type="module" src="/admin.js"></script></body></html>`;
 }

@@ -1,34 +1,27 @@
-# Production readiness
+# Production service acceptance
 
-**Verdict: verified local development release; not commercially ready.** A build and automated tests do not establish live operations, comprehensive global coverage, accessibility conformance or monetization approval.
+The requested deliverable is a live production service. This checklist records the current implementation and verification gaps; a successful build or repository push is not final acceptance. No live deployment is verified yet.
 
-| Acceptance area            | Evidence/current state                                            | Remaining blocker                                                  |
-| -------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------ |
-| Professional responsive UI | Four compositions, seven viewport widths checked                  | Real device and browser matrix                                     |
-| Public navigation          | 3,159 local links/assets checked; browser examples                | Deployed URL smoke tests and exhaustive action coverage            |
-| Tools/simulations          | 36 working tools; 183 unit tests include numerical cases          | Broader proposed simulations not implemented                       |
-| Search/sharing             | Tool search; opt-in scenarios, export and embeds                  | Full article/multilingual search; every browser export path        |
-| Countries                  | 249 ISO selections; three WB datasets with dated partial coverage | Complete region mapping and local source coverage                  |
-| Languages                  | English content; five partial shells; Arabic RTL checked          | Native review and full translated-content pipeline                 |
-| News discovery             | NASA/USGS parsers, dedup/ranking and visible provenance           | Comprehensive sources; deployed scheduler and uptime evidence      |
-| News refresh               | Interval/backoff/budget code and integration checks               | Owner activation, live health/alerts                               |
-| Content management         | Articles/categories/stories/translations/settings CRUD tested     | Real editor acceptance and operational workflow                    |
-| Administration             | JWT, origin/body/revision controls tested                         | Actual Access, MFA, user policy and alternate-host validation      |
-| Licensing                  | Scoped official-provider reuse review and attribution             | Continuing rights review; publisher rights for broad news          |
-| SEO/crawlability           | Static originals, metadata, schema, sitemaps                      | Real origin, Search Console, full locale alternatives              |
-| Advertising                | Policy, reserved-slot style and disabled gate                     | Ad implementation, CMP, publisher approval and ads.txt             |
-| Privacy                    | No third-party tracking; local preferences and opt-in sharing     | Actual operator/contact/log retention and vendor review            |
-| Accessibility              | Four axe compositions with zero reported violations               | Incomplete rules, live feed/admin, screen readers and manual audit |
-| Security                   | Unit/integration controls and bounded review                      | Production threat review, abuse controls and incident drill        |
-| Performance                | Bundle sizes measured                                             | Real staging load/latency and field metrics                        |
-| Deployment                 | Build successful, preflight and migration scripts                 | Domain, credentials, D1, Access and approved staging release       |
-| Costs                      | Explicit model and code limits                                    | Account budgets, measured usage and recipient alerts               |
-| Repository review          | Source published; draft PR #1 opened; implementation CI passed    | Owner review/merge                                                 |
+| Area | Implemented and checked | Still required for production acceptance |
+| --- | --- | --- |
+| Calculator service | 36 tools; independent numerical examples and validation | Deployed interactions, real devices and browser matrix |
+| Original content | Six sourced explainers with embedded calculations; revision-aware CMS | Owner/editor acceptance and ongoing publishing |
+| Search | Published tools, articles, news and reviewed translations; FTS and safe literal input | Live data volumes and load evaluation |
+| Data and geography | Dated World Bank/ECB data, all 249 ISO region entries and geographic point/table explorer | Additional local datasets and wider topic coverage |
+| News | Six official adapters, bounded ingestion, attribution, deduplication, retries and retractions | Live cron; broader multilingual local coverage and rights |
+| Localization | Five partial interface previews and a full article review/publication pipeline | Full tool/UI translations and independent native review; no production translations seeded |
+| Usage/performance | Opt-in events, aggregates, sessions, selected-country/language reports and Web Vitals means | Real field samples; p75 reporting is not implemented |
+| Trends | Connected-source counts and consented calculation counts with explicit scope | Actual sustained traffic; not worldwide trend measurement |
+| Advertising | Gated publisher/CMP/placement loader, ads.txt, withdrawal and kill switch | Real publisher approval, domain and CMP account validation; no revenue |
+| Admin/security | Signed JWT validation, allowlist, revision guards, bounded inputs, API limits and audit trail | Actual Access/MFA/alternate-host verification and account policies |
+| Operations | D1 readiness probe, source status, failure/budget alerts and scheduled retention | Deployment, account alerts/recipients, backup/restore and incident exercise |
+| Quality evidence | 191 unit tests, 65 Worker/D1 checks, 111 static pages, 4,206 local links/assets | Deployed smoke/load tests and manual accessibility review |
+| Repository | Feature branch and PR #1; source-level CI | Explicit main merge scope and verified release configuration |
 
-## Release sequence
+## Information needed for the live setup
 
-1. Review [PR #1](https://github.com/msrajput08/whatIfLab/pull/1), confirm its CI result, and approve the intended merge/release scope.
-2. Supply the real domain, monitored contact mailbox and authorized Cloudflare staging access. Configure D1 and Access following DEPLOYMENT.md.
-3. Complete deployed smoke, mobile, manual accessibility, abuse and load tests. Verify live source refresh and restoration from backup.
-4. Decide a truthful launch scope. A limited English calculator/data release can be evaluated separately from a global multilingual news/ad business. Do not silently redefine the owner's full master brief as complete.
-5. Complete the relevant content/licensing/translation/advertising work for the approved scope; obtain owner production approval before publishing.
+Owner domain choice (a Cloudflare workers.dev URL can be used initially), monitored public support email, authorized admin email, and access to the intended Cloudflare account. No credentials should be posted in repository files or ordinary chat. The current `.invalid` origin and zero D1 ID are deliberate preflight blockers, not a usable production configuration.
+
+## Acceptance order
+
+Provision the intended database and Access application; set matching build/runtime origin and environment; apply all migrations; deploy the tested revision; verify live public and admin routes, source refresh, consent, retraction and restoration; then complete the remaining language/content/advertising criteria for the master brief. Approval of a production objective does not provide missing account credentials or confer publisher rights.

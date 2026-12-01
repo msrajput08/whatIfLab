@@ -4,7 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 
 <Layout
   title="WhatIf Live — source-attributed discovery"
-  description="Discover official science and space announcements and worldwide earthquake observations. Every item links to its source and shows its publication and refresh context."
+  description="Discover official science, economic and government announcements and worldwide earthquake observations. Every item links to its source and shows its publication and refresh context."
   noindex
 >
   <div class="page-header">
@@ -33,6 +33,18 @@ import Layout from '../../layouts/Layout.astro';
     </a>
     <a class="filter-link" href="/en/news/?topic=Science">
       Science
+    </a>
+    <a class="filter-link" href="/en/news/?topic=Economy">
+      Economy
+    </a>
+    <a class="filter-link" href="/en/news/?topic=World">
+      World affairs
+    </a>
+    <a class="filter-link" href="/en/trending/">
+      Coverage trends
+    </a>
+    <a class="filter-link" href="/en/status/">
+      Source status
     </a>
   </nav>
   <div class="news-grid">
@@ -76,9 +88,10 @@ import Layout from '../../layouts/Layout.astro';
       </div>
       <h3 class="section">How this feed works</h3>
       <p class="small muted">
-        Initial coverage is limited to NASA and USGS. It is not a general worldwide newsroom.
-        Country selection filters available tags; some countries have no matching items. Publisher
-        location is not treated as the location of a story.
+        Coverage includes NASA, USGS, ECB, Federal Reserve, UK and New Zealand government
+        announcements. These are attributed official sources, not a comprehensive independent
+        newsroom. Country selection filters available tags; some countries have no matching items.
+        Publisher location is not treated as the location of a story.
       </p>
       <p class="small muted">
         Geographic tags detected from source titles are labeled as inferred. Sources can revise

@@ -1,0 +1,80 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> whatif-lab@0.2.0 audit:site
+> node scripts/audit-site.mjs
+
+{
+  "generatedAt": "2026-12-01T06:00:59.701Z",
+  "htmlPages": 111,
+  "internalLinksChecked": 4206,
+  "jsonLdBlocks": 36,
+  "errors": [],
+  "assets": [
+    {
+      "path": "/_astro/Layout.BsTkVWB5.css",
+      "bytes": 16646,
+      "gzipBytes": 4463
+    },
+    {
+      "path": "/_astro/Layout.astro_astro_type_script_index_0_lang.CptOpIgd.js",
+      "bytes": 12541,
+      "gzipBytes": 4730
+    },
+    {
+      "path": "/_astro/ToolPanel.astro_astro_type_script_index_0_lang.CdySCEPH.js",
+      "bytes": 39910,
+      "gzipBytes": 15420
+    },
+    {
+      "path": "/_astro/countries.astro_astro_type_script_index_0_lang.CqKr4JK2.js",
+      "bytes": 33,
+      "gzipBytes": 53
+    },
+    {
+      "path": "/_astro/currency.astro_astro_type_script_index_0_lang.CqKr4JK2.js",
+      "bytes": 33,
+      "gzipBytes": 53
+    },
+    {
+      "path": "/_astro/data-tools.CSh01CE5.js",
+      "bytes": 4724,
+      "gzipBytes": 1924
+    },
+    {
+      "path": "/_astro/index.astro_astro_type_script_index_0_lang.BftnUtxf.js",
+      "bytes": 833,
+      "gzipBytes": 469
+    },
+    {
+      "path": "/_astro/index.astro_astro_type_script_index_0_lang.yMjzyp-t.js",
+      "bytes": 362,
+      "gzipBytes": 220
+    },
+    {
+      "path": "/_astro/math.BNV_zr3X.js",
+      "bytes": 1114,
+      "gzipBytes": 633
+    },
+    {
+      "path": "/_astro/site.DhktEkzQ.js",
+      "bytes": 21330,
+      "gzipBytes": 7260
+    },
+    {
+      "path": "/_astro/world.astro_astro_type_script_index_0_lang.COg8nYL3.js",
+      "bytes": 328,
+      "gzipBytes": 243
+    },
+    {
+      "path": "/admin.js",
+      "bytes": 6291,
+      "gzipBytes": 2466
+    },
+    {
+      "path": "/public-runtime.js",
+      "bytes": 34011,
+      "gzipBytes": 11732
+    }
+  ],
+  "workerBytes": 328709
+}
