@@ -1,56 +1,73 @@
 # Deployment and rollback
 
-**No public deployment has succeeded or been attempted with production credentials.** The tested preview was local. The zero D1 ID, `.invalid` origin and disabled ingestion are deliberate blockers. Creating or changing a paid account, DNS, live database or production release needs owner authorization.
+The owner selected https://whatiflab.msrdp08.workers.dev and connected GitHub to the Cloudflare Worker named `whatiflab`. The feature branch is `feat/global-platform`; main is not merged. The previous Cloudflare build failed despite passing GitHub verification. The deployment changes here have to pass CI and the live checks before any release can be called verified.
 
-## 1. Establish the review branch
+## Cloudflare Workers Builds
 
-Target repository: [msrajput08/whatIfLab](https://github.com/msrajput08/whatIfLab). The owner authorized repository publication. A README-only baseline is on `main`; all implementation is on [`feat/global-platform`](https://github.com/msrajput08/whatIfLab/tree/feat/global-platform), reviewed through [draft PR #1](https://github.com/msrajput08/whatIfLab/pull/1).
+In **Workers & Pages → whatiflab → Settings → Build**, use:
 
-The remote implementation tree was verified against the tested local source. Review the PR and its CI checks before merging. No application deployment or production merge is implied by publishing source.
+| Field | Value |
+| --- | --- |
+| Repository | msrajput08/whatIfLab |
+| Production branch | feat/global-platform |
+| Root directory | repository root |
+| Build command | npm run build |
+| Deploy command | npm run deploy |
+| Node version | 24 |
 
-## 2. Create a separate staging deployment
+The deploy command is required. The default `npx wrangler deploy` does not run the application's database resolution, migrations or release checks. The separate build command is optional because `npm run deploy` rebuilds after verification; setting it as above also works.
 
-1. Use a Cloudflare account authorized by the owner. Decide the plan/budget before provisioning; see [COST_MODEL.md](COST_MODEL.md).
-2. In an authenticated checkout, create D1 with `npx wrangler d1 create whatif-lab` and place the returned ID in `wrangler.jsonc`. For distinct staging/production, use separate config files, Worker names and database IDs; this repository does not automatically provision multiple environments.
-3. Set `PUBLIC_SITE_URL` in the build environment and Wrangler vars to the same real HTTPS staging origin. Set `ENVIRONMENT=staging` in both the build shell and Worker vars, and keep ingestion disabled initially. For local secrets use ignored `.dev.vars`; do not commit actual values.
-4. Install and verify with README commands. Export `PUBLIC_CONTACT_EMAIL` to a monitored mailbox for the production build. Inspect the generated contact page.
-5. Apply migration to the intended database: `npx wrangler d1 migrations apply whatif-lab --remote`. Confirm the account/database before running it. The migrations add schema, search/analytics/review triggers, official source configuration and six original educational articles. They do not import test fixtures or bundled news into production.
-6. Create Cloudflare Access self-hosted applications protecting both `/admin*` and `/api/admin*`. Require the approved identity provider, explicit users and MFA. Add Worker secrets using `npx wrangler secret put ACCESS_TEAM_DOMAIN`, `ACCESS_AUD` and `ADMIN_EMAILS`. The team domain must be an HTTPS `*.cloudflareaccess.com` origin, with no trailing slash.
-7. Run `node scripts/preflight.mjs`; it checks database ID, HTTPS build/runtime origin and built artifacts. It does not prove Access or DNS is correct. Run `npm run deploy` only with the approved credentials and release decision.
-8. Check real URLs and Access behavior below. Then, after reviewing source terms, set `INGESTION_ENABLED=true` and deploy the approved config. The next scheduler invocation fetches current records. Inspect jobs/provider health; do not import old bundled news as if it were current.
+The deployment identity must have Workers Scripts Edit and D1 Edit permission on the configured account. Cloudflare's default generated build token may not include D1 permission. If the log says D1 access is forbidden, update the **Build API token** to a token scoped to this account with D1 Edit plus the Workers deployment permissions. Keep credentials in Cloudflare's protected build settings; never paste a token in chat or commit it. The release uses Wrangler's existing authentication; no separate API client or secret copied into source is needed.
 
-## Environment reference
+Source configuration already contains these non-secret owner values:
 
-| Setting                                            | Where                  | Purpose                                                         |
-| -------------------------------------------------- | ---------------------- | --------------------------------------------------------------- |
-| `PUBLIC_SITE_URL`                                  | Build and Worker vars  | Exact HTTPS origin for canonical, sitemap and server links      |
-| `PUBLIC_CONTACT_EMAIL`                             | Build                  | Monitored public support/corrections mailbox                    |
-| `ENVIRONMENT`                                      | Build and Worker vars  | `staging` or owner-approved `production`; crawler/HSTS behavior |
-| `INGESTION_ENABLED`                                | Worker vars            | Explicit scheduler activation                                   |
-| `MAX_ITEMS_PER_RUN`                                | Worker vars            | Default 60 changed/new story writes; hard clamp 100             |
-| `MAX_DAILY_INGESTIONS`                             | Worker vars            | Default 96 admitted runs per UTC day; hard clamp 200            |
-| `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD`, `ADMIN_EMAILS` | Worker secrets         | Admin identity verification and allowlist                       |
-| `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`    | Deployment environment | Scoped deploy credentials, never browser code                   |
-| D1 binding `DB`, asset binding `ASSETS`            | Wrangler config        | Database and compiled static files                              |
+| Value | Configuration |
+| --- | --- |
+| Worker | whatiflab |
+| Public origin | https://whatiflab.msrdp08.workers.dev |
+| Support | minty.12.shar@gmail.com |
+| Admin allowlist | msrdp08@gmail.com |
+| D1 database name | whatif-lab |
+| Scheduled refresh | every 15 minutes, bounded by per-run/day limits |
 
-## Smoke tests and promotion
+The zero database ID in the checked-in base config is never used for release. The deploy script resolves the named database in the configured account, creates it only when absent, and writes the real ID to an ignored temporary config. It does not reset/delete databases or import fixture news. An optional build variable `WHATIFLAB_D1_DATABASE_ID` pins an existing database; a mismatched name/account/ID stops the release.
 
-Verify `/` redirects, a calculator works with JavaScript, static defaults remain readable without it, invalid input is explained, share/export actions work, missing paths return 404, and embeds alone can be framed. Check country data years, FX source date, stale-source notices and an actual successful scheduled job. Confirm anonymous/forged admin access is denied and one allowed account can edit a draft. Verify a correction/retraction stays effective after refresh.
+## Release sequence
 
-Inspect `/robots.txt`, `/sitemap-index.xml`, the English and article sitemaps, HTML canonicals and noindex behavior. Test denied Access at the direct Worker URL as well as the custom domain. Verify unauthorized APIs cannot be reached by alternate hostnames. Test keyboard/screen-reader flows and real mobile browsers. Configure provider-error, Worker-error and budget alerts with actual recipients. Perform an authorized load test and backup/restore drill.
+1. Validate account, build origin and support address against the committed configuration.
+2. Run type checks, unit/deployment tests, a fresh production build, the static site audit and Worker/D1 integration checks.
+3. Resolve or create the single named D1 database.
+4. Check compiled canonical and crawler metadata against the deployment config.
+5. Apply pending D1 migrations before uploading the Worker. A migration failure stops the upload.
+6. Deploy the Worker and assets with the resolved D1 binding. Existing dashboard variables/secrets are preserved with `keep_vars`; explicitly configured values take precedence.
+7. Check the live release SHA, database readiness, ingestion setting, public/contact/search/sitemap routes, 404 status and anonymous admin denial. A failed smoke check marks the release failed even if upload succeeded; investigate before treating it as a successful release.
 
-For production, review `PRODUCTION_READINESS.md`, set a production database/origin and `ENVIRONMENT=production` in both build and runtime, rebuild, rerun checks, and obtain the owner's release approval. Domain routing and certificates must be validated. Advertising activation remains a separate account/CMP verification step; follow MONETIZATION.md.
+GitHub Actions also performs a Wrangler dry run. These checks do not establish native translation quality, screen-reader usability, licensed global news coverage or advertising approval.
 
-## GitHub Actions
+## Admin access
 
-`ci.yml` verifies feature pushes and PRs. The first implementation push and PR checks both passed; inspect the PR for the current head result. `deploy.yml` is manual `workflow_dispatch`, not automatic main-branch deployment. Configure the GitHub `production` environment with a required reviewer, allowed branches and scoped Cloudflare secrets before enabling it. The environment label alone does not enforce approval. Manual workflows generally need to be present on the default branch before the GitHub UI exposes them.
+The allowlisted email alone does not enable login. Set up Cloudflare Access self-hosted protection for **both /admin* and /api/admin*** on the actual workers.dev hostname. Require the authorized identity and MFA. Configure Worker secrets:
+
+- `ACCESS_TEAM_DOMAIN`: the exact HTTPS team origin ending in .cloudflareaccess.com, without a trailing slash.
+- `ACCESS_AUD`: the Access application audience.
+- `ADMIN_EMAILS` is already set to the owner email in the config. If choosing to manage it as a Worker secret, remove the same-name plain variable from source first.
+
+Verify an actual sign-in as msrdp08@gmail.com and rejection of another identity. Until Access is configured, the application deliberately denies admin requests. Do not replace this with a public bypass or client-side password.
+
+## Refresh and public acceptance
+
+Ingestion is enabled for this owner-approved production target. The next 15-minute cron should fetch current licensed-source records. Inspect a successful job and source status; a ready database or enabled setting alone does not prove that cron ran. Do not seed old bundled news as current reporting.
+
+Verify consent opt-in and withdrawal, real data dates, retractions, canonical/sitemap values, deployed calculator interactions and representative mobile/screen-reader flows. Complete an actual backup/restore drill and account alert setup. Advertising remains disabled without approved publisher/CMP configuration and valid consent; see MONETIZATION.md and PRODUCTION_READINESS.md.
+
+## GitHub Actions and local releases
+
+CI verifies feature pushes and PRs. The optional manual deploy workflow calls the same release script and uses the GitHub production environment's Cloudflare secrets. Configure its required reviewers/allowed branches if using that route; a workflow environment label alone does not enforce those settings. The owner is currently using Cloudflare's Git integration.
+
+For an authenticated local release, use Node 24, `npm ci`, and `npm run deploy`. Wrangler must be authenticated to the configured account with D1 write access. Do not change the account or origin through an environment variable alone: mismatches are intentionally rejected. The build derives public metadata from Wrangler values unless explicitly overridden for a non-release build.
 
 ## Rollback
 
-Record the known-good Worker version, Git commit and database backup before release. Pause ingestion if its output is suspect. Roll back the Worker to the known-good version through Cloudflare's deployment interface, or redeploy the recorded commit with the matching config. Worker rollback does not undo database changes. This first migration is additive/idempotent; future incompatible schema changes require a backward-compatible migration plan. Restore D1 only from a validated backup/time-travel point after reviewing lost writes. Recheck retraction/audit state, identity enforcement, public routes and scheduler before reopening traffic.
+Record the previous Worker version, commit and D1 recovery point before promotion. Pause ingestion if its output is suspect. Roll back the Worker through Cloudflare or redeploy the known-good commit and matching configuration. A Worker rollback does not undo database changes. Existing migrations are additive/idempotent; future incompatible migrations require a separate compatibility/rollback plan. Restore a database only after reviewing data loss, retraction state and audit history. Recheck public routes, identity enforcement and scheduled jobs.
 
-## Additional release checks
-
-Before public release, verify server-rendered `/en/search/` finds the seeded explainers and actual ingested stories, draft/retracted content is absent, and `/api/health` proves schema availability. Observe that no analytics event is sent before opt-in, that withdrawal stops subsequent events, and that events never include inputs/query text. A missing publisher configuration must return `ads:null` from `/api/config`.
-
-Test an actual translated draft → review → publish → source edit cycle with the owner’s authorized editor. Verify route, search, hreflang and sitemap withdrawal after the source edit. Ingestion cron also runs retention cleanup when downloads are disabled; do not disable the scheduled trigger while analytics is active without providing another cleanup schedule. Run staged migration/restore tests with the actual account.
+References: [Workers Builds configuration](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/), [D1 commands](https://developers.cloudflare.com/d1/wrangler-commands/), [D1 migrations](https://developers.cloudflare.com/d1/reference/migrations/).

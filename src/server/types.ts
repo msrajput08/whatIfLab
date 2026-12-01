@@ -9,6 +9,7 @@ export interface Env {
   ACCESS_AUD?: string;
   ADMIN_EMAILS?: string;
   ENVIRONMENT?: string;
+  RELEASE_SHA?: string;
   ADSENSE_PUBLISHER_ID?: string;
   ADSENSE_APPROVED?: string;
   CMP_PROVIDER?: string;

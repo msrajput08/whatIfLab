@@ -232,6 +232,7 @@ async function route(request: Request, env: Env, ctx: ExecutionContext): Promise
       {
         status: ready ? 'ready' : 'unavailable',
         build: '0.2.0',
+        release: env.RELEASE_SHA || null,
         database: ready ? 'reachable' : env.DB ? 'unavailable' : 'not-configured',
         ingestionEnabled: env.INGESTION_ENABLED === 'true',
       },

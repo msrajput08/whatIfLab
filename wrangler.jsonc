@@ -1,13 +1,46 @@
 {
-  "$schema":"node_modules/wrangler/config-schema.json",
-  "name":"whatif-lab",
-  "main":"dist/server/index.js",
-  "compatibility_date":"2026-11-30",
-  "compatibility_flags":["nodejs_compat"],
-  "assets":{"directory":"dist/client","binding":"ASSETS","run_worker_first":true},
-  "d1_databases":[{"binding":"DB","database_name":"whatif-lab","database_id":"00000000-0000-0000-0000-000000000000","migrations_dir":"migrations"}],
-  "triggers":{"crons":["*/15 * * * *"]},
-  "limits":{"cpu_ms":50},
-  "observability":{"enabled":true,"head_sampling_rate":0.1},
-  "vars":{"PUBLIC_SITE_URL":"https://whatif-lab.invalid","INGESTION_ENABLED":"false","MAX_ITEMS_PER_RUN":"60","MAX_DAILY_INGESTIONS":"96","ENVIRONMENT":"staging"}
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "whatiflab",
+  "main": "dist/server/index.js",
+  "compatibility_date": "2026-11-30",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "assets": {
+    "directory": "dist/client",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "whatif-lab",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "*/15 * * * *"
+    ]
+  },
+  "limits": {
+    "cpu_ms": 50
+  },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 0.1
+  },
+  "vars": {
+    "PUBLIC_SITE_URL": "https://whatiflab.msrdp08.workers.dev",
+    "INGESTION_ENABLED": "true",
+    "MAX_ITEMS_PER_RUN": "60",
+    "MAX_DAILY_INGESTIONS": "96",
+    "ENVIRONMENT": "production",
+    "PUBLIC_CONTACT_EMAIL": "minty.12.shar@gmail.com",
+    "ADMIN_EMAILS": "msrdp08@gmail.com"
+  },
+  "account_id": "a9dc3704dcdda05a508c3d5b1ef9acba",
+  "workers_dev": true,
+  "keep_vars": true
 }

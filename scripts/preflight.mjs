@@ -1,11 +1,11 @@
 import { readFile, stat } from 'node:fs/promises';
-const text = await readFile('wrangler.jsonc', 'utf8'),
+const text = await readFile(process.argv[2] || 'wrangler.jsonc', 'utf8'),
   config = JSON.parse(text);
 const problems = [];
 if ((process.env.ENVIRONMENT || 'staging') !== config.vars.ENVIRONMENT)
   problems.push('Set the same ENVIRONMENT for build and runtime, then rebuild.');
 if (config.d1_databases.some((d) => d.database_id === '00000000-0000-0000-0000-000000000000'))
-  problems.push('Replace the D1 database ID after creating the owner-approved database.');
+  problems.push('Run npm run deploy to resolve the production D1 database and apply migrations.');
 const origin = process.env.PUBLIC_SITE_URL || config.vars.PUBLIC_SITE_URL;
 if (
   !origin ||
@@ -35,5 +35,5 @@ if (problems.length) {
   process.exit(1);
 }
 console.log(
-  'Local deployment inputs are consistent. Cloudflare Access, secrets, domain ownership, migration and owner release approval must still be verified.',
+  'Build and deployment inputs are consistent. Live checks run after deploy; signed-in Access and commercial acceptance remain separate checks.',
 );

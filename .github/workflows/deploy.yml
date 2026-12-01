@@ -31,11 +31,4 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - run: npm run check
-      - run: npm test
-      - run: npm run build
-      - run: npm run audit:site
-      - run: npm run test:integration
-      - run: node scripts/preflight.mjs
-      - run: npx wrangler d1 migrations apply whatif-lab --remote
       - run: npm run deploy

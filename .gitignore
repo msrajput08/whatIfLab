@@ -9,3 +9,4 @@ dist/
 coverage/
 test-results/
 artifacts/
+.wrangler-production.json

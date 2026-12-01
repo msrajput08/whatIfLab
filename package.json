@@ -8,14 +8,15 @@
   },
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "build": "astro build && node scripts/build-worker.mjs",
+    "build": "node scripts/build.mjs",
     "check": "astro check && tsc --noEmit -p tsconfig.worker.json",
-    "test": "vitest run",
+    "test": "vitest run && node --test tests/deployment.test.mjs",
     "test:integration": "node scripts/integration.mjs",
     "audit:site": "node scripts/audit-site.mjs",
     "db:migrate:local": "wrangler d1 migrations apply whatif-lab --local",
-    "deploy": "node scripts/preflight.mjs && wrangler deploy",
-    "preview": "wrangler dev --ip 0.0.0.0"
+    "deploy": "node scripts/deploy.mjs",
+    "preview": "wrangler dev --ip 0.0.0.0",
+    "smoke:production": "node scripts/smoke-production.mjs"
   },
   "dependencies": {
     "astro": "7.4.13",

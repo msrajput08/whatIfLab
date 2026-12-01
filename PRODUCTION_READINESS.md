@@ -20,7 +20,7 @@ The requested deliverable is a live production service. This checklist records t
 
 ## Information needed for the live setup
 
-Owner domain choice (a Cloudflare workers.dev URL can be used initially), monitored public support email, authorized admin email, and access to the intended Cloudflare account. No credentials should be posted in repository files or ordinary chat. The current `.invalid` origin and zero D1 ID are deliberate preflight blockers, not a usable production configuration.
+The owner supplied https://whatiflab.msrdp08.workers.dev, support minty.12.shar@gmail.com and admin msrdp08@gmail.com, and connected GitHub to Cloudflare. These public values are now configured. The previous Cloudflare build failed. The release script resolves the actual D1 ID, applies pending migrations before deployment and verifies live routes afterward; the base zero ID is a local placeholder and is not passed to deployment. See DEPLOYMENT.md for the required npm run deploy command and D1 permission. Cloudflare Access configuration and an actual successful live release still need verification. Do not post credentials in repository files or ordinary chat.
 
 ## Acceptance order
 
