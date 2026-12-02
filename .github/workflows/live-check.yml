@@ -1,0 +1,24 @@
+name: Check live public service
+on:
+  push:
+    branches: [feat/global-platform]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-routes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check current production routes without credentials
+        run: node scripts/probe-production.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: production-route-results
+          path: artifacts/production-probe.json
+          retention-days: 14
