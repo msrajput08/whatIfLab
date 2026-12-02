@@ -53,7 +53,8 @@ for (const path of ['/admin/', '/api/admin']) {
   if (![401, 403].includes(response.status) && !accessRedirect)
     throw Error('Anonymous admin access is not denied: ' + path);
 }
-if ((await get('/__whatiflab_missing_page__/')).status !== 404)
-  throw Error('Missing pages must return HTTP 404.');
+const missingPage = await get('/__whatiflab_missing_page__/');
+if (missingPage.status !== 404 || !(await missingPage.text()).includes('Explore the tools'))
+  throw Error('Missing pages must return HTTP 404 with the site recovery page.');
 console.log('PASS live readiness, release identity, public routes and anonymous admin denial.');
-console.log('Signed-in admin, real cron ingestion and full commercial acceptance still require live verification.');
+console.log('This smoke test does not verify signed-in admin, scheduled ingestion or full commercial acceptance.');
