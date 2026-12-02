@@ -1,0 +1,49 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { tools } from '../../lib/tools';
+---
+
+<Layout title="Search tools and topics" noindex>
+  <div class="page-header">
+    <h1>Find your next question.</h1>
+    <p>Search calculators, published explainers and attributed news.</p>
+  </div>
+  <form class="search-form" role="search" action="/en/search/">
+    <label class="sr-only" for="search-page-input">
+      Search terms
+    </label>
+    <input
+      id="search-page-input"
+      name="q"
+      type="search"
+      placeholder="Try inflation, space or time"
+      maxlength="100"
+    />
+    <label for="search-kind" class="sr-only">
+      Content type
+    </label>
+    <select id="search-kind" name="kind">
+      <option value="all">All content</option>
+      <option value="tool">Tools</option>
+      <option value="article">Original explainers</option>
+      <option value="news">News discovery</option>
+    </select>
+    <button class="button" type="submit">
+      Search
+    </button>
+  </form>
+  <p id="search-status" role="status" class="small muted">
+    Search published content
+  </p>
+  <div class="search-results" id="content-search-results">
+    {tools.map((t) => (
+      <article data-search={`${t.title} ${t.description} ${t.category}`.toLowerCase()}>
+        <div class="eyebrow">{t.category}</div>
+        <h2>
+          <a href={`/en/tools/${t.slug}/`}>{t.title}</a>
+        </h2>
+        <p>{t.description}</p>
+      </article>
+    ))}
+  </div>
+</Layout>

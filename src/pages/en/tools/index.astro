@@ -1,0 +1,43 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { tools } from '../../../lib/tools';
+---
+
+<Layout
+  title="All calculators & simulations"
+  description="36 useful tools for money, science, space, everyday life, education, travel and sport. See the formulas, assumptions and examples for every calculation."
+>
+  <div class="page-header">
+    <div class="eyebrow">The tool directory</div>
+    <h1>Good questions. Clear calculations.</h1>
+    <p>
+      Start with something you want to understand. Every tool includes its method, assumptions and a
+      worked example.
+    </p>
+  </div>
+  <div class="topic-links">
+    {[...new Set(tools.map((t) => t.category))].map((c) => (
+      <a href={`#${c.replaceAll(' ', '-')}`}>{c}</a>
+    ))}
+  </div>
+  {[...new Set(tools.map((t) => t.category))].map((c) => (
+    <section class="section" id={c.replaceAll(' ', '-')}>
+      <div class="section-heading">
+        <h2>{c}</h2>
+      </div>
+      <div class="tool-grid">
+        {tools
+          .filter((t) => t.category === c)
+          .map((t) => (
+            <article class="tool-card">
+              <h3>
+                <a href={`/en/tools/${t.slug}/`}>{t.title}</a>
+              </h3>
+              <p>{t.description}</p>
+              <span class="tag">{t.kind}</span>
+            </article>
+          ))}
+      </div>
+    </section>
+  ))}
+</Layout>

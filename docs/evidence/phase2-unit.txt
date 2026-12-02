@@ -1,0 +1,14 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> whatif-lab@0.2.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /workspace/scratch/14145eea37e6/whatiflab
+
+
+ Test Files  3 passed (3)
+      Tests  191 passed (191)
+   Start at  06:00:52
+   Duration  885ms (import 40%, transform 31%, tests 24%, worker 4%)
+

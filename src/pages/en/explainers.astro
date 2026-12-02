@@ -1,0 +1,28 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import articles from '../../data/explainers.json';
+---
+
+<Layout
+  title="Interactive explainers"
+  description="Understand rate changes, country data, exchange rates and scientific scale through sourced explanations and working calculators."
+>
+  <div class="page-header">
+    <h1>Read the context. Explore the numbers.</h1>
+    <p>
+      Original educational explainers separate sourced information, hypothetical examples and the
+      assumptions you can change.
+    </p>
+  </div>
+  <div id="explainer-list" class="tool-grid">
+    {articles.map((a) => (
+      <article>
+        <div class="eyebrow">{a.category}</div>
+        <h2>
+          <a href={`/en/articles/${a.slug}/`}>{a.title}</a>
+        </h2>
+        <p>{a.body.split('\n\n')[0]}</p>
+      </article>
+    ))}
+  </div>
+</Layout>

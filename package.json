@@ -1,0 +1,45 @@
+{
+  "name": "whatif-lab",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "astro check && tsc --noEmit -p tsconfig.worker.json",
+    "test": "vitest run && node --test tests/deployment.test.mjs",
+    "test:integration": "node scripts/integration.mjs",
+    "audit:site": "node scripts/audit-site.mjs",
+    "db:migrate:local": "wrangler d1 migrations apply whatif-lab --local",
+    "deploy": "node scripts/deploy.mjs",
+    "preview": "wrangler dev --ip 0.0.0.0",
+    "smoke:production": "node scripts/smoke-production.mjs"
+  },
+  "dependencies": {
+    "astro": "7.4.13",
+    "fast-xml-parser": "5.12.1",
+    "i18n-iso-countries": "7.14.0",
+    "jose": "6.2.18",
+    "web-vitals": "6.2.3",
+    "world-countries": "5.1.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@cloudflare/workers-types": "5.20261129.1",
+    "@types/node": "26.6.11",
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "miniflare": "5.20261127.1-beta",
+    "prettier": "3.10.1",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2",
+    "wrangler": "4.169.1"
+  },
+  "overrides": {
+    "ws": "8.23.0"
+  }
+}

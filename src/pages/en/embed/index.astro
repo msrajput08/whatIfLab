@@ -1,0 +1,59 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { tools } from '../../../lib/tools';
+---
+
+<Layout title="Embed a calculator">
+  <div class="page-header">
+    <h1>Useful tools, on your page.</h1>
+    <p>
+      Add a calculator to an article, lesson or resource page. Attribution and methodology stay
+      available to your readers.
+    </p>
+  </div>
+  <label for="embed-tool">Choose a tool</label>
+  <select id="embed-tool">
+    {tools.map((t) => (
+      <option value={t.slug}>{t.title}</option>
+    ))}
+  </select>
+  <label for="embed-code">Embed code</label>
+  <textarea id="embed-code" readonly rows="5"></textarea>
+  <button class="button" id="copy-embed">
+    Copy embed code
+  </button>
+  <p id="embed-status" role="status"></p>
+  <div class="prose">
+    <h2>Embed behavior</h2>
+    <p>
+      Tools use an isolated iframe, load without analytics or advertising, and calculate in the
+      visitor’s browser. Set a responsive width and leave enough height for the inputs. A link to
+      the original tool preserves access to methodology. The iframe does not read the parent page or
+      resize it automatically.
+    </p>
+    <p>
+      Do not obscure the source attribution, place deceptive controls over the tool, or imply
+      endorsement by a data provider.
+    </p>
+  </div>
+  <script>
+    const select = document.getElementById('embed-tool') as HTMLSelectElement,
+      code = document.getElementById('embed-code') as HTMLTextAreaElement;
+    function update() {
+      code.value = `<iframe src="${location.origin}/en/embed/${select.value}/" title="WhatIf Lab calculator" width="100%" height="850" loading="lazy" sandbox="allow-scripts allow-same-origin allow-downloads allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" style="border:1px solid #dbe1e7"></iframe>`;
+    }
+    if ([...select.options].some((o) => o.value === location.hash.slice(1)))
+      select.value = location.hash.slice(1);
+    select.addEventListener('change', update);
+    update();
+    document.getElementById('copy-embed')!.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code.value);
+        document.getElementById('embed-status')!.textContent = 'Embed code copied.';
+      } catch {
+        code.select();
+        document.getElementById('embed-status')!.textContent = 'Select and copy the code above.';
+      }
+    });
+  </script>
+</Layout>

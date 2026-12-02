@@ -1,0 +1,94 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import countries from '../../../lib/geography.json';
+---
+
+<Layout
+  title="World geography explorer"
+  description="Explore approximate country positions, regions and surface areas with a searchable accessible list."
+>
+  <div class="page-header">
+    <h1>Explore the world by region and scale.</h1>
+    <p>
+      Country positions are approximate geographic points. This visualization does not draw borders
+      or take a position on disputed territories.
+    </p>
+  </div>
+  <svg
+    class="world-map"
+    viewBox="0 0 1000 500"
+    role="img"
+    aria-label="Equirectangular country location chart; the complete geographic data is in the table below"
+  >
+    <rect width="1000" height="500" fill="#eef4f9" />
+    {[-60, -30, 0, 30, 60].map((lat) => (
+      <path d={`M0 ${((90 - lat) / 180) * 500} H1000`} stroke="#c4d3e2" />
+    ))}
+    {[-150, -120, -90, -60, -30, 0, 30, 60, 90, 120, 150].map((lng) => (
+      <path d={`M${((lng + 180) / 360) * 1000} 0 V500`} stroke="#c4d3e2" />
+    ))}
+    {countries.map((c) => (
+      <a href={`/en/compare/countries/?a=${c.code}&b=US`}>
+        <circle
+          cx={((c.latlng[1] + 180) / 360) * 1000}
+          cy={((90 - c.latlng[0]) / 180) * 500}
+          r="4"
+          fill="#1259b5"
+        >
+          <title>{c.name} · {c.region}</title>
+        </circle>
+      </a>
+    ))}
+  </svg>
+  <label for="world-filter">Find a country, territory or region</label>
+  <input id="world-filter" type="search" placeholder="Country or region" />
+  <p id="world-status" role="status">
+    249 countries and territories
+  </p>
+  <div class="table-wrap">
+    <table>
+      <caption>Country geographic metadata</caption>
+      <thead>
+        <tr>
+          <th scope="col">Country</th>
+          <th scope="col">Region</th>
+          <th scope="col">Surface area, km²</th>
+          <th scope="col">Compare</th>
+        </tr>
+      </thead>
+      <tbody>
+        {countries.map((c) => (
+          <tr data-country-row={`${c.name} ${c.code} ${c.region} ${c.subregion}`.toLowerCase()}>
+            <th scope="row">{c.name}</th>
+            <td>
+              {c.region} · {c.subregion}
+            </td>
+            <td>{c.area === null ? 'Unavailable' : new Intl.NumberFormat('en').format(c.area)}</td>
+            <td>
+              <a href={`/en/compare/countries/?a=${c.code}&b=US`}>Choose comparison</a>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">
+    Source: <a href="https://github.com/mledoze/countries">mledoze/countries v5.1.0</a>,{' '}
+    <a href="/licenses/ODbL.txt">ODbL 1.0</a>.{' '}
+    <a href="/data/geography.json">Download the derived database</a>. Area definitions and disputed
+    territories require care; this community geography database is separate from dated World Bank
+    observations.
+  </p>
+  <script>
+    const field = document.getElementById('world-filter') as HTMLInputElement;
+    field.addEventListener('input', () => {
+      let count = 0;
+      document.querySelectorAll<HTMLElement>('[data-country-row]').forEach((row) => {
+        row.hidden = !row.dataset.countryRow!.includes(field.value.trim().toLowerCase());
+        if (!row.hidden) count++;
+      });
+      document.getElementById('world-status')!.textContent =
+        `${count} matching countries and territories`;
+    });
+  </script>
+</Layout>

@@ -1,0 +1,3 @@
+Deployment blocked:
+• Replace the D1 database ID after creating the owner-approved database.
+• Set a real HTTPS PUBLIC_SITE_URL for both build and runtime.

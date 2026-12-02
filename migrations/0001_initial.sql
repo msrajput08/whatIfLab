@@ -1,0 +1,17 @@
+PRAGMA foreign_keys = ON;
+CREATE TABLE IF NOT EXISTS sources(id TEXT PRIMARY KEY,enabled INTEGER NOT NULL DEFAULT 0 CHECK(enabled IN(0,1)),last_success TEXT,last_attempt TEXT,failures INTEGER NOT NULL DEFAULT 0,next_retry TEXT,last_error TEXT,etag TEXT,last_modified TEXT);
+INSERT OR IGNORE INTO sources(id,enabled) VALUES('nasa',1),('usgs',1),('worldbank',1),('ecb',1),('gdelt',0);
+CREATE TABLE IF NOT EXISTS stories(id TEXT PRIMARY KEY,url TEXT NOT NULL UNIQUE,title TEXT NOT NULL,source_id TEXT NOT NULL REFERENCES sources(id),topic TEXT NOT NULL,country TEXT,region TEXT,language TEXT NOT NULL DEFAULT 'en',published_at TEXT NOT NULL,updated_at TEXT NOT NULL,fetched_at TEXT NOT NULL,cluster_key TEXT NOT NULL,status TEXT NOT NULL CHECK(status IN('draft','published','retracted')),source_status TEXT NOT NULL,geo_inferred INTEGER NOT NULL DEFAULT 0,correction TEXT,revision INTEGER NOT NULL DEFAULT 1,related_tool TEXT);
+CREATE INDEX IF NOT EXISTS stories_public ON stories(status,published_at DESC);
+CREATE INDEX IF NOT EXISTS stories_country ON stories(country,status,published_at DESC);
+CREATE INDEX IF NOT EXISTS stories_cluster ON stories(cluster_key,status);
+CREATE TABLE IF NOT EXISTS datasets(id TEXT PRIMARY KEY,payload TEXT NOT NULL,fetched_at TEXT NOT NULL,source_date TEXT,version INTEGER NOT NULL DEFAULT 1);
+CREATE TABLE IF NOT EXISTS categories(slug TEXT PRIMARY KEY,name TEXT NOT NULL,description TEXT NOT NULL DEFAULT '',enabled INTEGER NOT NULL DEFAULT 1 CHECK(enabled IN(0,1)));
+CREATE TABLE IF NOT EXISTS articles(slug TEXT PRIMARY KEY,title TEXT NOT NULL,body TEXT NOT NULL,category TEXT NOT NULL,status TEXT NOT NULL CHECK(status IN('draft','published','retracted')),source_urls TEXT NOT NULL DEFAULT '[]',related_tool TEXT,updated_at TEXT NOT NULL,revision INTEGER NOT NULL DEFAULT 1);
+CREATE TABLE IF NOT EXISTS translations(locale TEXT NOT NULL,content_key TEXT NOT NULL,text TEXT NOT NULL,status TEXT NOT NULL CHECK(status IN('draft','reviewed')),updated_at TEXT NOT NULL,PRIMARY KEY(locale,content_key));
+CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY,value TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS audit_log(id INTEGER PRIMARY KEY AUTOINCREMENT,actor TEXT NOT NULL,action TEXT NOT NULL,target TEXT NOT NULL,details TEXT NOT NULL,created_at TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS audit_time ON audit_log(created_at DESC);
+CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY,started_at TEXT NOT NULL,finished_at TEXT,status TEXT NOT NULL,items INTEGER NOT NULL DEFAULT 0,detail TEXT);
+CREATE TABLE IF NOT EXISTS usage_counters(key TEXT PRIMARY KEY,count INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS locks(id TEXT PRIMARY KEY,expires_at INTEGER NOT NULL);

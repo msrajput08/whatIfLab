@@ -1,0 +1,23 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Source status and coverage"
+  description="Provider refresh status, availability and coverage for WhatIf Lab."
+  noindex
+>
+  <div class="page-header">
+    <h1>Source status</h1>
+    <p>
+      Fetch health is separate from the age of an observation or the accuracy of a source claim.
+    </p>
+  </div>
+  <div id="provider-status" class="table-wrap">
+    <p>Live provider health becomes available when the Worker and database are connected.</p>
+  </div>
+  <p class="small muted">
+    A successful fetch does not guarantee new articles. A disabled source is not polled.{' '}
+    <a href="/en/data-sources/">Sources and reuse conditions</a>.
+  </p>
+</Layout>

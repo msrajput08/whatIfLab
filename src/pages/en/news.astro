@@ -1,0 +1,113 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="WhatIf Live — source-attributed discovery"
+  description="Discover official science, economic and government announcements and worldwide earthquake observations. Every item links to its source and shows its publication and refresh context."
+  noindex
+>
+  <div class="page-header">
+    <div class="eyebrow">WhatIf Live</div>
+    <h1 id="news-heading">Your world, with context.</h1>
+    <p>Official sources. Visible timestamps. Tools that help you understand the scale.</p>
+  </div>
+  <nav class="news-filters" aria-label="News views">
+    <a class="filter-link" href="/en/news/?view=for-you">
+      For you
+    </a>
+    <a class="filter-link" href="/en/news/?view=country">
+      Your country
+    </a>
+    <a class="filter-link" href="/en/news/?view=region">
+      Your region
+    </a>
+    <a class="filter-link" href="/en/news/?view=world">
+      World
+    </a>
+    <a class="filter-link" href="/en/news/?view=latest">
+      Latest
+    </a>
+    <a class="filter-link" href="/en/news/?topic=Space">
+      Space
+    </a>
+    <a class="filter-link" href="/en/news/?topic=Science">
+      Science
+    </a>
+    <a class="filter-link" href="/en/news/?topic=Economy">
+      Economy
+    </a>
+    <a class="filter-link" href="/en/news/?topic=World">
+      World affairs
+    </a>
+    <a class="filter-link" href="/en/trending/">
+      Coverage trends
+    </a>
+    <a class="filter-link" href="/en/status/">
+      Source status
+    </a>
+  </nav>
+  <div class="news-grid">
+    <section id="news-feed" aria-label="Source feed">
+      <div class="notice">
+        The source feed is not connected in this build. Check source links below; no live coverage
+        is implied.
+      </div>
+      <a class="link" href="https://www.nasa.gov/news/" target="_blank" rel="noopener noreferrer">
+        NASA announcements
+      </a>
+      <p>
+        <a
+          class="link"
+          href="https://earthquake.usgs.gov/earthquakes/map/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          USGS earthquake observations
+        </a>
+      </p>
+    </section>
+    <aside>
+      <div class="side-panel">
+        <div class="eyebrow">From context to calculation</div>
+        <h2>Explore the impact</h2>
+        <ul class="quick-list">
+          <li>
+            <a href="/en/tools/interest-rate-impact/">Interest rates & your loan</a>
+          </li>
+          <li>
+            <a href="/en/tools/fuel-price-impact/">Fuel prices & your budget</a>
+          </li>
+          <li>
+            <a href="/en/tools/planet-weight/">Gravity on another planet</a>
+          </li>
+          <li>
+            <a href="/en/tools/light-travel-time/">Space & signal delay</a>
+          </li>
+        </ul>
+      </div>
+      <h3 class="section">How this feed works</h3>
+      <p class="small muted">
+        Coverage includes NASA, USGS, ECB, Federal Reserve, UK and New Zealand government
+        announcements. These are attributed official sources, not a comprehensive independent
+        newsroom. Country selection filters available tags; some countries have no matching items.
+        Publisher location is not treated as the location of a story.
+      </p>
+      <p class="small muted">
+        Geographic tags detected from source titles are labeled as inferred. Sources can revise
+        provisional observations.
+      </p>
+      <a class="link small" href="/en/editorial/">
+        Ranking, corrections & editorial policy
+      </a>
+      <p>
+        <a class="link small" href="/en/data-sources/">
+          Source licenses & refresh policy
+        </a>
+      </p>
+      <a class="link small" href="/feed.xml">
+        Public RSS feed
+      </a>
+    </aside>
+  </div>
+</Layout>

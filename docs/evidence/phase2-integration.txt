@@ -1,0 +1,74 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> whatif-lab@0.2.0 test:integration
+> node scripts/integration.mjs
+
+PASS D1 migration applies and is idempotent
+PASS anonymous admin page denied
+PASS anonymous admin API denied
+PASS forged JWT denied
+PASS valid signed JWT receives measured admin data
+PASS cross-origin write denied
+PASS crawlable calculator serves
+PASS missing page returns 404
+PASS embed framing enabled only on tool embed route
+PASS regular pages protected from external framing
+PASS unconfigured ads.txt does not invent a publisher
+PASS category write succeeds
+PASS reviewed article publishes with sources
+PASS published article route serves
+PASS category with published content serves
+PASS original article sitemap serves
+PASS concurrent article edits have one winner and one conflict
+PASS only successful article mutations produce audit records
+Ingestion diagnostic: 200 {"status":"succeeded","items":1,"errors":[]}
+PASS bounded source ingestion runs
+PASS attributed source item stored
+PASS concurrent story correction detects conflict
+PASS retracted story direct route returns 410
+PASS retracted story omitted from RSS
+PASS source refresh does not republish retraction
+PASS daily ingestion budget enforced
+PASS translation memory persists reviewed state
+PASS ad activation gate cannot be bypassed in admin
+PASS FX fallback exposes a dated reference dataset
+PASS country data available with observation years
+PASS mixed datasets preserve provenance and do not claim every observation was freshly fetched
+PASS readiness checks the D1 schema
+PASS seeded original explainer renders semantic sections and working calculator embed
+PASS category preserves calculators alongside original articles
+PASS FTS search finds published original content
+PASS FTS operators in public input cannot become query syntax
+PASS unconfigured publisher exposes no advertising loader configuration
+PASS cross-origin analytics rejected
+PASS measurement requires explicit consent
+PASS non-object analytics payload is a client error
+PASS analytics rejects query strings that may contain calculator values
+PASS consented analytics accepts retried events
+PASS event retry is counted once in aggregates and session pages
+PASS invalid performance sample rejected
+PASS admin reports measured independent country and language dimensions
+PASS measurement kill switch stops recording
+PASS complete article translation saved as a draft
+PASS draft translation cannot be visited publicly
+PASS unreviewed translation cannot be published
+PASS review requires explicit verification of text and calculations
+PASS translation review records the authenticated reviewer
+PASS changing the reviewed translation requires fresh review
+PASS unchanged reviewed translation publishes
+PASS published translation has language metadata and alternates
+PASS published translation enters the locale sitemap
+PASS published translation enters language-specific FTS search
+PASS source revision edits successfully
+PASS source edit withdraws stale translation from route and sitemap
+PASS source edit atomically removes the stale translation from FTS
+PASS retracted source news stays absent from search
+PASS daily ingestion limit creates an operational alert
+PASS news kill switch pauses public RSS
+PASS news kill switch also removes homepage news
+PASS readiness fails when the required database schema is unavailable
+request_failure Error
+PASS news fails closed on D1 failure
+request_failure Error
+PASS story lookup never falls back around a D1 error
+Integration checks: 65 passed; outbound calls: 4. Test fixtures stayed in an ephemeral database.
