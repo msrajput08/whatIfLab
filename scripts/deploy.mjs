@@ -32,6 +32,7 @@ try {
   npm('run', 'build');
   npm('run', 'audit:site');
   npm('run', 'test:integration');
+  npm('audit', '--audit-level=high');
   const databaseId = await resolveDatabase({
     name: base.d1_databases.find(d => d.binding === 'DB').database_name,
     requestedId: env.WHATIFLAB_D1_DATABASE_ID,

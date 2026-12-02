@@ -3,20 +3,32 @@ import { assertHealth } from './deployment.mjs';
 const config = JSON.parse(await readFile('wrangler.jsonc', 'utf8'));
 const origin = config.vars.PUBLIC_SITE_URL;
 const expectedSha = process.env.WORKERS_CI_COMMIT_SHA || process.env.GITHUB_SHA || '';
-const get = path => fetch(origin + path, {
-  redirect: 'manual', cache: 'no-store', signal: AbortSignal.timeout(15000),
-  headers: { 'Cache-Control': 'no-cache' },
-});
+const get = async path => {
+  try {
+    const response = await fetch(origin + path, {
+      redirect: 'manual', cache: 'no-store', signal: AbortSignal.timeout(15000),
+      headers: { 'Cache-Control': 'no-cache' },
+    });
+    console.log('Live check', path, 'HTTP', response.status);
+    return response;
+  } catch (error) {
+    throw Error('Live fetch failed for ' + path + ': ' + error.message +
+      (error.cause?.code ? ' (' + error.cause.code + ')' : ''));
+  }
+};
 let failure;
 for (let attempt = 0; attempt < 6; attempt++) {
   try {
     const response = await get('/api/health');
     if (response.status !== 200) throw Error('Health returned HTTP ' + response.status);
-    assertHealth(await response.json(), expectedSha);
+    const health = await response.json();
+    console.log('Live release', health.release || '(missing)', 'expected', expectedSha || '(unpinned)');
+    assertHealth(health, expectedSha);
     failure = undefined;
     break;
   } catch (error) {
     failure = error;
+    console.error('Readiness attempt', attempt + 1, error.message);
     if (attempt < 5) await new Promise(resolve => setTimeout(resolve, 5000));
   }
 }
